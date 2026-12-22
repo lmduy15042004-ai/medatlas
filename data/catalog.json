@@ -29,6 +29,11 @@
           "id": "vi-khuan-lao-va-chan-doan",
           "title": "Vi khuẩn lao và các phương pháp chẩn đoán lao",
           "file": "content/lao/bai-01-vi-khuan-lao-va-chan-doan.md"
+        },
+        {
+          "id": "xet-nghiem-lao-va-lao-khang-thuoc",
+          "title": "Xét nghiệm chẩn đoán lao và lao kháng thuốc",
+          "file": "content/lao/bai-02-xet-nghiem-lao-va-lao-khang-thuoc.md"
         }
       ]
     },
