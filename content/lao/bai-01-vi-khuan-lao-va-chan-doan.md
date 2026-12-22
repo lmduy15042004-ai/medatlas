@@ -1,22 +1,27 @@
 # VI KHUẨN LAO VÀ CÁC PHƯƠNG PHÁP CHẨN ĐOÁN LAO
 
-## 1. Đại cương & Dịch tễ bệnh lao
+## 1. Mục tiêu học tập
 
-- **Định nghĩa bệnh lao:** Là bệnh lây nhiễm do vi khuẩn lao (*Mycobacterium tuberculosis* — MTB) gây ra. Có thể gây tổn thương ở tất cả các bộ phận của cơ thể, trong đó **lao phổi chiếm 80–85%** và là nguồn lây chính qua đường không khí (hít phải các hạt bụi nhỏ chứa vi khuẩn lao khi người bệnh ho, khạc, hắt hơi).
-- **Gánh nặng toàn cầu (WHO Global Tuberculosis Report 2025):** Năm 2024 ước tính khoảng **10,7 triệu người** mắc lao và gây khoảng **1,23 triệu ca tử vong** (gồm cả người có và không nhiễm HIV).
-- **Yếu tố nguy cơ HIV:** Người nhiễm HIV (+) có khả năng mắc lao cao gấp **~16 lần** so với người HIV (-).
-- **Các khái niệm cơ bản (QĐ 162/QĐ-BYT, 2024):**
-  - *Lao tiềm ẩn:* Cơ thể có đáp ứng miễn dịch với kháng nguyên MTB nhưng chưa có dấu hiệu lâm sàng, cận lâm sàng của bệnh lao hoạt động.
-  - *Người nghi mắc bệnh lao:* Có triệu chứng lâm sàng nghi lao hoặc bất thường nghi lao trên X-quang / chẩn đoán hình ảnh.
-  - *Người mắc bệnh lao:* Chẩn đoán dựa trên bằng chứng vi khuẩn học, mô bệnh học, hoặc lâm sàng – cận lâm sàng (không/chưa có bằng chứng vi khuẩn).
+1. **Phân loại được vi khuẩn *Mycobacteria*:** Phân biệt phức hợp vi khuẩn lao điển hình (*M. tuberculosis complex*) và vi khuẩn *Mycobacteria* không lao (NTM / MOTT theo Runyon).
+2. **Trình bày đặc điểm sinh học của vi khuẩn lao:** Giải thích ý nghĩa lâm sàng và điều trị của tính hiếu khí, sinh sản chậm, đột biến kháng thuốc, nội bào và tính kháng cồn – kháng acid (AFB).
+3. **Trình bày và lựa chọn các phương pháp chẩn đoán lao:** Phân tích vai trò, ưu nhược điểm và chỉ định của nhuộm soi AFB (Ziehl-Neelsen / huỳnh quang LED), sinh học phân tử (Xpert MTB/RIF, Ultra, Truenat, TB-LAMP, TRC Ready, NAAT phức tạp vừa), test nhanh kháng nguyên (LF-LAM), nuôi cấy (MGIT lỏng / LJ đặc), và xét nghiệm lao tiềm ẩn (TST, TBST, IGRA).
+4. **Áp dụng tiêu chuẩn chẩn đoán lao phổi** (có bằng chứng vi khuẩn, mô bệnh học, và không có bằng chứng vi khuẩn) theo Quyết định 162/QĐ-BYT (2024).
+
+---
+
+## 2. Cấu trúc nội dung chính (Bám sát sách & Hướng dẫn BYT 2024)
+
+### 2.1. Đại cương & Dịch tễ
+
+- **Bệnh lao:** Bệnh lây nhiễm do trực khuẩn lao (*Mycobacterium tuberculosis* — MTB) gây ra, có thể tổn thương ở tất cả các bộ phận của cơ thể; trong đó **lao phổi chiếm 80–85%** và là nguồn lây chính qua đường không khí.
+- **Số liệu toàn cầu (WHO Global Tuberculosis Report 2025):** Năm 2024 ước tính khoảng **10,7 triệu người** mắc lao và khoảng **1,23 triệu ca tử vong** (gồm cả người có và không nhiễm HIV).
+- **Yếu tố nguy cơ HIV:** Người nhiễm HIV (+) có nguy cơ mắc lao cao gấp **~16 lần** người HIV (-).
 
 ![Slide 2–3 - Đại cương và dịch tễ bệnh lao 2025](assets/slides/lao/bai-01-slide-02-03.png)
 
-## 2. Phân loại & Đặc điểm sinh học vi khuẩn lao
+### 2.2. Phân loại vi khuẩn *Mycobacteria*
 
-### 2.1. Phân loại vi khuẩn *Mycobacteria*
-
-- **Phức hợp vi khuẩn lao điển hình (*Mycobacterium tuberculosis complex*):**
+- **Vi khuẩn lao điển hình (*Mycobacterium tuberculosis complex*):**
   - *M. tuberculosis* (gây bệnh chủ yếu ở người).
   - *M. bovis* (bò).
   - *M. africanum* (Châu Phi).
@@ -29,68 +34,127 @@
 
 ![Slide 7 - Phân loại vi khuẩn Mycobacteria](assets/slides/lao/bai-01-slide-07.png)
 
-### 2.2. Đặc điểm sinh học của trực khuẩn lao
+### 2.3. Đặc điểm sinh học của vi khuẩn lao
 
-- **Hiếu khí tuyệt đối:** Phát triển mạnh ở vùng giàu oxy (đỉnh phổi).
-- **Sinh sản chậm:** Chu kỳ nhân đôi dài nên nuôi cấy đặc cần nhiều tuần.
+- **Hiếu khí tuyệt đối:** Ưa vùng giàu oxy (như đỉnh phổi).
+- **Sinh sản chậm:** Thời gian nhân đôi dài, nuôi cấy đặc mất nhiều tuần mới thấy khuẩn lạc.
 - **Tỷ lệ đột biến kháng thuốc cao:** Cơ sở bắt buộc phối hợp nhiều thuốc kháng lao ngay từ đầu.
-- **Vi sinh vật nội bào:** Tác động trực tiếp lên thực bào đơn nhân (đại thực bào).
-- **Kỵ nước và kháng acid (AFB — *Acid-Fast Bacilli*):** Giữ màu nhuộm khi tẩy bằng cồn–acid trong kỹ thuật Ziehl-Neelsen.
+- **Vi sinh vật nội bào:** Tồn tại và tác động lên thực bào đơn nhân (đại thực bào).
+- **Vách tế bào giàu acid mycolic và lipid (kỵ nước, kháng acid — AFB):** Giữ màu nhuộm khi tẩy bằng cồn–acid.
 
 ![Slide 8 - Đặc điểm vi trùng lao](assets/slides/lao/bai-01-slide-08.png)
 
-## 3. Phân tích đặc điểm từng xét nghiệm chẩn đoán lao
+### 2.4. Các phương pháp vi sinh chẩn đoán lao ban đầu (QĐ 162/QĐ-BYT, 2024)
 
-| Xét nghiệm | Trả lời được gì? | Hạn chế / Thời gian trả kết quả |
+| Kỹ thuật | Giá trị / Chỉ định chính | Lưu ý thực hành & Hạn chế |
 | --- | --- | --- |
-| **Nhuộm soi trực tiếp tìm AFB** (Ziehl-Neelsen / huỳnh quang LED) | Biết có **vi khuẩn kháng acid–cồn** | Không phân biệt được lao (*MTB*) hay không lao (*NTM*). Ngoại trú: lấy 2 mẫu đờm cách nhau ≥ 2 giờ; nội trú: 2 mẫu sáng sớm trong 2 ngày liên tiếp |
-| **SHPT: Xpert MTB/RIF, Xpert MTB/RIF Ultra, LPA** | Phát hiện **mảnh gen / xác vi khuẩn**, chắc chắn là lao (*MTB*) và tìm đột biến kháng thuốc (Rifampicin ở Xpert) | **Không phân biệt được lao đang hoạt động hay không hoạt động**; trả kết quả nhanh sau vài giờ (~90 phút với Xpert) |
-| **Nuôi cấy (MGIT lỏng ưu tiên / LJ đặc)** | **Tiêu chuẩn vàng:** Trả lời chắc chắn là **lao hay không lao**, và **còn sống/hoạt động hay không**; dùng làm kháng sinh đồ (KSĐ) kiểu hình | Mất nhiều thời gian (**~2–3 tuần** với MGIT lỏng; lâu hơn với LJ đặc). Làm được với mọi bệnh phẩm nghi lao (**trừ máu**) |
-| **Test nhanh kháng nguyên LF-LAM** | Phát hiện kháng nguyên lipoarabinomannan trong **nước tiểu** | Hỗ trợ chẩn đoán lao trên người nhiễm **HIV/AIDS** |
+| **Nhuộm soi trực tiếp tìm AFB** (Ziehl-Neelsen / huỳnh quang đèn LED) | Chẩn đoán lao trên người nghi lao; theo dõi điều trị lao | Biết có vi khuẩn kháng cồn–acid nhưng **không phân biệt được MTB hay NTM**. Ngoại trú: 2 mẫu đờm cách nhau ≥ 2 giờ; nội trú: 2 mẫu sáng sớm trong 2 ngày liên tiếp |
+| **GeneXpert MTB/RIF & Ultra** | Chẩn đoán lao và kháng **Rifampicin (R)** | Hệ thống khép kín, làm trực tiếp từ đờm, kết quả ~90 phút; tăng tỷ lệ phát hiện ~30% so với soi trực tiếp. Chỉ phát hiện mảnh gen/xác vi khuẩn → **không biết lao hoạt động hay không** |
+| **Truenat** (MTB, MTB Plus, MTB-RIF Dx) | Chẩn đoán lao và kháng **R** | Phù hợp triển khai tại tuyến cơ sở |
+| **NAAT có độ phức tạp vừa** (Real-Time PCR tự động) | Chẩn đoán lao và kháng **R, H** | Dùng trên người nghi lao đa kháng |
+| **TB-LAMP / TRC Ready** | Định danh *M. tuberculosis* | Không phát hiện tính kháng thuốc |
+| **Test nhanh kháng nguyên LF-LAM** | Phát hiện kháng nguyên lipoarabinomannan trong **nước tiểu** | Chỉ định hỗ trợ chẩn đoán lao ở người nhiễm **HIV/AIDS** |
+| **Nuôi cấy (MGIT lỏng ưu tiên / LJ đặc)** | **Tiêu chuẩn vàng:** chẩn đoán xác định MTB sống/hoạt động, theo dõi đáp ứng điều trị, phân lập chủng làm KSĐ và định danh NTM | Làm được với mọi loại bệnh phẩm nghi lao (**trừ máu**). MGIT lỏng nhanh hơn LJ đặc nhưng vẫn mất **~2–3 tuần** |
 
-### 3.1. Xét nghiệm miễn dịch chẩn đoán lao tiềm ẩn
+### 2.5. Cách đọc kết quả xét nghiệm AFB nhuộm huỳnh quang (Slide 35)
 
-- **Mantoux (TST — *Tuberculin Skin Test*):** Tiêm trong da **0,1 mL PPD** (dẫn xuất protein tinh khiết từ môi trường cấy lỏng MTB) vào mặt trong cẳng tay để tìm hiện tượng quá mẫn muộn. **Hạn chế:** Có thể phản ứng chéo với vi khuẩn không lao (NTM).
-- **IGRA (*Interferon Gamma Release Assay*):** Đo lường **IFN-γ** trong máu ngoại vi sau khi kích hoạt bằng kháng nguyên đặc hiệu của MTB là **ESAT-6** và **CFP-10**. Gồm **T-SPOT.TB** và **QuantiFERON-TB Gold Plus (QFT-Plus)**.
+| Kết quả soi | Phiên giải | Cách ghi trả kết quả |
+| --- | --- | --- |
+| **0 AFB / 1 dòng** | Âm tính | Âm tính |
+| **1–29 AFB / 1 dòng** | Dương tính | Ghi số lượng AFB cụ thể |
+| **30–299 AFB / 1 dòng** | Dương tính | **1+** |
+| **10–100 AFB / 1 vi trường** *(soi ≥ 10 VT)* | Dương tính | **2+** |
+| **> 100 AFB / 1 vi trường** *(soi ≥ 4 VT)* | Dương tính | **3+** |
+
+![Slide 35 - Kết quả xét nghiệm AFB nhuộm huỳnh quang](assets/slides/lao/bai-01-slide-35.png)
+
+### 2.6. Chẩn đoán lao tiềm ẩn (TST, TBST, IGRA)
+
+- **Mantoux (TST — *Tuberculin Skin Test*):** Tiêm trong da **0,1 mL PPD** ở mặt trong cẳng tay; tìm phản ứng quá mẫn muộn sau **48–72 giờ**. **Hạn chế:** Mất 2–3 ngày quay lại đọc, dễ dương tính giả do tiêm BCG hoặc phản ứng chéo với NTM.
+- **IGRA (*Interferon Gamma Release Assay*):** Đo **IFN-γ** trong máu ngoại vi sau kích hoạt bằng kháng nguyên đặc hiệu **ESAT-6** và **CFP-10** (*T-SPOT.TB*, *QuantiFERON-TB Gold Plus*). Ưu điểm: nhanh hơn, **không bị dương tính giả do tiêm BCG**.
 
 ![Slide 23 - Cận lâm sàng và xét nghiệm TST](assets/slides/lao/bai-01-slide-23.png)
 
-## 4. Tiêu chuẩn chẩn đoán xác định lao phổi (QĐ 162/QĐ-BYT, 2024)
+### 2.7. Tiêu chuẩn chẩn đoán phân biệt bệnh phổi do NTM (QĐ 162/QĐ-BYT, 2024)
 
-1. **Có bằng chứng vi khuẩn:**
-   - Soi trực tiếp AFB (+): ngoại trú 2 mẫu cách nhau ≥ 2 giờ; nội trú 2 mẫu sáng sớm 2 ngày liên tiếp.
-   - SHPT ban đầu (Xpert, Truenat, TB-LAMP, NAAT phức tạp vừa): MTB (+). *Lưu ý:* Kết quả **Xpert Ultra MTB (+) (vết / Trace)** ở **trẻ em, người nhiễm HIV/AIDS, bệnh phẩm ngoài phổi** có giá trị chẩn đoán lao.
-   - Nuôi cấy phát hiện vi khuẩn lao sống.
-   - LF-LAM nước tiểu (+) ở người nhiễm HIV.
-   - Nhuộm Ziehl-Neelsen thấy trực khuẩn lao trên mảnh sinh thiết mô phổi đúc nến.
-2. **Có bằng chứng mô bệnh học:** Tổn thương lao điển hình trên mảnh sinh thiết phổi, phế quản.
-3. **Không có bằng chứng vi khuẩn, mô bệnh học:** Dựa trên hội chẩn khi đủ: triệu chứng lâm sàng nghi lao + hình ảnh X-quang/CLVT ngực nghi lao + thăm khám khác (nguồn lây, TST/TBST/IGRA) + **loại trừ CPA** + **không đáp ứng kháng sinh phổ rộng ngoài lao (không dùng Fluoroquinolon)** trong 1–2 tuần.
+Cần thỏa mãn **1 trong các tiêu chuẩn** sau để tránh nhầm với nhiễm ngoại cảnh hoặc người lành mang NTM:
+1. Nuôi cấy định danh **cùng một loài NTM** từ **ít nhất 2 mẫu đờm**; hoặc
+2. Nuôi cấy định danh từ **ít nhất 1 mẫu dịch rửa/chải phế quản**; hoặc
+3. Mô bệnh học xuyên thành phế quản / sinh thiết phổi có đặc điểm *mycobacteria* (viêm hạt hoặc thấy AFB) kèm nuôi cấy dương tính với NTM (từ mô sinh thiết hoặc từ ≥ 1 mẫu đờm / dịch rửa phế quản).
 
-## 5. Ngân hàng câu hỏi vấn đáp & Ôn tập lâm sàng
+---
+
+## 3. Ghi chú thêm từ slide & Lời giảng giảng viên
+
+> [!LECTURER] Note lâm sàng & phân biệt xét nghiệm (Chẩn đoán Lao phổi - 2026.pptx & NOTE_20LS_20LAO.pdf)
+> - **Mục tiêu kỹ năng đi lâm sàng:** Phải nắm chắc cách đọc **X-quang ngực**, biện luận **hội chứng nhiễm lao chung**, **hội chứng cận ung**, **hội chứng 3 giảm**, **tam chứng Galliard** (lưu ý ở cấp cứu có thể còn rõ, lên khoa ổn hơn có thể không còn), và phân biệt vàng da do thuốc lao hay vàng da ứ mật.
+> - **Xét nghiệm đờm ở lao kê / lao màng não:** AFB đàm thường **âm tính** → cần tìm bệnh phẩm khác như dịch rửa phế quản, dịch não tủy (DNT).
+> - **Tại BV Phạm Ngọc Thạch:** Với ca lao nghi ngờ mà AFB (-), thường **nội soi phế quản** lấy dịch rửa phế quản để làm AFB (nhuộm, cấy MGIT) và cấy tạp trùng để định hướng kháng sinh.
+
+---
+
+## 4. Bệnh án mẫu nguyên văn
+
+> [!VIGNETTE] Trích nguyên văn bệnh án mẫu — Lao phổi AFB (+) (BỆNH ÁN THI.pdf)
+> - **Triệu chứng cơ năng:** lơ mơ
+> - **Triệu chứng thực thể:**
+>   - GCS 12 (E3V4M5)
+>   - Ran ngáy ⅓ dưới phổi (P)
+>   - Ran nổ rải rác 2 đáy phổi
+>   - Cổ gượng, Kernig (+)
+> - **TC:** THA, ĐTĐ2, hút thuốc lá 8 gói.năm
+> - **CLS tuyến trước:** AFB (2+), Xpert MTB không kháng Rifampicin
+>
+> **ĐẶT VẤN ĐỀ**
+> - Lơ mơ, GCS 12 (E3V4M5)
+> - HC màng não
+> - Ran ngáy ⅓ dưới phổi (P)
+> - Ran nổ rải rác 2 đáy phổi
+> - Tiền căn: THA, ĐTĐ2, hút thuốc lá 8 gói.năm
+> - CLS tuyến trước: AFB (2+), Xpert MTB/RIF (+) không kháng Rifampicin
+
+> [!VIGNETTE] Trích nguyên văn đặt vấn đề — Lao phổi Xpert MTB (+) (NHÓM 6 - BỆNH ÁN LAO PHỔI - ĐỢT 5 .docx.pdf)
+> **Tiền căn - Thói quen:**
+> - Hút thuốc lá 40 gói.năm
+> - Trào ngược dạ dày thực quản
+> - Lao phổi Xpert MTB (+) đang điều trị tháng thứ 1
+> - Ba ruột bị lao phổi
+>
+> **VIII. ĐẶT VẤN ĐỀ**
+> - Suy hô hấp cấp
+> - Hội chứng nhiễm lao chung
+> - Hội chứng nhiễm trùng đường hô hấp dưới
+> - Tiền căn, thói quen, dịch tễ: Hút thuốc lá 40 gói.năm; Trào ngược dạ dày thực quản; Lao phổi Xpert MTB (+) đang điều trị tháng thứ 1; Ba ruột bị lao phổi
+>
+> **IX. CHẨN ĐOÁN SƠ BỘ**
+> Suy hô hấp cấp - Viêm phổi cộng đồng mức độ nhẹ (CRB-65 0 điểm) - Lao phổi Xpert MTB dương đang điều trị tháng thứ 1/ Trào ngược dạ dày thực quản
+
+---
+
+## 5. Câu hỏi vấn đáp & Ôn tập lâm sàng
 
 > [!LS] Câu 1: Tiêu chuẩn vàng để chẩn đoán lao là xét nghiệm nào?
-> **Trả lời:** **Nuôi cấy** (ưu tiên môi trường lỏng BACTEC MGIT vì nhanh hơn môi trường đặc LJ). Nuôi cấy trả lời được cả 2 câu hỏi: là lao hay không lao, và vi khuẩn có còn sống/hoạt động hay không.
+> **Trả lời:** **Nuôi cấy** (ưu tiên môi trường lỏng BACTEC MGIT vì trả kết quả nhanh hơn LJ đặc). Nuôi cấy trả lời được cả 2 câu hỏi: có phải lao hay không, và vi khuẩn có đang hoạt động/còn sống hay không.
 > **Nguồn:** `4.-CÂU-HỎI-VẤN-ĐÁP-anh-THỤ.pdf` & `NOTE_20LS_20LAO.pdf`.
 
 > [!LS] Câu 2: Phân biệt ý nghĩa giữa Soi AFB, Xpert/LPA và cấy MGIT?
 > **Trả lời:**
 > - **Soi AFB:** Biết vi khuẩn kháng acid–cồn, không phân biệt lao hay NTM.
-> - **Xpert / LPA:** Thấy mảnh gen/xác vi khuẩn → chắc chắn là lao nhưng **không biết lao có hoạt động hay không** (trả kết quả nhanh sau vài giờ).
-> - **MGIT:** Xác định lao hay không lao **và** đang hoạt động hay không (nhưng lâu, mất 2–3 tuần).
+> - **Xpert / LPA:** Thấy mảnh gen/xác vi khuẩn → chắc chắn là lao nhưng **không biết lao hoạt động hay không** (trả kết quả nhanh sau vài giờ).
+> - **MGIT:** Xác định lao hay không lao **và** đang hoạt động hay không (nhưng lâu, mất ~2–3 tuần).
 > **Nguồn:** `NOTE_20LS_20LAO.pdf`.
 
 > [!LS] Câu 3: BN có tiền căn lao, nay nhập viện xét nghiệm AFB âm 2 mẫu, Xpert (+) không kháng R. Có điều trị lao ngay không?
 > **Trả lời:** **Có.** Vì cấy MGIT mất 2–3 tuần mới có kết quả; nếu bệnh nhân có tổn thương trên X-quang kèm hội chứng nhiễm lao chung thì vẫn quyết định điều trị lao ngay.
 > **Nguồn:** `NOTE_20LS_20LAO.pdf`.
 
-> [!LS] Câu 4: Tiếp cận bệnh nhân Lao AFB (-) theo thực hành lâm sàng tại BV Phạm Ngọc Thạch?
+> [!LS] Câu 4: Tiếp cận bệnh nhân Lao AFB (-) theo thực hành lâm sàng?
 > **Trả lời:**
-> - **TH1:** AFB (-), Xpert (+) → chẩn đoán và điều trị theo kết quả Xpert.
+> - **TH1:** AFB (-), Xpert (+) → chẩn đoán và điều trị theo Xpert.
 > - **TH2:** AFB (-), Xpert (-), cấy (-), X-quang nghi lao → điều trị thử kháng sinh phổ rộng 1–2 tuần (không dùng Fluoroquinolon); nếu lâm sàng không cải thiện thì làm lại AFB đờm (nếu (+) là lao AFB (+); nếu (-) thì hội chẩn điều trị lao không bằng chứng). *Riêng bệnh nhân HIV (+) + lâm sàng nghi lao + X-quang nghi lao → điều trị lao.*
-> - *Thực tế tại BV PNT:* Nội soi phế quản lấy dịch rửa phế quản làm AFB (nhuộm, cấy MGIT) và cấy tạp trùng để định hướng kháng sinh.
 > **Nguồn:** `NOTE_20LS_20LAO.pdf` & `4.-CÂU-HỎI-VẤN-ĐÁP-anh-THỤ.pdf`.
 
-> [!LS] Câu 5: Nếu bệnh nhân có chỉ định điều trị lao không bằng chứng thì chọn phác đồ nào?
+> [!LS] Câu 5: Nếu điều trị lao không bằng chứng thì chọn phác đồ A1 hay B1?
 > **Trả lời:** Kiểm tra xem bệnh nhân có **lao màng não, lao cơ xương khớp** không:
 > - **Không có:** Phác đồ **A1**.
 > - **Có:** Phác đồ **B1**.
