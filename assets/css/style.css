@@ -725,8 +725,8 @@ html, body {
 .callout-title { font-weight: 700; color: #805415; margin-bottom: 6px; }
 .callout-lecturer { border-left-color: #2c6e49; background: #eef6f0; }
 .callout-lecturer .callout-title { color: #1f5336; }
-.callout-vignette { border-left-color: #7c3aed; background: #f5f1fc; }
-.callout-vignette .callout-title { color: #5b21b6; }
+.callout-vignette { border-left-color: #7c626e; background: #f5efea; }
+.callout-vignette .callout-title { color: #573e49; }
 .callout-ls { border-left-color: var(--blue); background: rgba(29, 94, 168, 0.08); }
 .callout-ls .callout-title { color: var(--blue); }
 
