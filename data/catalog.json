@@ -1,0 +1,40 @@
+{
+  "subjects": [
+    {
+      "id": "ngoai-tieu-hoa",
+      "code": "NTH",
+      "title": "Ngoại Tiêu Hóa",
+      "category": "Ngoại khoa",
+      "spineColor": "#805415",
+      "description": "Các bài soạn cấp cứu bụng ngoại khoa, bệnh án mẫu nguyên văn và câu hỏi lâm sàng LS.",
+      "notebookUrl": "https://notebooklm.google.com/",
+      "lessons": [
+        {
+          "id": "viem-ruot-thua",
+          "title": "Viêm ruột thừa cấp",
+          "file": "content/ngoai-tieu-hoa/bai-01-viem-ruot-thua.md"
+        }
+      ]
+    },
+    {
+      "id": "lao",
+      "code": "LAO",
+      "title": "Lao",
+      "category": "Nội chuyên khoa",
+      "spineColor": "#2F4858",
+      "description": "Bài soạn chuẩn hóa từ slide bài giảng, sách bộ môn và phác đồ Bộ Y tế.",
+      "notebookUrl": null,
+      "lessons": []
+    },
+    {
+      "id": "noi-than-kinh",
+      "code": "NTK",
+      "title": "Nội Thần Kinh",
+      "category": "Nội chuyên khoa",
+      "spineColor": "#5C2D3A",
+      "description": "Tổng hợp kiến thức bệnh học thần kinh lâm sàng, ghi chú giảng viên và ca bệnh mẫu.",
+      "notebookUrl": null,
+      "lessons": []
+    }
+  ]
+}
