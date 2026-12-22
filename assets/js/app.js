@@ -254,7 +254,7 @@ function renderBookmarksDrawer() {
 
 async function init() {
   applyReaderFont();
-  const res = await fetch('data/catalog.json');
+  const res = await fetch('data/catalog.json?v=' + Date.now());
   state.catalog = await res.json();
   renderShelf();
 
