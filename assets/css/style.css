@@ -141,9 +141,14 @@ html, body {
   padding: 7px 14px;
   font: inherit;
   font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms var(--ease-out);
 }
-.topbar-pill:hover { background: rgba(230, 198, 132, 0.14); }
+.topbar-pill:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .topbar-pill:hover { background: rgba(230, 198, 132, 0.14); }
+}
 
 /* Stage */
 .stage {
@@ -345,6 +350,7 @@ html, body {
   font-family: 'Lora', serif;
   font-size: 0.96rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   opacity: 0.85;
 }
 .spine-label {
@@ -517,8 +523,12 @@ html, body {
   font-weight: 600;
   font-size: 0.88rem;
   text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms var(--ease-out);
 }
-.btn-notebook:hover { background: rgba(29, 94, 168, 0.15); }
+.btn-notebook:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-notebook:hover { background: rgba(29, 94, 168, 0.15); }
+}
 .notebook-empty {
   text-align: center;
   font-size: 0.85rem;
@@ -551,11 +561,19 @@ html, body {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out);
 }
-.lesson-btn:hover, .lesson-btn.is-active {
+.lesson-btn:active { transform: scale(0.98); }
+.lesson-btn.is-active {
   border-color: #805415;
   background: #f1e3c8;
   font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lesson-btn:hover {
+    border-color: #805415;
+    background: #f1e3c8;
+  }
 }
 .lesson-done { font-size: 0.74rem; color: #0c7152; font-weight: 700; }
 
@@ -581,8 +599,12 @@ html, body {
   font: inherit;
   font-size: 0.82rem;
   cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms var(--ease-out);
 }
-.mini-btn:hover { background: #e6d7b9; }
+.mini-btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .mini-btn:hover { background: #e6d7b9; }
+}
 .mini-btn.close { background: #24221e; color: #faf6ec; border-color: #24221e; }
 
 .prose {
@@ -646,7 +668,9 @@ html, body {
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
+  transition: transform 160ms var(--ease-out), opacity 160ms ease;
 }
+.btn-gold:active { transform: scale(0.97); }
 .open-book-hint { margin-top: 12px; font-size: 0.82rem; color: rgba(244, 239, 230, 0.65); }
 
 .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 80; }
