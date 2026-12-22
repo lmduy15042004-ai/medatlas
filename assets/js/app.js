@@ -5,6 +5,7 @@ const state = {
   readerFontSize: parseFloat(localStorage.getItem('med-atlas-font-size') || '16.5'),
   currentSubject: null,
   currentLesson: null,
+  currentMd: '',
   searchQuery: '',
 };
 
@@ -126,7 +127,9 @@ function parseMarkdown(md) {
     const hMatch = line.match(/^(#{1,3})\s+(.*)$/);
     if (hMatch) {
       const depth = hMatch[1].length;
-      html += `<h${depth}>${inlineMd(hMatch[2].trim())}</h${depth}>`;
+      const rawTitle = hMatch[2].trim();
+      const slug = 'sec-' + normalizeVi(rawTitle).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + i;
+      html += `<h${depth} id="${slug}">${inlineMd(rawTitle)}</h${depth}>`;
       i++;
       continue;
     }
@@ -211,8 +214,45 @@ function openBook(subject, num = '01') {
   el('openBookStage').hidden = false;
 }
 
+function renderToc() {
+  const wrap = el('spreadTocWrap');
+  const nav = el('spreadToc');
+  const headings = el('spreadContent').querySelectorAll('h2, h3');
+  if (!headings.length) {
+    wrap.hidden = true;
+    nav.innerHTML = '';
+    return;
+  }
+  wrap.hidden = false;
+  nav.innerHTML = Array.from(headings).map(h => {
+    const cls = h.tagName === 'H3' ? 'toc-link is-sub' : 'toc-link';
+    return `<button class="${cls}" type="button" data-target="${h.id}">${h.textContent}</button>`;
+  }).join('');
+  nav.querySelectorAll('[data-target]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = el(btn.dataset.target);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+function getDraftKey(subject, lesson) {
+  return `med-atlas-draft:${subject.id}:${lesson.id}`;
+}
+
+function setEditMode(isEditing) {
+  el('spreadEditor').hidden = !isEditing;
+  el('spreadContent').hidden = isEditing;
+  el('btnEditLesson').textContent = isEditing ? 'Đang sửa...' : 'Sửa / Chèn ảnh';
+  if (isEditing) {
+    el('editorTextarea').value = state.currentMd;
+    el('editorTextarea').focus();
+  }
+}
+
 async function loadLessonIntoSpread(subject, lesson) {
   state.currentLesson = lesson;
+  setEditMode(false);
   el('spreadLessons').querySelectorAll('.lesson-btn').forEach(b => {
     b.classList.toggle('is-active', b.dataset.lid === lesson.id);
   });
@@ -225,12 +265,20 @@ async function loadLessonIntoSpread(subject, lesson) {
   el('spreadContent').innerHTML = '<p style="color:#5f584d;">Đang mở trang sách...</p>';
 
   try {
-    const res = await fetch(lesson.file + '?v=' + Date.now());
-    if (!res.ok) throw new Error('Không tìm thấy file bài học.');
-    const md = await res.text();
-    el('spreadContent').innerHTML = parseMarkdown(md);
+    const draft = localStorage.getItem(getDraftKey(subject, lesson));
+    if (draft !== null) {
+      state.currentMd = draft;
+    } else {
+      const res = await fetch(lesson.file + '?v=' + Date.now());
+      if (!res.ok) throw new Error('Không tìm thấy file bài học.');
+      state.currentMd = await res.text();
+    }
+    el('spreadContent').innerHTML = parseMarkdown(state.currentMd);
+    renderToc();
   } catch (err) {
+    state.currentMd = '';
     el('spreadContent').innerHTML = `<div class="callout callout-ls"><div class="callout-title">Không tải được bài soạn</div><p>${err.message}</p></div>`;
+    renderToc();
   }
 }
 
@@ -312,6 +360,44 @@ async function init() {
     localStorage.setItem('med-atlas-font-size', state.readerFontSize);
     applyReaderFont();
   };
+  el('btnEditLesson').onclick = () => {
+    if (!state.currentSubject || !state.currentLesson) return;
+    setEditMode(el('spreadEditor').hidden);
+  };
+  el('btnCancelEdit').onclick = () => setEditMode(false);
+  el('btnSaveEdit').onclick = () => {
+    if (!state.currentSubject || !state.currentLesson) return;
+    state.currentMd = el('editorTextarea').value;
+    localStorage.setItem(getDraftKey(state.currentSubject, state.currentLesson), state.currentMd);
+    el('spreadContent').innerHTML = parseMarkdown(state.currentMd);
+    renderToc();
+    setEditMode(false);
+  };
+  el('btnDownloadMd').onclick = () => {
+    if (!state.currentLesson) return;
+    const blob = new Blob([el('editorTextarea').value], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (state.currentLesson.file || 'bai-soan.md').split('/').pop();
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  el('slideImageInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const ta = el('editorTextarea');
+      const snippet = `\n![Slide - ${file.name}](${reader.result})\n`;
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.slice(0, start) + snippet + ta.value.slice(end);
+      ta.focus();
+      e.target.value = '';
+    };
+    reader.readAsDataURL(file);
+  });
+
   el('btnBookmarkLesson').onclick = () => {
     if (!state.currentSubject || !state.currentLesson) return;
     const key = `${state.currentSubject.id}:${state.currentLesson.id}`;

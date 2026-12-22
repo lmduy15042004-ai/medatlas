@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=7" />
+  <link rel="stylesheet" href="assets/css/style.css?v=8" />
 </head>
 <body>
   <div class="room is-overview" id="roomRoot">
@@ -108,6 +108,11 @@
 
           <div class="page-section-label">Danh sách bài soạn</div>
           <div id="spreadLessons" class="spread-lessons"></div>
+
+          <div id="spreadTocWrap" class="spread-toc-wrap" hidden>
+            <div class="page-section-label" style="margin-top:18px;">Mục lục bài này</div>
+            <nav id="spreadToc" class="spread-toc" aria-label="Mục lục bài học"></nav>
+          </div>
         </div>
 
         <div class="book-gutter" aria-hidden="true"></div>
@@ -118,9 +123,25 @@
             <div class="page-right-tools">
               <button id="btnFontDecrease" class="mini-btn" type="button" title="Giảm cỡ chữ">A-</button>
               <button id="btnFontIncrease" class="mini-btn" type="button" title="Tăng cỡ chữ">A+</button>
+              <button id="btnEditLesson" class="mini-btn" type="button" title="Sửa bài hoặc chèn ảnh slide">Sửa / Chèn ảnh</button>
               <button id="btnBookmarkLesson" class="mini-btn" type="button">Lưu bài</button>
               <button id="btnCloseBook" class="mini-btn close" type="button" aria-label="Đóng sách">Đóng ✕</button>
             </div>
+          </div>
+          <div id="spreadEditor" class="spread-editor" hidden>
+            <div class="editor-toolbar">
+              <span class="editor-hint">Sửa Markdown trực tiếp (tự lưu nháp trên máy). Bấm <strong>Chèn ảnh slide</strong> để dán/tải ảnh trực tiếp vào vị trí con trỏ.</span>
+              <div class="editor-actions">
+                <label class="mini-btn" style="cursor:pointer;">
+                  + Chèn ảnh slide
+                  <input id="slideImageInput" type="file" accept="image/*" hidden />
+                </label>
+                <button id="btnSaveEdit" class="mini-btn close" type="button">Lưu xem trước</button>
+                <button id="btnDownloadMd" class="mini-btn" type="button">Tải .md</button>
+                <button id="btnCancelEdit" class="mini-btn" type="button">Hủy</button>
+              </div>
+            </div>
+            <textarea id="editorTextarea" class="editor-textarea" spellcheck="false" aria-label="Nội dung Markdown bài học"></textarea>
           </div>
           <div id="spreadContent" class="prose"></div>
           <div class="page-right-footer">
@@ -142,6 +163,6 @@
     </aside>
   </div>
 
-  <script src="assets/js/app.js?v=5"></script>
+  <script src="assets/js/app.js?v=8"></script>
 </body>
 </html>
