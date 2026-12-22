@@ -24,7 +24,13 @@
       "spineColor": "#2F4858",
       "description": "Bài soạn chuẩn hóa từ slide bài giảng, sách bộ môn và phác đồ Bộ Y tế.",
       "notebookUrl": "https://gemini.google.com/notebook/8f19956b-927a-48e0-83bd-c236d21ee31a",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "vi-khuan-lao-va-chan-doan",
+          "title": "Vi khuẩn lao và các phương pháp chẩn đoán lao",
+          "file": "content/lao/bai-01-vi-khuan-lao-va-chan-doan.md"
+        }
+      ]
     },
     {
       "id": "noi-than-kinh",
