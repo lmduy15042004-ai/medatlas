@@ -119,7 +119,7 @@ function parseMarkdown(md) {
         i++;
       }
       const inner = bodyLines.map(l => l.trim() === '' ? '' : `<p>${inlineMd(l)}</p>`).join('');
-      const cls = kind === 'ls' ? 'callout callout-ls' : 'callout';
+      const cls = kind === 'ls' ? 'callout callout-ls' : (kind === 'lecturer' ? 'callout callout-lecturer' : 'callout callout-vignette');
       html += `<div class="${cls}"><div class="callout-title">${inlineMd(title)}</div>${inner}</div>`;
       continue;
     }
