@@ -1,5 +1,5 @@
 const state = {
-  catalog: { subjects: [] },
+  catalog: { years: [], subjects: [] },
   bookmarks: JSON.parse(localStorage.getItem('med-atlas-bookmarks') || '[]'),
   completed: JSON.parse(localStorage.getItem('med-atlas-completed') || '[]'),
   readerFontSize: parseFloat(localStorage.getItem('med-atlas-font-size') || '16.5'),
@@ -8,21 +8,27 @@ const state = {
   searchQuery: '',
 };
 
-// Palette matching video_1.mp4 ivory/cream/gold/warm-sand spines
 const SPINE_THEMES = [
-  { bg: 'linear-gradient(90deg, #e7dfd0, #f5efe2, #dfd5c1)', dark: false },
-  { bg: 'linear-gradient(90deg, #ede6d8, #f7f2e8, #e0d7c5)', dark: false },
-  { bg: 'linear-gradient(90deg, #e5dac5, #f2ead9, #d8cab0)', dark: false },
-  { bg: 'linear-gradient(90deg, #d7b272, #e9c98d, #c69a4f)', dark: false, gold: true },
-  { bg: 'linear-gradient(90deg, #dfd6c5, #efe8da, #d2c6b1)', dark: false },
-  { bg: 'linear-gradient(90deg, #cfa560, #e1bd7e, #b88c44)', dark: false, gold: true },
-  { bg: 'linear-gradient(90deg, #c38c4e, #d8a66a, #aa7438)', dark: false, gold: true },
+  { bg: 'linear-gradient(90deg, #e7dfd0, #f5efe2, #dfd5c1)' },
+  { bg: 'linear-gradient(90deg, #ede6d8, #f7f2e8, #e0d7c5)' },
+  { bg: 'linear-gradient(90deg, #e5dac5, #f2ead9, #d8cab0)' },
+  { bg: 'linear-gradient(90deg, #d7b272, #e9c98d, #c69a4f)', gold: true },
+  { bg: 'linear-gradient(90deg, #dfd6c5, #efe8da, #d2c6b1)' },
+  { bg: 'linear-gradient(90deg, #cfa560, #e1bd7e, #b88c44)', gold: true },
+  { bg: 'linear-gradient(90deg, #c38c4e, #d8a66a, #aa7438)', gold: true },
 ];
 
 const el = (id) => document.getElementById(id);
 
 function normalizeVi(str) {
   return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+}
+
+function getAllSubjects() {
+  if (state.catalog.years && state.catalog.years.length) {
+    return state.catalog.years.flatMap(y => y.subjects || []);
+  }
+  return state.catalog.subjects || [];
 }
 
 function applyReaderFont() {
@@ -33,13 +39,19 @@ function updateBookmarkCount() {
   el('bookmarkCount').textContent = state.bookmarks.length;
 }
 
+function setOverviewMode(isOverview) {
+  const root = el('roomRoot');
+  root.classList.toggle('is-overview', isOverview);
+  el('btnToggleZoom').textContent = isOverview ? 'Vào kệ sách Y5' : 'Toàn cảnh phòng';
+}
+
 function renderShelf() {
   const row = el('booksRow');
   const q = normalizeVi(state.searchQuery);
-  const subjects = state.catalog.subjects.filter(s => {
+  const subjects = getAllSubjects().filter(s => {
     if (!q) return true;
     if (normalizeVi(s.title).includes(q) || normalizeVi(s.code).includes(q)) return true;
-    return s.lessons.some(l => normalizeVi(l.title).includes(q));
+    return (s.lessons || []).some(l => normalizeVi(l.title).includes(q));
   });
 
   if (!subjects.length) {
@@ -52,7 +64,6 @@ function renderShelf() {
     const num = String(idx + 1).padStart(2, '0');
     const cls = ['spine-btn'];
     if (theme.gold) cls.push('is-gold');
-    if (theme.dark) cls.push('is-dark');
     return `
       <button class="${cls.join(' ')}" type="button" data-sid="${s.id}" style="background:${theme.bg};" aria-label="Mở môn ${s.title}">
         <span class="spine-num">${num}</span>
@@ -66,11 +77,14 @@ function renderShelf() {
     const subj = subjects[idx];
     const onHover = () => {
       el('hoverTitle').textContent = `${String(idx + 1).padStart(2, '0')} · ${subj.title}`;
-      el('hoverDesc').textContent = `${subj.lessons.length} bài soạn · ${subj.notebookUrl ? 'Đã liên kết NotebookLM' : 'Chưa liên kết NotebookLM'} — Nhấn để mở sách`;
+      el('hoverDesc').textContent = `${(subj.lessons || []).length} bài soạn · ${subj.notebookUrl ? 'Đã liên kết NotebookLM' : 'Chưa liên kết NotebookLM'} — Nhấn để mở sách`;
     };
     btn.addEventListener('mouseenter', onHover);
     btn.addEventListener('focus', onHover);
-    btn.addEventListener('click', () => openBook(subj, String(idx + 1).padStart(2, '0')));
+    btn.addEventListener('click', () => {
+      setOverviewMode(false);
+      openBook(subj, String(idx + 1).padStart(2, '0'));
+    });
   });
 
   updateBookmarkCount();
@@ -167,14 +181,15 @@ function openBook(subject, num = '01') {
     nbEmpty.hidden = false;
   }
 
+  const lessons = subject.lessons || [];
   const lessonsWrap = el('spreadLessons');
-  if (!subject.lessons.length) {
-    lessonsWrap.innerHTML = '<div class="notebook-empty">Chưa có bài soạn nào trong môn này. Thêm file .md vào <code>content/</code> và khai báo trong <code>data/catalog.json</code>.</div>';
+  if (!lessons.length) {
+    lessonsWrap.innerHTML = '<div class="notebook-empty">Chưa có bài soạn nào trong môn này.</div>';
     el('spreadLessonMeta').textContent = subject.title;
-    el('spreadContent').innerHTML = `<p style="color:#5f584d;">Môn <strong>${subject.title}</strong> hiện chưa có bài học Markdown. Bạn có thể bấm nút <strong>Mở NotebookLM của môn ↗</strong> bên trái để ôn trực tiếp trên notebook.</p>`;
+    el('spreadContent').innerHTML = `<p style="color:#5f584d;">Môn <strong>${subject.title}</strong> hiện chưa có bài học Markdown.</p>`;
     el('btnCompleteLesson').hidden = true;
   } else {
-    lessonsWrap.innerHTML = subject.lessons.map(l => {
+    lessonsWrap.innerHTML = lessons.map(l => {
       const done = state.completed.includes(`${subject.id}:${l.id}`);
       return `
         <button class="lesson-btn" type="button" data-lid="${l.id}">
@@ -185,11 +200,11 @@ function openBook(subject, num = '01') {
     }).join('');
     lessonsWrap.querySelectorAll('[data-lid]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const lesson = subject.lessons.find(x => x.id === btn.dataset.lid);
+        const lesson = lessons.find(x => x.id === btn.dataset.lid);
         if (lesson) loadLessonIntoSpread(subject, lesson);
       });
     });
-    loadLessonIntoSpread(subject, subject.lessons[0]);
+    loadLessonIntoSpread(subject, lessons[0]);
   }
 
   el('bookBackdrop').hidden = false;
@@ -210,7 +225,7 @@ async function loadLessonIntoSpread(subject, lesson) {
   el('spreadContent').innerHTML = '<p style="color:#5f584d;">Đang mở trang sách...</p>';
 
   try {
-    const res = await fetch(lesson.file);
+    const res = await fetch(lesson.file + '?v=' + Date.now());
     if (!res.ok) throw new Error('Không tìm thấy file bài học.');
     const md = await res.text();
     el('spreadContent').innerHTML = parseMarkdown(md);
@@ -230,21 +245,23 @@ function renderBookmarksDrawer() {
     wrap.innerHTML = '<p style="color:rgba(244,239,230,0.65);font-size:0.9rem;">Bạn chưa lưu bài nào.</p>';
     return;
   }
+  const all = getAllSubjects();
   wrap.innerHTML = state.bookmarks.map(key => {
     const [sid, lid] = key.split(':');
-    const subj = state.catalog.subjects.find(s => s.id === sid);
-    const lesson = subj?.lessons.find(l => l.id === lid);
+    const subj = all.find(s => s.id === sid);
+    const lesson = (subj?.lessons || []).find(l => l.id === lid);
     if (!subj || !lesson) return '';
     return `<div class="bm-item" data-open="${sid}:${lid}"><strong>${lesson.title}</strong><div style="font-size:0.8rem;opacity:0.7;">${subj.title}</div></div>`;
   }).join('');
   wrap.querySelectorAll('[data-open]').forEach(item => {
     item.addEventListener('click', () => {
       const [sid, lid] = item.dataset.open.split(':');
-      const subj = state.catalog.subjects.find(s => s.id === sid);
-      const lesson = subj?.lessons.find(l => l.id === lid);
+      const subj = all.find(s => s.id === sid);
+      const lesson = (subj?.lessons || []).find(l => l.id === lid);
       el('bmBackdrop').hidden = true;
       el('bmDrawer').hidden = true;
       if (subj && lesson) {
+        setOverviewMode(false);
         openBook(subj);
         loadLessonIntoSpread(subj, lesson);
       }
@@ -254,15 +271,27 @@ function renderBookmarksDrawer() {
 
 async function init() {
   applyReaderFont();
+  setOverviewMode(true);
   const res = await fetch('data/catalog.json?v=' + Date.now());
   state.catalog = await res.json();
   renderShelf();
 
+  el('btnEnterShelf').onclick = () => setOverviewMode(false);
+  el('btnToggleZoom').onclick = () => setOverviewMode(!el('roomRoot').classList.contains('is-overview'));
+  el('btnHome').onclick = () => {
+    closeBook();
+    setOverviewMode(true);
+  };
+  el('y6Shelf').onclick = () => {
+    el('hoverTitle').textContent = 'Y6 · Thư viện Y6 (Đang khóa)';
+    el('hoverDesc').textContent = 'Kệ sách năm 6 đang được chuẩn bị — Coming soon…';
+  };
+
   el('globalSearch').addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
+    if (e.target.value.trim()) setOverviewMode(false);
     renderShelf();
   });
-  el('btnHome').onclick = () => closeBook();
   el('btnCloseBook').onclick = closeBook;
   el('bookBackdrop').onclick = closeBook;
   document.addEventListener('keydown', (e) => {

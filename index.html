@@ -3,24 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Góc học y khoa — Interactive Library Shelf</title>
+  <title>Góc học y khoa — Interactive Library</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
 </head>
 <body>
-  <div class="room">
-    <!-- Ambient desk lamp glow -->
+  <div class="room is-overview" id="roomRoot">
+    <!-- Ambient warm glow & moonlit window backdrop -->
     <div class="lamp-glow" aria-hidden="true"></div>
+    <div class="room-window" aria-hidden="true">
+      <div class="moon"></div>
+      <div class="star s1"></div>
+      <div class="star s2"></div>
+      <div class="star s3"></div>
+    </div>
 
     <!-- Top minimal bar -->
     <header class="topbar">
-      <button class="topbar-brand" id="btnHome" type="button" aria-label="Về kệ sách">
+      <button class="topbar-brand" id="btnHome" type="button" aria-label="Về toàn cảnh phòng">
         <span class="brand-dot"></span>
         <span>Góc học y khoa</span>
       </button>
       <div class="topbar-actions">
+        <button id="btnToggleZoom" class="topbar-pill" type="button">Toàn cảnh phòng</button>
         <div class="search-mini">
           <input id="globalSearch" type="search" placeholder="Tìm môn / bài..." aria-label="Tìm môn hoặc bài học" />
         </div>
@@ -28,7 +35,7 @@
       </div>
     </header>
 
-    <!-- Main Shelf Stage -->
+    <!-- Main Room / Shelf Stage -->
     <main class="stage" id="shelfStage">
       <div class="room-decor-left" aria-hidden="true">
         <div class="desk-lamp">
@@ -38,27 +45,38 @@
         </div>
       </div>
 
-      <section class="shelf-wrap" aria-label="Kệ sách các môn học">
+      <section class="shelf-wrap" aria-label="Kệ sách Y5 và Y6">
         <div class="hero-caption">
-          <div class="hero-kicker">Thư viện tương tác</div>
+          <div class="hero-kicker">Thư viện tương tác · ĐHYK Phạm Ngọc Thạch</div>
           <h1 class="hero-title">Góc học<br />y khoa</h1>
+          <button id="btnEnterShelf" class="enter-shelf-btn" type="button">Phóng to vào kệ sách Y5 →</button>
         </div>
 
         <div class="shelf-frame">
+          <!-- Tier 1: Y5 -->
+          <div class="tier-header">
+            <span class="tier-badge">Y5</span>
+            <span class="tier-label">Học kì 2 (10 môn) + Ngoại Nhi</span>
+          </div>
           <div class="books-row" id="booksRow"></div>
           <div class="shelf-brass-bar" aria-hidden="true"></div>
           <div class="shelf-wood" aria-hidden="true"></div>
 
-          <!-- Lower decorative shelf -->
-          <div class="shelf-lower" aria-hidden="true">
-            <div class="lower-books">
+          <!-- Tier 2: Y6 (Locked) -->
+          <div class="shelf-lower is-locked" id="y6Shelf" role="button" tabindex="0" aria-label="Thư viện Y6 đang khóa">
+            <div class="tier-header lower">
+              <span class="tier-badge locked">Y6</span>
+              <span class="tier-label">Thư viện Y6 · <strong>Coming soon…</strong></span>
+              <span class="lock-pill">🔒 Đang khóa</span>
+            </div>
+            <div class="lower-books" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
-            <div class="shelf-wood-lower"></div>
+            <div class="shelf-wood-lower" aria-hidden="true"></div>
           </div>
         </div>
 
-        <!-- Hover preview bar (like video_1.mp4 bottom-center caption) -->
+        <!-- Hover preview bar -->
         <div class="hover-info" id="hoverInfo">
           <div class="hover-info-title" id="hoverTitle">Di chuột vào một cuốn sách</div>
           <div class="hover-info-desc" id="hoverDesc">Nhấn vào gáy sách để mở trang sách hai mặt và truy cập NotebookLM của môn.</div>
@@ -66,17 +84,16 @@
       </section>
     </main>
 
-    <!-- Open Book Modal (2-page spread like video_1.mp4) -->
+    <!-- Open Book Modal (2-page spread) -->
     <div class="book-backdrop" id="bookBackdrop" hidden></div>
     <section class="open-book-stage" id="openBookStage" role="dialog" aria-modal="true" aria-labelledby="spreadSubjectTitle" hidden>
       <div class="open-book-spread" id="openBookSpread">
-        <!-- Left Page: Subject Overview + NotebookLM + Lesson List -->
         <div class="book-page book-page-left">
           <div class="page-top-meta">
             <span id="spreadCode" class="page-code">01</span>
             <span id="spreadCategory" class="page-cat">Chuyên khoa</span>
           </div>
-          <h2 id="spreadSubjectTitle" class="page-subject-title">Ngoại Tiêu Hóa</h2>
+          <h2 id="spreadSubjectTitle" class="page-subject-title">Lâm Sàng Bệnh Phổi và Lao</h2>
           <p id="spreadSubjectDesc" class="page-subject-desc"></p>
 
           <div class="page-notebook-area">
@@ -92,7 +109,6 @@
 
         <div class="book-gutter" aria-hidden="true"></div>
 
-        <!-- Right Page: Full Lesson Content (Reader) -->
         <div class="book-page book-page-right">
           <div class="page-right-bar">
             <div id="spreadLessonMeta" class="page-lesson-meta">Chọn một bài bên trái để đọc</div>
@@ -123,6 +139,6 @@
     </aside>
   </div>
 
-  <script src="assets/js/app.js?v=3"></script>
+  <script src="assets/js/app.js?v=4"></script>
 </body>
 </html>

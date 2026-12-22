@@ -1,51 +1,165 @@
 {
-  "subjects": [
+  "years": [
     {
-      "id": "ngoai-tieu-hoa",
-      "code": "NTH",
-      "title": "Ngoại Tiêu Hóa",
-      "category": "Ngoại khoa",
-      "spineColor": "#805415",
-      "description": "Các bài soạn cấp cứu bụng ngoại khoa, bệnh án mẫu nguyên văn và câu hỏi lâm sàng LS.",
-      "notebookUrl": "https://notebooklm.google.com/",
-      "lessons": [
+      "id": "y5",
+      "title": "Y5 — Lâm sàng & Chuyên khoa",
+      "subtitle": "Học kì 2 (10 môn) + Ngoại Nhi",
+      "locked": false,
+      "subjects": [
         {
-          "id": "viem-ruot-thua",
-          "title": "Viêm ruột thừa cấp",
-          "file": "content/ngoai-tieu-hoa/bai-01-viem-ruot-thua.md"
-        }
-      ]
-    },
-    {
-      "id": "lao",
-      "code": "LAO",
-      "title": "Lâm Sàng Bệnh Phổi và Lao",
-      "category": "Nội chuyên khoa",
-      "spineColor": "#2F4858",
-      "description": "Bài soạn chuẩn hóa từ slide bài giảng, sách bộ môn và phác đồ Bộ Y tế.",
-      "notebookUrl": "https://gemini.google.com/notebook/8f19956b-927a-48e0-83bd-c236d21ee31a",
-      "lessons": [
-        {
-          "id": "vi-khuan-lao-va-chan-doan",
-          "title": "Vi khuẩn lao và các phương pháp chẩn đoán lao",
-          "file": "content/lao/bai-01-vi-khuan-lao-va-chan-doan.md"
+          "id": "lao",
+          "code": "LAO",
+          "title": "Lâm Sàng Bệnh Phổi và Lao",
+          "category": "Y5 · HK2",
+          "description": "Bài soạn chuẩn hóa từ slide bài giảng, sách bộ môn và phác đồ Bộ Y tế 2024.",
+          "notebookUrl": "https://gemini.google.com/notebook/8f19956b-927a-48e0-83bd-c236d21ee31a",
+          "lessons": [
+            {
+              "id": "vi-khuan-lao-va-chan-doan",
+              "title": "Vi khuẩn lao và các phương pháp chẩn đoán lao",
+              "file": "content/lao/bai-01-vi-khuan-lao-va-chan-doan.md"
+            },
+            {
+              "id": "xet-nghiem-lao-va-lao-khang-thuoc",
+              "title": "Xét nghiệm chẩn đoán lao và lao kháng thuốc",
+              "file": "content/lao/bai-02-xet-nghiem-lao-va-lao-khang-thuoc.md"
+            }
+          ]
         },
         {
-          "id": "xet-nghiem-lao-va-lao-khang-thuoc",
-          "title": "Xét nghiệm chẩn đoán lao và lao kháng thuốc",
-          "file": "content/lao/bai-02-xet-nghiem-lao-va-lao-khang-thuoc.md"
+          "id": "ngoai-nhi",
+          "code": "NNHI",
+          "title": "Ngoại Nhi",
+          "category": "Y5 · HK1",
+          "description": "Đủ 7 bài theo đề cương Ngoại Nhi (BV Nhi Đồng 2 — ĐHYK Phạm Ngọc Thạch).",
+          "notebookUrl": "https://gemini.google.com/notebook/dc4c4ec7-76dd-43a9-a2a3-bacd54cf2709",
+          "lessons": [
+            {
+              "id": "long-ruot",
+              "title": "Lồng ruột cấp ở trẻ em",
+              "file": "content/ngoai-nhi/bai-01-long-ruot.md"
+            },
+            {
+              "id": "hirschsprung",
+              "title": "Bệnh Hirschsprung",
+              "file": "content/ngoai-nhi/bai-02-hirschsprung.md"
+            },
+            {
+              "id": "tac-duong-tieu-hoa-so-sinh",
+              "title": "Đại cương tắc đường tiêu hóa ở trẻ sơ sinh",
+              "file": "content/ngoai-nhi/bai-03-tac-duong-tieu-hoa-so-sinh.md"
+            },
+            {
+              "id": "hoi-chung-biu-cap",
+              "title": "Hội chứng bìu cấp",
+              "file": "content/ngoai-nhi/bai-04-hoi-chung-biu-cap.md"
+            },
+            {
+              "id": "di-tat-duong-tiet-nieu",
+              "title": "Đại cương về dị tật đường tiết niệu",
+              "file": "content/ngoai-nhi/bai-05-di-tat-duong-tiet-nieu.md"
+            },
+            {
+              "id": "dau-bung-cap-tre-em",
+              "title": "Đau bụng cấp ở trẻ em",
+              "file": "content/ngoai-nhi/bai-06-dau-bung-cap-tre-em.md"
+            },
+            {
+              "id": "viem-ruot-thua-tre-em",
+              "title": "Viêm ruột thừa cấp ở trẻ em",
+              "file": "content/ngoai-nhi/bai-07-viem-ruot-thua-tre-em.md"
+            }
+          ]
+        },
+        {
+          "id": "da-lieu",
+          "code": "DL",
+          "title": "Da liễu",
+          "category": "Y5 · HK2",
+          "description": "Học phần Da liễu — BV Da Liễu TP.HCM.",
+          "notebookUrl": null,
+          "lessons": []
+        },
+        {
+          "id": "tam-than",
+          "code": "TT",
+          "title": "Tâm thần",
+          "category": "Y5 · HK2",
+          "description": "Học phần Tâm thần — BV Tâm thần & BV An Bình.",
+          "notebookUrl": null,
+          "lessons": []
+        },
+        {
+          "id": "huyet-hoc",
+          "code": "HH",
+          "title": "Huyết học",
+          "category": "Y5 · HK2",
+          "description": "Học phần Huyết học — BV Truyền máu Huyết học.",
+          "notebookUrl": null,
+          "lessons": []
+        },
+        {
+          "id": "mat",
+          "code": "MAT",
+          "title": "Mắt",
+          "category": "Y5 · HK2",
+          "description": "Học phần Mắt — BV Nguyễn Trãi & BV Nguyễn Tri Phương.",
+          "notebookUrl": null,
+          "lessons": []
+        },
+        {
+          "id": "noi-than-kinh",
+          "code": "NTK",
+          "title": "Nội thần kinh",
+          "category": "Y5 · HK2",
+          "description": "Học phần Nội thần kinh — BV Nguyễn Tri Phương & BV An Bình.",
+          "notebookUrl": null,
+          "lessons": []
+        },
+        {
+          "id": "ngoai-than-kinh",
+          "code": "NGTK",
+          "title": "Ngoại thần kinh",
+          "category": "Y5 · HK2",
+          "description": "Học phần Ngoại thần kinh — BV PHCN-ĐTBNN & BV Nhân dân 115.",
+          "notebookUrl": null,
+          "lessons": []
+        },
+        {
+          "id": "tai-mui-hong",
+          "code": "TMH",
+          "title": "Tai Mũi Họng",
+          "category": "Y5 · HK2",
+          "description": "Học phần Tai Mũi Họng — BV Nhân dân Gia Định & BV Nhi đồng 1.",
+          "notebookUrl": null,
+          "lessons": []
+        },
+        {
+          "id": "lao-khoa",
+          "code": "LK",
+          "title": "Lão khoa",
+          "category": "Y5 · HK2",
+          "description": "Học phần Lão khoa — BV Thống Nhất.",
+          "notebookUrl": null,
+          "lessons": []
+        },
+        {
+          "id": "phap-y",
+          "code": "PY",
+          "title": "Pháp y",
+          "category": "Y5 · HK2",
+          "description": "Học phần Pháp y (lý thuyết).",
+          "notebookUrl": null,
+          "lessons": []
         }
       ]
     },
     {
-      "id": "noi-than-kinh",
-      "code": "NTK",
-      "title": "Nội Thần Kinh",
-      "category": "Nội chuyên khoa",
-      "spineColor": "#5C2D3A",
-      "description": "Tổng hợp kiến thức bệnh học thần kinh lâm sàng, ghi chú giảng viên và ca bệnh mẫu.",
-      "notebookUrl": null,
-      "lessons": []
+      "id": "y6",
+      "title": "Y6 — Thư viện Y6",
+      "subtitle": "Đang khóa · Coming soon…",
+      "locked": true,
+      "subjects": []
     }
   ]
 }
