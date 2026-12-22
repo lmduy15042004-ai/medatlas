@@ -1,64 +1,40 @@
 const state = {
   catalog: { subjects: [] },
-  viewMode: localStorage.getItem('med-atlas-view') || 'shelf',
   bookmarks: JSON.parse(localStorage.getItem('med-atlas-bookmarks') || '[]'),
   completed: JSON.parse(localStorage.getItem('med-atlas-completed') || '[]'),
-  lastRead: JSON.parse(localStorage.getItem('med-atlas-last') || 'null'),
-  readerFontSize: parseFloat(localStorage.getItem('med-atlas-font-size') || '17.5'),
-  readerFont: localStorage.getItem('med-atlas-font') || 'sans',
+  readerFontSize: parseFloat(localStorage.getItem('med-atlas-font-size') || '16.5'),
   currentSubject: null,
   currentLesson: null,
   searchQuery: '',
 };
 
+// Palette matching video_1.mp4 ivory/cream/gold/warm-sand spines
+const SPINE_THEMES = [
+  { bg: 'linear-gradient(90deg, #e7dfd0, #f5efe2, #dfd5c1)', dark: false },
+  { bg: 'linear-gradient(90deg, #ede6d8, #f7f2e8, #e0d7c5)', dark: false },
+  { bg: 'linear-gradient(90deg, #e5dac5, #f2ead9, #d8cab0)', dark: false },
+  { bg: 'linear-gradient(90deg, #d7b272, #e9c98d, #c69a4f)', dark: false, gold: true },
+  { bg: 'linear-gradient(90deg, #dfd6c5, #efe8da, #d2c6b1)', dark: false },
+  { bg: 'linear-gradient(90deg, #cfa560, #e1bd7e, #b88c44)', dark: false, gold: true },
+  { bg: 'linear-gradient(90deg, #c38c4e, #d8a66a, #aa7438)', dark: false, gold: true },
+];
+
 const el = (id) => document.getElementById(id);
-
-function applyReaderPrefs() {
-  document.documentElement.style.setProperty('--reader-size', `${state.readerFontSize}px`);
-  const family = state.readerFont === 'serif'
-    ? "'Noto Serif', 'Lora', serif"
-    : "'Be Vietnam Pro', system-ui, sans-serif";
-  document.documentElement.style.setProperty('--reader-font', family);
-  const toggle = el('btnFontToggle');
-  if (toggle) toggle.textContent = state.readerFont === 'serif' ? 'Sans' : 'Serif';
-}
-
-function updateThemeIcon() {
-  const theme = document.documentElement.getAttribute('data-theme');
-  el('themeIcon').textContent = theme === 'dark' ? '☀' : '☾';
-}
-
-function initTheme() {
-  updateThemeIcon();
-  el('themeToggle').addEventListener('click', () => {
-    const cur = document.documentElement.getAttribute('data-theme');
-    const next = cur === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('med-atlas-theme', next);
-    updateThemeIcon();
-  });
-}
 
 function normalizeVi(str) {
   return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 }
 
-function getCompletedCount(subject) {
-  return subject.lessons.filter(l => state.completed.includes(`${subject.id}:${l.id}`)).length;
+function applyReaderFont() {
+  document.documentElement.style.setProperty('--reader-size', `${state.readerFontSize}px`);
 }
 
-function renderContinue() {
-  const card = el('continueCard');
-  if (!state.lastRead) { card.hidden = true; return; }
-  const subj = state.catalog.subjects.find(s => s.id === state.lastRead.subjectId);
-  const lesson = subj?.lessons.find(l => l.id === state.lastRead.lessonId);
-  if (!subj || !lesson) { card.hidden = true; return; }
-  el('continueTitle').textContent = `${subj.title} — ${lesson.title}`;
-  card.hidden = false;
-  el('continueBtn').onclick = () => openLesson(subj, lesson);
+function updateBookmarkCount() {
+  el('bookmarkCount').textContent = state.bookmarks.length;
 }
 
-function renderLibrary() {
+function renderShelf() {
+  const row = el('booksRow');
   const q = normalizeVi(state.searchQuery);
   const subjects = state.catalog.subjects.filter(s => {
     if (!q) return true;
@@ -66,194 +42,57 @@ function renderLibrary() {
     return s.lessons.some(l => normalizeVi(l.title).includes(q));
   });
 
-  const shelfWrap = el('bookshelfContainer');
-  const listWrap = el('listContainer');
-  shelfWrap.hidden = state.viewMode !== 'shelf';
-  listWrap.hidden = state.viewMode !== 'list';
-  el('btnShelfView').classList.toggle('is-active', state.viewMode === 'shelf');
-  el('btnListView').classList.toggle('is-active', state.viewMode === 'list');
-
   if (!subjects.length) {
-    shelfWrap.innerHTML = '<p class="subtitle">Không tìm thấy môn học hoặc bài phù hợp.</p>';
-    listWrap.innerHTML = '<p class="subtitle">Không tìm thấy môn học hoặc bài phù hợp.</p>';
+    row.innerHTML = '<div style="color:rgba(244,239,230,0.7);padding:40px 0;">Không tìm thấy môn học hoặc bài phù hợp.</div>';
     return;
   }
 
-  // Shelf view
-  shelfWrap.innerHTML = `
-    <div class="shelf-row">
-      ${subjects.map(s => {
-        const done = getCompletedCount(s);
-        return `
-          <button class="book-card" type="button" data-subject-id="${s.id}" aria-label="Mở môn ${s.title}">
-            <div class="book-spine" style="background: linear-gradient(145deg, ${s.spineColor}, #1e1c1a);">
-              <span class="spine-code">${s.code}</span>
-              <span class="spine-title">${s.title}</span>
-              <span class="spine-band"></span>
-            </div>
-            <div class="book-meta">
-              <div class="book-title-below">${s.title}</div>
-              <div class="book-progress">${done}/${s.lessons.length} bài hoàn thành</div>
-            </div>
-          </button>
-        `;
-      }).join('')}
-      <div class="shelf-plank" aria-hidden="true"></div>
-    </div>
-  `;
-
-  // List view
-  listWrap.innerHTML = subjects.map(s => {
-    const done = getCompletedCount(s);
-    const nb = s.notebookUrl
-      ? `<a class="btn-notebook" href="${s.notebookUrl}" target="_blank" rel="noopener noreferrer">NotebookLM ↗</a>`
-      : '';
+  row.innerHTML = subjects.map((s, idx) => {
+    const theme = SPINE_THEMES[idx % SPINE_THEMES.length];
+    const num = String(idx + 1).padStart(2, '0');
+    const cls = ['spine-btn'];
+    if (theme.gold) cls.push('is-gold');
+    if (theme.dark) cls.push('is-dark');
     return `
-      <div class="list-row">
-        <div>
-          <div class="list-row-title">${s.title}</div>
-          <div class="list-row-meta">${s.code} · ${s.lessons.length} bài học · Hoàn thành ${done}/${s.lessons.length}</div>
-        </div>
-        <div class="list-row-actions">
-          ${nb}
-          <button class="btn-secondary" type="button" data-subject-id="${s.id}">Mở môn</button>
-        </div>
-      </div>
+      <button class="${cls.join(' ')}" type="button" data-sid="${s.id}" style="background:${theme.bg};" aria-label="Mở môn ${s.title}">
+        <span class="spine-num">${num}</span>
+        <span class="spine-label">${s.title}</span>
+        <span class="spine-dot"></span>
+      </button>
     `;
   }).join('');
 
-  document.querySelectorAll('[data-subject-id]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const subj = state.catalog.subjects.find(x => x.id === btn.dataset.subjectId);
-      if (subj) openDrawer(subj);
-    });
+  row.querySelectorAll('[data-sid]').forEach((btn, idx) => {
+    const subj = subjects[idx];
+    const onHover = () => {
+      el('hoverTitle').textContent = `${String(idx + 1).padStart(2, '0')} · ${subj.title}`;
+      el('hoverDesc').textContent = `${subj.lessons.length} bài soạn · ${subj.notebookUrl ? 'Đã liên kết NotebookLM' : 'Chưa liên kết NotebookLM'} — Nhấn để mở sách`;
+    };
+    btn.addEventListener('mouseenter', onHover);
+    btn.addEventListener('focus', onHover);
+    btn.addEventListener('click', () => openBook(subj, String(idx + 1).padStart(2, '0')));
   });
 
-  renderContinue();
   updateBookmarkCount();
-}
-
-function updateBookmarkCount() {
-  el('bookmarkCount').textContent = state.bookmarks.length;
-}
-
-function renderBookmarks() {
-  const wrap = el('bookmarksList');
-  if (!state.bookmarks.length) {
-    wrap.innerHTML = '<p class="subtitle">Bạn chưa lưu bài học nào.</p>';
-    return;
-  }
-  const items = state.bookmarks.map(key => {
-    const [sid, lid] = key.split(':');
-    const subj = state.catalog.subjects.find(s => s.id === sid);
-    const lesson = subj?.lessons.find(l => l.id === lid);
-    if (!subj || !lesson) return '';
-    return `
-      <div class="list-row">
-        <div>
-          <div class="list-row-title">${lesson.title}</div>
-          <div class="list-row-meta">${subj.title}</div>
-        </div>
-        <div class="list-row-actions">
-          <button class="btn-primary" type="button" data-open="${sid}:${lid}">Đọc lại</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-  wrap.innerHTML = items || '<p class="subtitle">Bạn chưa lưu bài học nào.</p>';
-  wrap.querySelectorAll('[data-open]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const [sid, lid] = btn.dataset.open.split(':');
-      const subj = state.catalog.subjects.find(s => s.id === sid);
-      const lesson = subj?.lessons.find(l => l.id === lid);
-      if (subj && lesson) openLesson(subj, lesson);
-    });
-  });
-}
-
-function openDrawer(subject) {
-  state.currentSubject = subject;
-  el('drawerCategory').textContent = subject.category || 'Môn học';
-  el('drawerTitle').textContent = subject.title;
-  el('drawerDesc').textContent = subject.description || '';
-
-  const nbBtn = el('drawerNotebookBtn');
-  const nbEmpty = el('drawerNotebookEmpty');
-  if (subject.notebookUrl) {
-    nbBtn.href = subject.notebookUrl;
-    nbBtn.hidden = false;
-    nbEmpty.hidden = true;
-  } else {
-    nbBtn.hidden = true;
-    nbEmpty.hidden = false;
-  }
-
-  const list = el('drawerLessons');
-  if (!subject.lessons.length) {
-    list.innerHTML = '<p class="subtitle">Chưa có bài soạn nào trong môn này. Hãy thêm file .md vào thư mục content/ và khai báo trong data/catalog.json.</p>';
-  } else {
-    list.innerHTML = subject.lessons.map(l => {
-      const done = state.completed.includes(`${subject.id}:${l.id}`);
-      return `
-        <button class="lesson-item" type="button" data-lesson-id="${l.id}">
-          <span>${l.title}</span>
-          <span class="lesson-status ${done ? 'done' : ''}">${done ? 'Đã xong' : 'Chưa học'}</span>
-        </button>
-      `;
-    }).join('');
-    list.querySelectorAll('[data-lesson-id]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const lesson = subject.lessons.find(x => x.id === btn.dataset.lessonId);
-        closeDrawer();
-        openLesson(subject, lesson);
-      });
-    });
-  }
-
-  el('drawerBackdrop').hidden = false;
-  el('subjectDrawer').hidden = false;
-}
-
-function closeDrawer() {
-  el('drawerBackdrop').hidden = true;
-  el('subjectDrawer').hidden = true;
-}
-
-function showView(name) {
-  ['libraryView', 'bookmarksView', 'readerView'].forEach(id => {
-    el(id).hidden = id !== `${name}View`;
-  });
-  document.querySelectorAll('.nav-link').forEach(btn => {
-    btn.classList.toggle('is-active', btn.dataset.nav === name);
-  });
-  if (name === 'library') renderLibrary();
-  if (name === 'bookmarks') renderBookmarks();
-  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function inlineMd(text) {
   return text
-    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img alt="$1" src="$2" loading="lazy" />')
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img alt="$1" src="$2" style="max-width:100%;border-radius:6px;margin:10px 0;" loading="lazy" />')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
-function slugify(s) {
-  return normalizeVi(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-
 function parseMarkdown(md) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   let html = '';
-  const toc = [];
   let i = 0;
 
   while (i < lines.length) {
     const line = lines[i];
 
-    // Custom Callouts: > [!LECTURER] / > [!VIGNETTE] / > [!LS]
     const calloutMatch = line.match(/^>\s*\[!(LECTURER|VIGNETTE|LS)\]\s*(.*)$/i);
     if (calloutMatch) {
       const kind = calloutMatch[1].toLowerCase();
@@ -265,24 +104,19 @@ function parseMarkdown(md) {
         i++;
       }
       const inner = bodyLines.map(l => l.trim() === '' ? '' : `<p>${inlineMd(l)}</p>`).join('');
-      const cls = kind === 'lecturer' ? 'callout-lecturer' : kind === 'vignette' ? 'callout-vignette' : 'callout-ls';
-      html += `<div class="callout ${cls}"><div class="callout-title">${inlineMd(title)}</div>${inner}</div>`;
+      const cls = kind === 'ls' ? 'callout callout-ls' : 'callout';
+      html += `<div class="${cls}"><div class="callout-title">${inlineMd(title)}</div>${inner}</div>`;
       continue;
     }
 
-    // Headings
     const hMatch = line.match(/^(#{1,3})\s+(.*)$/);
     if (hMatch) {
       const depth = hMatch[1].length;
-      const text = hMatch[2].trim();
-      const id = slugify(text);
-      if (depth >= 2) toc.push({ depth, text, id });
-      html += `<h${depth} id="${id}">${inlineMd(text)}</h${depth}>`;
+      html += `<h${depth}>${inlineMd(hMatch[2].trim())}</h${depth}>`;
       i++;
       continue;
     }
 
-    // Tables
     if (line.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
       const headers = line.split('|').map(c => c.trim()).filter(Boolean);
       i += 2;
@@ -296,7 +130,6 @@ function parseMarkdown(md) {
       continue;
     }
 
-    // Lists
     if (/^\s*[-*]\s+/.test(line)) {
       let items = '';
       while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
@@ -311,115 +144,144 @@ function parseMarkdown(md) {
     html += `<p>${inlineMd(line)}</p>`;
     i++;
   }
-
-  return { html, toc };
+  return html;
 }
 
-async function openLesson(subject, lesson) {
+function openBook(subject, num = '01') {
   state.currentSubject = subject;
-  state.currentLesson = lesson;
-  state.lastRead = { subjectId: subject.id, lessonId: lesson.id };
-  localStorage.setItem('med-atlas-last', JSON.stringify(state.lastRead));
+  state.currentLesson = null;
 
-  showView('reader');
-  el('readerBreadcrumbs').innerHTML = `
-    <button type="button" id="bcLib">Thư viện</button>
-    <span>/</span>
-    <button type="button" id="bcSubj">${subject.title}</button>
-    <span>/</span>
-    <span>${lesson.title}</span>
-  `;
-  el('bcLib').onclick = () => showView('library');
-  el('bcSubj').onclick = () => openDrawer(subject);
+  el('spreadCode').textContent = num;
+  el('spreadCategory').textContent = subject.category || 'Chuyên khoa';
+  el('spreadSubjectTitle').textContent = subject.title;
+  el('spreadSubjectDesc').textContent = subject.description || '';
 
-  const nb = el('readerNotebookLink');
+  const nbBtn = el('spreadNotebookBtn');
+  const nbEmpty = el('spreadNotebookEmpty');
   if (subject.notebookUrl) {
-    nb.href = subject.notebookUrl;
-    nb.hidden = false;
+    nbBtn.href = subject.notebookUrl;
+    nbBtn.hidden = false;
+    nbEmpty.hidden = true;
   } else {
-    nb.hidden = true;
+    nbBtn.hidden = true;
+    nbEmpty.hidden = false;
   }
 
-  const key = `${subject.id}:${lesson.id}`;
-  el('btnBookmarkLesson').textContent = state.bookmarks.includes(key) ? 'Đã lưu' : 'Lưu bài';
-  el('btnCompleteLesson').textContent = state.completed.includes(key) ? 'Đã hoàn thành ✓' : 'Đánh dấu hoàn thành';
+  const lessonsWrap = el('spreadLessons');
+  if (!subject.lessons.length) {
+    lessonsWrap.innerHTML = '<div class="notebook-empty">Chưa có bài soạn nào trong môn này. Thêm file .md vào <code>content/</code> và khai báo trong <code>data/catalog.json</code>.</div>';
+    el('spreadLessonMeta').textContent = subject.title;
+    el('spreadContent').innerHTML = `<p style="color:#5f584d;">Môn <strong>${subject.title}</strong> hiện chưa có bài học Markdown. Bạn có thể bấm nút <strong>Mở NotebookLM của môn ↗</strong> bên trái để ôn trực tiếp trên notebook.</p>`;
+    el('btnCompleteLesson').hidden = true;
+  } else {
+    lessonsWrap.innerHTML = subject.lessons.map(l => {
+      const done = state.completed.includes(`${subject.id}:${l.id}`);
+      return `
+        <button class="lesson-btn" type="button" data-lid="${l.id}">
+          <span>${l.title}</span>
+          ${done ? '<span class="lesson-done">✓</span>' : ''}
+        </button>
+      `;
+    }).join('');
+    lessonsWrap.querySelectorAll('[data-lid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lesson = subject.lessons.find(x => x.id === btn.dataset.lid);
+        if (lesson) loadLessonIntoSpread(subject, lesson);
+      });
+    });
+    loadLessonIntoSpread(subject, subject.lessons[0]);
+  }
 
-  el('readerMeta').textContent = `${subject.title} · Cập nhật từ file ${lesson.file}`;
-  el('readerContent').innerHTML = '<p class="subtitle">Đang tải nội dung bài học...</p>';
+  el('bookBackdrop').hidden = false;
+  el('openBookStage').hidden = false;
+}
+
+async function loadLessonIntoSpread(subject, lesson) {
+  state.currentLesson = lesson;
+  el('spreadLessons').querySelectorAll('.lesson-btn').forEach(b => {
+    b.classList.toggle('is-active', b.dataset.lid === lesson.id);
+  });
+
+  const key = `${subject.id}:${lesson.id}`;
+  el('spreadLessonMeta').textContent = `${subject.title} · ${lesson.title}`;
+  el('btnBookmarkLesson').textContent = state.bookmarks.includes(key) ? 'Đã lưu ★' : 'Lưu bài';
+  el('btnCompleteLesson').hidden = false;
+  el('btnCompleteLesson').textContent = state.completed.includes(key) ? 'Đã hoàn thành ✓' : 'Đánh dấu hoàn thành';
+  el('spreadContent').innerHTML = '<p style="color:#5f584d;">Đang mở trang sách...</p>';
 
   try {
     const res = await fetch(lesson.file);
-    if (!res.ok) throw new Error('Không tìm thấy file bài học');
+    if (!res.ok) throw new Error('Không tìm thấy file bài học.');
     const md = await res.text();
-    const { html, toc } = parseMarkdown(md);
-    el('readerContent').innerHTML = html;
-    el('tocNav').innerHTML = toc.map(t =>
-      `<a class="toc-link depth-${t.depth}" href="#${t.id}">${t.text}</a>`
-    ).join('');
+    el('spreadContent').innerHTML = parseMarkdown(md);
   } catch (err) {
-    el('readerContent').innerHTML = `<div class="callout callout-ls"><div class="callout-title">Không tải được file Markdown</div><p>${err.message}. Lưu ý: khi mở file trực tiếp bằng <code>file://</code> trình duyệt sẽ chặn fetch — hãy chạy qua GitHub Pages hoặc <code>python -m http.server</code>.</p></div>`;
-    el('tocNav').innerHTML = '';
+    el('spreadContent').innerHTML = `<div class="callout callout-ls"><div class="callout-title">Không tải được bài soạn</div><p>${err.message}</p></div>`;
   }
+}
 
-  const idx = subject.lessons.findIndex(l => l.id === lesson.id);
-  el('btnPrevLesson').disabled = idx <= 0;
-  el('btnNextLesson').disabled = idx >= subject.lessons.length - 1;
-  el('btnPrevLesson').onclick = () => idx > 0 && openLesson(subject, subject.lessons[idx - 1]);
-  el('btnNextLesson').onclick = () => idx < subject.lessons.length - 1 && openLesson(subject, subject.lessons[idx + 1]);
+function closeBook() {
+  el('bookBackdrop').hidden = true;
+  el('openBookStage').hidden = true;
+}
+
+function renderBookmarksDrawer() {
+  const wrap = el('bookmarksList');
+  if (!state.bookmarks.length) {
+    wrap.innerHTML = '<p style="color:rgba(244,239,230,0.65);font-size:0.9rem;">Bạn chưa lưu bài nào.</p>';
+    return;
+  }
+  wrap.innerHTML = state.bookmarks.map(key => {
+    const [sid, lid] = key.split(':');
+    const subj = state.catalog.subjects.find(s => s.id === sid);
+    const lesson = subj?.lessons.find(l => l.id === lid);
+    if (!subj || !lesson) return '';
+    return `<div class="bm-item" data-open="${sid}:${lid}"><strong>${lesson.title}</strong><div style="font-size:0.8rem;opacity:0.7;">${subj.title}</div></div>`;
+  }).join('');
+  wrap.querySelectorAll('[data-open]').forEach(item => {
+    item.addEventListener('click', () => {
+      const [sid, lid] = item.dataset.open.split(':');
+      const subj = state.catalog.subjects.find(s => s.id === sid);
+      const lesson = subj?.lessons.find(l => l.id === lid);
+      el('bmBackdrop').hidden = true;
+      el('bmDrawer').hidden = true;
+      if (subj && lesson) {
+        openBook(subj);
+        loadLessonIntoSpread(subj, lesson);
+      }
+    });
+  });
 }
 
 async function init() {
-  initTheme();
-  applyReaderPrefs();
-
+  applyReaderFont();
   const res = await fetch('data/catalog.json');
   state.catalog = await res.json();
+  renderShelf();
 
-  el('btnShelfView').onclick = () => {
-    state.viewMode = 'shelf';
-    localStorage.setItem('med-atlas-view', 'shelf');
-    renderLibrary();
-  };
-  el('btnListView').onclick = () => {
-    state.viewMode = 'list';
-    localStorage.setItem('med-atlas-view', 'list');
-    renderLibrary();
-  };
   el('globalSearch').addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
-    showView('library');
+    renderShelf();
   });
-  el('brandHome').addEventListener('click', (e) => {
-    e.preventDefault();
-    showView('library');
-  });
-  document.querySelectorAll('.nav-link').forEach(btn => {
-    btn.addEventListener('click', () => showView(btn.dataset.nav));
-  });
-  el('closeDrawer').onclick = closeDrawer;
-  el('drawerBackdrop').onclick = closeDrawer;
+  el('btnHome').onclick = () => closeBook();
+  el('btnCloseBook').onclick = closeBook;
+  el('bookBackdrop').onclick = closeBook;
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDrawer();
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      el('globalSearch').focus();
+    if (e.key === 'Escape') {
+      closeBook();
+      el('bmBackdrop').hidden = true;
+      el('bmDrawer').hidden = true;
     }
   });
 
   el('btnFontDecrease').onclick = () => {
-    state.readerFontSize = Math.max(15, state.readerFontSize - 1);
+    state.readerFontSize = Math.max(14, state.readerFontSize - 1);
     localStorage.setItem('med-atlas-font-size', state.readerFontSize);
-    applyReaderPrefs();
+    applyReaderFont();
   };
   el('btnFontIncrease').onclick = () => {
-    state.readerFontSize = Math.min(22, state.readerFontSize + 1);
+    state.readerFontSize = Math.min(21, state.readerFontSize + 1);
     localStorage.setItem('med-atlas-font-size', state.readerFontSize);
-    applyReaderPrefs();
-  };
-  el('btnFontToggle').onclick = () => {
-    state.readerFont = state.readerFont === 'serif' ? 'sans' : 'serif';
-    localStorage.setItem('med-atlas-font', state.readerFont);
-    applyReaderPrefs();
+    applyReaderFont();
   };
   el('btnBookmarkLesson').onclick = () => {
     if (!state.currentSubject || !state.currentLesson) return;
@@ -427,7 +289,7 @@ async function init() {
     const i = state.bookmarks.indexOf(key);
     if (i >= 0) state.bookmarks.splice(i, 1); else state.bookmarks.push(key);
     localStorage.setItem('med-atlas-bookmarks', JSON.stringify(state.bookmarks));
-    el('btnBookmarkLesson').textContent = state.bookmarks.includes(key) ? 'Đã lưu' : 'Lưu bài';
+    el('btnBookmarkLesson').textContent = state.bookmarks.includes(key) ? 'Đã lưu ★' : 'Lưu bài';
     updateBookmarkCount();
   };
   el('btnCompleteLesson').onclick = () => {
@@ -438,8 +300,13 @@ async function init() {
     localStorage.setItem('med-atlas-completed', JSON.stringify(state.completed));
     el('btnCompleteLesson').textContent = state.completed.includes(key) ? 'Đã hoàn thành ✓' : 'Đánh dấu hoàn thành';
   };
-
-  renderLibrary();
+  el('btnBookmarks').onclick = () => {
+    renderBookmarksDrawer();
+    el('bmBackdrop').hidden = false;
+    el('bmDrawer').hidden = false;
+  };
+  el('closeBmDrawer').onclick = () => { el('bmBackdrop').hidden = true; el('bmDrawer').hidden = true; };
+  el('bmBackdrop').onclick = () => { el('bmBackdrop').hidden = true; el('bmDrawer').hidden = true; };
 }
 
 init();
