@@ -1199,7 +1199,7 @@
 
     const gCfg = store.getGeminiConfig();
     if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = gCfg.apiKey || '';
-    if ($('geminiModelSelect')) $('geminiModelSelect').value = gCfg.model || 'gemini-2.5-flash';
+    if ($('geminiModelSelect')) $('geminiModelSelect').value = gCfg.model || 'gemini-3.8-flash';
     if ($('geminiAutoAnswerCheck')) $('geminiAutoAnswerCheck').checked = gCfg.autoAnswer !== false;
 
     renderNotebookLinksList();
@@ -1472,7 +1472,7 @@
 
     $('btnSaveGeminiConfig')?.addEventListener('click', () => {
       const apiKey = $('geminiApiKeyInput')?.value.trim() || '';
-      const model = $('geminiModelSelect')?.value || 'gemini-2.5-flash';
+      const model = $('geminiModelSelect')?.value || 'gemini-3.8-flash';
       const autoAnswer = Boolean($('geminiAutoAnswerCheck')?.checked);
       store.saveGeminiConfig({ apiKey, model, autoAnswer });
       showToast(apiKey ? `Đã lưu Gemini API (${model}) — chỉ lưu cục bộ trên máy này!` : 'Đã lưu cấu hình (chưa có API Key).');

@@ -322,15 +322,15 @@
       const parsed = safeParse(localStorage.getItem(GEMINI_CFG_KEY), null);
       return {
         apiKey: (parsed?.apiKey || '').trim(),
-        model: (parsed?.model || 'gemini-2.5-flash').trim(),
+        model: (parsed?.model || 'gemini-3.8-flash').trim(),
         autoAnswer: parsed?.autoAnswer !== false,
       };
     }
 
-    saveGeminiConfig({ apiKey, model = 'gemini-2.5-flash', autoAnswer = true }) {
+    saveGeminiConfig({ apiKey, model = 'gemini-3.8-flash', autoAnswer = true }) {
       localStorage.setItem(GEMINI_CFG_KEY, JSON.stringify({
         apiKey: String(apiKey || '').trim(),
-        model: String(model || 'gemini-2.5-flash').trim(),
+        model: String(model || 'gemini-3.8-flash').trim(),
         autoAnswer: Boolean(autoAnswer),
       }));
     }
