@@ -602,9 +602,10 @@
     const returnBtn = $('btnReturnToInquiry');
 
     if (bcBar && bcPath) {
+      const hasContextJump = Boolean(fromInquiryId || headingPath);
       const parts = [subject?.title, lesson?.title, headingPath].filter(Boolean);
       bcPath.textContent = parts.join(' / ');
-      bcBar.hidden = !parts.length;
+      bcBar.hidden = !hasContextJump || !parts.length;
     }
     if (returnBtn) {
       ui.returnToInquiryId = fromInquiryId || null;
@@ -791,8 +792,22 @@
     if (rightFooter) rightFooter.hidden = isInq;
     if (inqRight) inqRight.hidden = !isInq;
 
+    // Context-aware right topbar: hide lesson-only tools in Inquiry mode
+    const editBtn = $('btnEditLesson');
+    const bmBtn = $('btnBookmarkLesson');
+    if (editBtn) editBtn.hidden = isInq;
+    if (bmBtn) bmBtn.hidden = isInq;
+
+    const pageRight = document.querySelector('.book-page-right');
+    if (pageRight) {
+      pageRight.classList.toggle('is-inquiry-mode', isInq);
+      pageRight.scrollTop = 0;
+    }
+
     const curSubj = global.MedAtlasApp?.getState()?.currentSubject;
+    const metaEl = $('spreadLessonMeta');
     if (isInq && curSubj) {
+      if (metaEl) metaEl.textContent = `${curSubj.title} · Sổ thắc mắc`;
       const list = global.MedAtlasStore.getInquiries(curSubj.id);
       if (inquiryId) {
         ui.selectedInquiryId = inquiryId;
@@ -803,6 +818,9 @@
       updateDeepLinkHash({ bookId: curSubj.id, inquiryId: ui.selectedInquiryId });
     } else if (curSubj) {
       const curLesson = global.MedAtlasApp?.getState()?.currentLesson;
+      if (metaEl) {
+        metaEl.textContent = curLesson ? `${curSubj.title} · ${curLesson.title}` : curSubj.title;
+      }
       updateDeepLinkHash({ bookId: curSubj.id, lessonId: curLesson?.id });
     }
   }
@@ -855,13 +873,13 @@
         const activeCls = inq.id === ui.selectedInquiryId ? ' is-active' : '';
         return `
           <button class="inq-card${activeCls}" type="button" data-inq-id="${inq.id}">
-            <div class="inq-card-q">${inq.isPinned ? '📌 ' : ''}${escapeHtml(inq.questionText)}</div>
+            <div class="inq-card-q">${inq.isPinned ? '<span class="inq-pin-mark" title="Đã ghim">Đã ghim</span> ' : ''}${escapeHtml(inq.questionText)}</div>
             <div class="inq-card-meta">
               <span class="inq-status-tag ${inq.status}">${statusLabel}</span>
-              ${inq.understanding === 'understood' ? '<span>✓ Đã hiểu</span>' : ''}
-              ${inq.understanding === 'review' ? '<span>↻ Cần ôn lại</span>' : ''}
-              ${!inq.isRead && inq.status === 'answered' ? '<span style="color:#e2583e;font-weight:700;">● Mới</span>' : ''}
-              <span>${formatDate(inq.createdAt)}</span>
+              ${inq.understanding === 'understood' ? '<span>Đã hiểu</span>' : ''}
+              ${inq.understanding === 'review' ? '<span>Cần ôn</span>' : ''}
+              ${!inq.isRead && inq.status === 'answered' ? '<span class="inq-unread-pill">Mới</span>' : ''}
+              <span class="inq-meta-time">${formatDate(inq.createdAt)}</span>
             </div>
           </button>
         `;
@@ -921,50 +939,56 @@
     const lessonsOptions = (subject.lessons || [])
       .map(l => `<option value="${l.id}">${escapeHtml(l.title)}</option>`).join('');
 
+    const isBusy = ui.geminiBusyInquiryId === selected.id;
+    const isAnswered = Boolean(latestAns);
+
     rightPanel.innerHTML = `
       <div class="inq-detail-paper">
         <div class="inq-action-strip">
-          <span class="inq-status-tag ${selected.status}">${selected.status === 'answered' ? 'Đã trả lời' : 'Đang chờ NotebookLM'}</span>
-          <span style="font-size:0.75rem;color:var(--ink-muted);">${escapeHtml(linkedBookNames.join(' · '))}</span>
-          <button id="btnInqPin" class="mini-btn" type="button">${selected.isPinned ? '📌 Đã ghim' : 'Ghim'}</button>
-          <select id="selInqUnderstanding" class="mini-btn" aria-label="Trạng thái hiểu">
-            <option value="unreviewed" ${selected.understanding === 'unreviewed' ? 'selected' : ''}>Chưa đánh giá</option>
-            <option value="understood" ${selected.understanding === 'understood' ? 'selected' : ''}>✓ Đã hiểu</option>
-            <option value="review" ${selected.understanding === 'review' ? 'selected' : ''}>↻ Cần ôn lại</option>
-          </select>
-          <button id="btnInqCopyLink" class="mini-btn" type="button" title="Sao chép liên kết thắc mắc">🔗 Link</button>
-          <button id="btnInqDelete" class="mini-btn" type="button" title="Xóa thắc mắc">Xóa</button>
+          <div class="inq-meta-group">
+            <span class="inq-status-tag ${selected.status}">${selected.status === 'answered' ? 'Đã trả lời' : 'Đang chờ'}</span>
+            <span class="inq-subject-label">${escapeHtml(linkedBookNames.join(' · '))}</span>
+          </div>
+          <div class="inq-util-group">
+            <button id="btnInqPin" class="mini-btn inq-compact-btn ${selected.isPinned ? 'is-pinned' : ''}" type="button">${selected.isPinned ? 'Đã ghim' : 'Ghim'}</button>
+            <select id="selInqUnderstanding" class="mini-btn inq-compact-btn" aria-label="Trạng thái hiểu">
+              <option value="unreviewed" ${selected.understanding === 'unreviewed' ? 'selected' : ''}>Chưa đánh giá</option>
+              <option value="understood" ${selected.understanding === 'understood' ? 'selected' : ''}>Đã hiểu</option>
+              <option value="review" ${selected.understanding === 'review' ? 'selected' : ''}>Cần ôn lại</option>
+            </select>
+            <button id="btnInqCopyLink" class="mini-btn inq-compact-btn" type="button" title="Sao chép liên kết thắc mắc">Link</button>
+            <button id="btnInqDelete" class="mini-btn inq-compact-btn is-danger" type="button" title="Xóa thắc mắc">Xóa</button>
+          </div>
         </div>
 
         <h3 id="inqQuestionText" class="inq-question-handwriting" title="Nhấn để hiện ngay toàn bộ câu hỏi">
           ${renderHandwritingHtml(selected.questionText, animateHw)}
         </h3>
 
-        <!-- NotebookLM Manual Bridge + Gemini Auto-Answer Box -->
-        <div class="inq-bridge-box">
-          <div class="inq-bridge-head">
-            <span class="inq-bridge-status">
-              ${ui.geminiBusyInquiryId === selected.id
-                ? '⏳ Đang tổng hợp câu trả lời từ giáo trình (Gemini)...'
-                : (global.MedAtlasGeminiProvider?.isConfigured()
-                    ? '✦ Sẵn sàng Tự động trả lời (Gemini API) & NotebookLM Bridge'
-                    : (conn.connected ? '✦ NotebookLM Manual Bridge (Sẵn sàng)' : '⚠ Chưa liên kết NotebookLM cho môn này'))}
-            </span>
-            <span style="font-size:0.72rem;color:var(--ink-muted);">Tự động gắn nguồn · Lưu lịch sử</span>
-          </div>
+        <!-- Compact Answer & Bridge Toolbar -->
+        <div class="inq-bridge-box ${isAnswered ? 'is-compact' : ''}">
+          ${isBusy ? `<div class="inq-bridge-head"><span class="inq-bridge-status">Đang tổng hợp câu trả lời từ giáo trình...</span></div>` : (!isAnswered ? `
+            <div class="inq-bridge-head">
+              <span class="inq-bridge-status">
+                ${global.MedAtlasGeminiProvider?.isConfigured()
+                  ? 'Sẵn sàng trả lời từ giáo trình (Gemini)'
+                  : (conn.connected ? 'Tra cứu qua NotebookLM của môn' : 'Chưa liên kết NotebookLM cho môn này')}
+              </span>
+            </div>
+          ` : '')}
           <div class="inq-bridge-actions">
-            <button id="btnAutoAnswerGemini" class="smart-submit-btn" type="button" ${ui.geminiBusyInquiryId === selected.id ? 'disabled' : ''}>
-              ${ui.geminiBusyInquiryId === selected.id ? 'Đang trả lời...' : '✦ Tự động trả lời (Gemini)'}
+            <button id="btnAutoAnswerGemini" class="${isAnswered ? 'mini-btn' : 'smart-submit-btn'}" type="button" ${isBusy ? 'disabled' : ''}>
+              ${isBusy ? 'Đang trả lời...' : (isAnswered ? 'Trả lời lại (Gemini)' : 'Trả lời bằng Gemini')}
             </button>
-            <button id="btnCopyQ" class="mini-btn" type="button">📋 Sao chép câu hỏi</button>
+            <button id="btnCopyQ" class="mini-btn" type="button">Sao chép câu hỏi</button>
             ${safeConnUrl
-              ? `<a id="btnOpenNblm" class="mini-btn close" href="${escapeHtml(safeConnUrl)}" target="_blank" rel="noopener noreferrer">Mở NotebookLM ↗</a>`
-              : `<button id="btnConfigNblm" class="mini-btn" type="button">Liên kết NotebookLM...</button>`}
-            <button id="btnTogglePasteAns" class="mini-btn" type="button">${latestAns ? '+ Cập nhật phiên bản mới' : '✎ Dán câu trả lời từ NotebookLM'}</button>
+              ? `<a id="btnOpenNblm" class="mini-btn" href="${escapeHtml(safeConnUrl)}" target="_blank" rel="noopener noreferrer">NotebookLM ↗</a>`
+              : `<button id="btnConfigNblm" class="mini-btn" type="button">Liên kết NotebookLM</button>`}
+            <button id="btnTogglePasteAns" class="mini-btn" type="button">${latestAns ? 'Cập nhật thủ công' : 'Dán câu trả lời'}</button>
           </div>
 
           <div id="pasteAnswerForm" ${latestAns ? 'hidden' : ''} style="margin-top:12px;">
-            <textarea id="answerContentInput" rows="5" placeholder="Dán nguyên văn câu trả lời từ NotebookLM vào đây (hỗ trợ Markdown)..." style="width:100%;border:1px solid rgba(95,88,77,0.25);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.88rem;background:#fffdf9;color:var(--ink);"></textarea>
+            <textarea id="answerContentInput" rows="5" placeholder="Dán nguyên văn câu trả lời từ NotebookLM vào đây (hỗ trợ Markdown)..." style="width:100%;border:1px solid rgba(95,88,77,0.25);border-radius:8px;padding:9px 11px;font-family:inherit;font-size:0.88rem;background:#fffdf9;color:var(--ink);"></textarea>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;">
               <select id="citationLessonSelect" style="flex:1 1 180px;border:1px solid rgba(95,88,77,0.25);border-radius:8px;padding:6px 8px;font-size:0.8rem;background:#fffdf9;color:var(--ink);">
                 <option value="">-- Gắn bài học nguồn (tùy chọn) --</option>

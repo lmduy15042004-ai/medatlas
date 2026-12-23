@@ -50,6 +50,16 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -1634,6 +1644,7 @@ html, body {
 .book-page {
   padding: 28px 30px;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   height: 100%;
 }
 .book-page-left {
@@ -1808,35 +1819,63 @@ html, body {
 
 .lesson-done { font-size: 0.74rem; color: #0c7152; font-weight: 700; }
 
-.book-page-right { background: var(--paper); display: flex; flex-direction: column; }
+.book-page-right {
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  padding: 0 30px 28px;
+}
 .page-right-bar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding-bottom: 12px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid rgba(95, 88, 77, 0.2);
+  margin: 0 -30px 18px;
+  padding: 20px 30px 12px;
+  background: var(--paper);
+  border-bottom: 1px solid rgba(95, 88, 77, 0.16);
   flex-wrap: wrap;
 }
-.page-lesson-meta { font-size: 0.84rem; color: var(--ink-muted); font-weight: 500; }
-.page-right-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.page-lesson-meta {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page-right-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
 .mini-btn {
-  background: #efe7d6;
-  border: 1px solid rgba(95, 88, 77, 0.25);
+  background: #f2ead9;
+  border: 1px solid rgba(95, 88, 77, 0.22);
   color: var(--ink);
-  border-radius: 5px;
+  border-radius: 6px;
   padding: 5px 10px;
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.81rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   cursor: pointer;
-  transition: background-color 160ms ease, transform 160ms var(--ease-out);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms var(--ease-out);
 }
 .mini-btn:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) {
-  .mini-btn:hover { background: #e6d7b9; }
+  .mini-btn:hover { background: #e8dcc4; border-color: rgba(95, 88, 77, 0.34); }
 }
 .mini-btn.close { background: #24221e; color: #faf6ec; border-color: #24221e; }
+@media (hover: hover) and (pointer: fine) {
+  .mini-btn.close:hover { background: #37342e; border-color: #37342e; }
+}
 
 .prose {
   font-family: 'Noto Serif', 'Lora', serif;
@@ -1854,6 +1893,11 @@ html, body {
 }
 .prose h3 { font-size: 1.05rem; margin: 16px 0 8px; }
 .prose p { margin: 0 0 12px; }
+.prose hr.prose-hr {
+  border: none;
+  border-top: 1px solid rgba(95, 88, 77, 0.2);
+  margin: 18px 0;
+}
 .prose code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.86em;
@@ -1882,42 +1926,54 @@ html, body {
   margin: 16px 0;
   padding: 14px 16px;
   border-radius: 8px;
-  border: 1px solid rgba(128, 84, 21, 0.16);
-  border-left: 4px solid #b45309;
-  background: #fef7e8;
+  border: 1px solid rgba(36, 34, 30, 0.08);
+  border-left: 3px solid #9c6f28;
+  background: rgba(184, 140, 68, 0.07);
   font-family: 'Be Vietnam Pro', sans-serif;
   font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--ink);
 }
-.callout-title { font-weight: 700; color: #92400e; margin-bottom: 6px; }
+.callout p:last-child { margin-bottom: 0; }
+.callout-title {
+  font-weight: 600;
+  color: #6f4c16;
+  margin-bottom: 6px;
+  line-height: 1.48;
+}
 
 .callout-lecturer {
-  border-color: rgba(42, 133, 90, 0.2);
-  border-left-color: #2a855a;
-  background: #edf7f1;
+  border-color: rgba(45, 96, 68, 0.12);
+  border-left-color: #3f6e54;
+  background: #f2f5f1;
 }
-.callout-lecturer .callout-title { color: #1b6341; }
+.callout-lecturer .callout-title { color: #244a35; }
 
 .callout-ls {
-  border-color: rgba(37, 99, 235, 0.2);
-  border-left-color: #2563eb;
-  background: #eff5ff;
+  border-color: rgba(46, 78, 114, 0.12);
+  border-left-color: #3b5e82;
+  background: #f2f5f8;
 }
-.callout-ls .callout-title { color: #1d4ed8; }
+.callout-ls .callout-title {
+  color: #1e344b;
+  font-weight: 600;
+  line-height: 1.56;
+}
 
 .callout-answer {
-  border-color: rgba(15, 118, 110, 0.22);
-  border-left-color: #0f766e;
-  background: #eefaf8;
+  border-color: rgba(34, 98, 92, 0.12);
+  border-left-color: #2d6a65;
+  background: #f1f6f5;
 }
-.callout-answer .callout-title { color: #115e59; }
+.callout-answer .callout-title { color: #1b4743; }
 
-/* Collapsible Vignette Dropdown (Lively Terracotta on Warm Cream) */
+/* Collapsible Vignette Dropdown (Warm Archival Terracotta on Cream) */
 .vignette-accordion {
-  margin: 18px 0;
+  margin: 16px 0;
   border-radius: 8px;
-  border: 1px solid rgba(194, 89, 63, 0.24);
-  border-left: 4px solid #c2593f;
-  background: #fdf2eb;
+  border: 1px solid rgba(154, 72, 48, 0.14);
+  border-left: 3px solid #a35139;
+  background: #f8f1eb;
   font-family: 'Be Vietnam Pro', sans-serif;
   overflow: hidden;
 }
@@ -1932,35 +1988,35 @@ html, body {
   border: none;
   cursor: pointer;
   text-align: left;
-  color: #9c3b23;
+  color: #6e2f1d;
   font: inherit;
-  font-size: 0.92rem;
-  font-weight: 700;
-  transition: background-color 160ms ease, transform 160ms var(--ease-out);
+  font-size: 0.91rem;
+  font-weight: 600;
+  line-height: 1.45;
+  transition: background-color 150ms ease, transform 140ms var(--ease-out);
 }
 .vignette-trigger:active { transform: scale(0.99); }
 @media (hover: hover) and (pointer: fine) {
-  .vignette-trigger:hover { background: rgba(194, 89, 63, 0.08); }
+  .vignette-trigger:hover { background: rgba(163, 81, 57, 0.06); }
 }
 .vignette-trigger-meta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
+  gap: 5px;
+  font-size: 0.77rem;
   font-weight: 600;
-  color: #9c3b23;
-  background: #ffffff;
-  border: 1px solid rgba(194, 89, 63, 0.38);
-  border-radius: 999px;
-  padding: 5px 12px;
-  box-shadow: 0 1px 2px rgba(156, 59, 35, 0.08);
+  color: #7c3824;
+  background: rgba(255, 253, 249, 0.9);
+  border: 1px solid rgba(163, 81, 57, 0.28);
+  border-radius: 6px;
+  padding: 4px 10px;
   flex-shrink: 0;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 .vignette-accordion.is-open .vignette-trigger-meta {
-  background: #c2593f;
-  border-color: #c2593f;
-  color: #ffffff;
+  background: #8f432c;
+  border-color: #8f432c;
+  color: #faf6ec;
 }
 .vignette-chevron {
   display: inline-block;
@@ -2048,6 +2104,10 @@ html, body {
     right: 12px;
     width: 36px;
     height: 36px;
+  }
+  body.is-book-open .theme-toggle-btn {
+    opacity: 0;
+    pointer-events: none;
   }
   .topbar {
     padding: max(10px, env(safe-area-inset-top)) 56px 10px 14px;
@@ -2144,17 +2204,21 @@ html, body {
   .book-page {
     height: auto;
     overflow: visible;
-    padding: 16px;
+    scrollbar-gutter: auto;
+    padding: 14px 16px;
   }
   .book-page-left {
-    padding-top: max(18px, env(safe-area-inset-top));
-    padding-bottom: 14px;
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: 12px;
     max-height: none;
-    border-bottom: 1px solid rgba(95, 88, 77, 0.22);
+    border-bottom: 1px solid rgba(95, 88, 77, 0.18);
   }
-  .page-subject-title { font-size: 1.32rem; margin-bottom: 6px; }
-  .page-subject-desc { font-size: 0.84rem; margin-bottom: 10px; }
-  .page-notebook-area { margin-bottom: 12px; }
+  .page-top-meta { margin-bottom: 4px; font-size: 0.72rem; }
+  .page-subject-title { font-size: 1.28rem; margin-bottom: 4px; }
+  .page-subject-desc { font-size: 0.82rem; margin-bottom: 10px; line-height: 1.45; }
+  .page-notebook-area { margin-bottom: 10px; }
+  .btn-notebook { padding: 7px 12px; font-size: 0.82rem; }
+  .page-section-label { font-size: 0.7rem; margin-bottom: 6px; }
   .spread-lessons {
     flex-direction: row;
     overflow-x: auto;
@@ -2164,18 +2228,18 @@ html, body {
   }
   .lesson-btn {
     width: auto;
-    min-width: 190px;
+    min-width: 176px;
     flex-shrink: 0;
-    padding: 9px 12px;
-    font-size: 0.84rem;
+    padding: 8px 11px;
+    font-size: 0.82rem;
   }
   .spread-toc-wrap {
-    margin-top: 12px;
-    padding-top: 10px;
+    margin-top: 10px;
+    padding-top: 8px;
   }
   .spread-toc-wrap .page-section-label {
     margin-top: 0 !important;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
   .spread-toc {
     flex-direction: row;
@@ -2187,29 +2251,51 @@ html, body {
   .toc-link,
   .toc-link.is-sub {
     flex-shrink: 0;
-    padding: 6px 11px;
-    font-size: 0.8rem;
+    padding: 5px 10px;
+    font-size: 0.78rem;
     background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(95, 88, 77, 0.2);
-    border-radius: 999px;
+    border: 1px solid rgba(95, 88, 77, 0.18);
+    border-radius: 6px;
     white-space: nowrap;
   }
 
   .book-page-right {
-    padding-top: 0;
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    padding: 0 16px calc(88px + env(safe-area-inset-bottom));
   }
   .page-right-bar {
     position: sticky;
     top: 0;
-    background: var(--paper);
+    background: rgba(250, 246, 236, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     z-index: 15;
-    margin: 0 -16px 14px;
-    padding: max(12px, env(safe-area-inset-top)) 16px 10px;
-    border-bottom: 1px solid rgba(95, 88, 77, 0.22);
-    box-shadow: 0 2px 8px rgba(36, 34, 30, 0.06);
+    margin: 0 -16px 12px;
+    padding: max(8px, env(safe-area-inset-top)) 16px 8px;
+    gap: 6px;
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: 1px solid rgba(95, 88, 77, 0.18);
+    box-shadow: 0 1px 6px rgba(36, 34, 30, 0.05);
   }
-  .mini-btn { padding: 7px 11px; font-size: 0.82rem; }
+  .page-lesson-meta {
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+  .page-right-tools {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .page-right-tools .mini-btn {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+  .page-right-tools .mini-btn.close {
+    margin-left: auto;
+  }
+  .mini-btn { padding: 6px 10px; font-size: 0.8rem; }
   .vignette-trigger {
     flex-direction: column;
     align-items: flex-start;

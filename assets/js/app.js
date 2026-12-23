@@ -595,6 +595,12 @@ function parseMarkdown(md, isNested = false) {
       continue;
     }
 
+    if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
+      html += '<hr class="prose-hr" />';
+      i++;
+      continue;
+    }
+
     if (line.trim() === '') { i++; continue; }
     const attr = pidAttr();
     html += `<p${attr}>${inlineMd(line)}</p>`;
@@ -684,6 +690,7 @@ function openBook(subject, num = '01', theme = null, sourceBook = null, options 
 
   backdrop.hidden = false;
   stage.hidden = false;
+  document.body.classList.add('is-book-open');
   stage.classList.remove('is-pulling', 'is-opening', 'is-open', 'is-closing-flap', 'is-returning');
   backdrop.classList.remove('is-visible');
   rig.style.transition = '';
@@ -905,6 +912,7 @@ function closeBook() {
   clearBookAnimTimers();
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.remove('is-book-open');
   backdrop.classList.remove('is-visible');
   stage.classList.remove('is-pulling', 'is-opening', 'is-open');
 
