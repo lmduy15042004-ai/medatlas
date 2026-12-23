@@ -48,10 +48,60 @@ function setOverviewMode(isOverview) {
 
 let bookAnimToken = 0;
 let bookAnimTimers = [];
+let activeSourceSpine = null;
 
 function clearBookAnimTimers() {
   bookAnimTimers.forEach(id => clearTimeout(id));
   bookAnimTimers = [];
+}
+
+function getSpineFlipTransform(spineEl) {
+  const scene = el('book3dScene');
+  if (!spineEl || !scene || window.innerWidth <= 900) return null;
+
+  const sRect = spineEl.getBoundingClientRect();
+  const sceneRect = scene.getBoundingClientRect();
+  const rigWidth = sceneRect.width / 2;
+  const rigHeight = sceneRect.height;
+  if (!rigWidth || !rigHeight) return null;
+
+  const sCenterX = sRect.left + sRect.width / 2;
+  const sCenterY = sRect.top + sRect.height / 2;
+  const rCenterX = sceneRect.left + sceneRect.width / 2;
+  const rCenterY = sceneRect.top + sceneRect.height / 2;
+
+  const scale = Math.max(0.22, Math.min(0.65, sRect.height / rigHeight));
+  const spineHalfDepth = 34;
+  const scaledSpineCenterX = rCenterX - (rigWidth / 2 - spineHalfDepth) * scale;
+  const dx = sCenterX - scaledSpineCenterX;
+  const dy = sCenterY - rCenterY;
+
+  return { dx, dy, scale };
+}
+
+function renderBookSpine3d(subject, num, theme) {
+  const spine = el('book3dSpine');
+  if (!spine) return;
+  spine.className = 'book-3d-spine' + (subject.id === 'lao' ? ' is-lao' : '');
+  spine.style.background = subject.id === 'lao' ? '' : (theme?.bg || SPINE_THEMES[0].bg);
+  spine.innerHTML = `
+    <span class="spine-num">${num}</span>
+    <span class="spine-label">${subject.title}</span>
+    <span class="spine-dot"></span>
+  `;
+}
+
+function renderRightPagePreview(subject, num) {
+  const preview = el('book3dRightPreview');
+  if (!preview) return;
+  const firstLesson = (subject.lessons || [])[0];
+  preview.innerHTML = `
+    <div class="preview-page-kicker">${num} · ${subject.category || 'Chuyên khoa'}</div>
+    <div class="preview-page-title">${firstLesson ? firstLesson.title : subject.title}</div>
+    <div class="preview-page-lines">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  `;
 }
 
 function renderBookCover(subject, num, theme) {
@@ -87,8 +137,8 @@ function renderBookCover(subject, num, theme) {
           <svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
             <defs>
               <radialGradient id="laoGlow" cx="50%" cy="55%" r="52%">
-                <stop offset="0%" stop-color="#3ee874" stop-opacity="0.42"/>
-                <stop offset="55%" stop-color="#157a35" stop-opacity="0.22"/>
+                <stop offset="0%" stop-color="#3ee874" stop-opacity="0.45"/>
+                <stop offset="55%" stop-color="#157a35" stop-opacity="0.24"/>
                 <stop offset="100%" stop-color="#030c05" stop-opacity="0"/>
               </radialGradient>
               <linearGradient id="tracheaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -109,21 +159,21 @@ function renderBookCover(subject, num, theme) {
 
             <!-- Glowing green torso silhouette -->
             <path d="M150 0 C152 24 148 38 130 46 L84 62 C64 70 54 90 50 120 L38 220 H322 L310 120 C306 90 296 70 276 62 L230 46 C212 38 208 24 210 0 Z"
-              fill="rgba(34, 175, 76, 0.24)" stroke="rgba(116, 255, 158, 0.55)" stroke-width="1.6"/>
+              fill="rgba(34, 175, 76, 0.24)" stroke="rgba(116, 255, 158, 0.58)" stroke-width="1.6"/>
 
             <!-- Clavicles & spinal column -->
             <path d="M180 12 V220" stroke="rgba(165, 255, 192, 0.28)" stroke-width="10" stroke-dasharray="6 5"/>
-            <path d="M174 58 C148 52 118 54 92 68" stroke="rgba(190, 255, 208, 0.52)" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M186 58 C212 52 242 54 268 68" stroke="rgba(190, 255, 208, 0.52)" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M174 58 C148 52 118 54 92 68" stroke="rgba(190, 255, 208, 0.54)" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M186 58 C212 52 242 54 268 68" stroke="rgba(190, 255, 208, 0.54)" stroke-width="3.2" stroke-linecap="round"/>
 
             <!-- Translucent lung fields -->
             <path d="M172 72 C142 74 114 96 106 140 C100 172 108 198 128 208 C148 214 166 202 172 184 Z"
-              fill="rgba(175, 255, 198, 0.17)" stroke="rgba(185, 255, 206, 0.48)" stroke-width="1.4"/>
+              fill="rgba(175, 255, 198, 0.18)" stroke="rgba(185, 255, 206, 0.5)" stroke-width="1.4"/>
             <path d="M188 72 C218 74 246 96 254 140 C260 172 252 198 232 208 C212 214 194 202 188 184 Z"
-              fill="rgba(175, 255, 198, 0.17)" stroke="rgba(185, 255, 206, 0.48)" stroke-width="1.4"/>
+              fill="rgba(175, 255, 198, 0.18)" stroke="rgba(185, 255, 206, 0.5)" stroke-width="1.4"/>
 
             <!-- Ribcage arcs -->
-            <g stroke="rgba(198, 255, 214, 0.42)" stroke-width="2.1" stroke-linecap="round" fill="none">
+            <g stroke="rgba(198, 255, 214, 0.44)" stroke-width="2.1" stroke-linecap="round" fill="none">
               <path d="M114 88 C134 78 156 78 172 86"/>
               <path d="M246 88 C226 78 204 78 188 86"/>
               <path d="M106 112 C130 100 156 100 172 108"/>
@@ -169,11 +219,18 @@ function renderBookCover(subject, num, theme) {
           <span>${num} · ${subject.code || ''}</span>
           <span>${subject.category || 'Chuyên khoa'}</span>
         </div>
+        <div class="cover-default-plate">
+          <div class="cover-default-plate-code">${subject.code || num}</div>
+          <div class="cover-default-plate-sub">Góc học y khoa · Y5</div>
+        </div>
         <div>
           <h2 class="cover-default-title">${subject.title}</h2>
           <p class="cover-default-desc">${subject.description || ''}</p>
         </div>
-        <div class="cover-default-foot">ĐHYK Phạm Ngọc Thạch · Góc học y khoa</div>
+        <div class="cover-default-foot">
+          <span>ĐHYK Phạm Ngọc Thạch</span>
+          <span>${(subject.lessons || []).length} bài</span>
+        </div>
       </div>
     </div>
   `;
@@ -223,7 +280,7 @@ function renderShelf() {
     btn.addEventListener('focus', onHover);
     btn.addEventListener('click', () => {
       setOverviewMode(false);
-      openBook(subj, String(idx + 1).padStart(2, '0'), theme);
+      openBook(subj, String(idx + 1).padStart(2, '0'), theme, btn);
     });
   });
 
@@ -327,7 +384,7 @@ function parseMarkdown(md) {
   return html;
 }
 
-function openBook(subject, num = '01', theme = null) {
+function openBook(subject, num = '01', theme = null, sourceSpine = null) {
   state.currentSubject = subject;
   state.currentLesson = null;
 
@@ -336,6 +393,8 @@ function openBook(subject, num = '01', theme = null) {
   el('spreadSubjectTitle').textContent = subject.title;
   el('spreadSubjectDesc').textContent = subject.description || '';
   el('bookCoverFront').innerHTML = renderBookCover(subject, num, theme);
+  renderBookSpine3d(subject, num, theme);
+  renderRightPagePreview(subject, num);
 
   const nbBtn = el('spreadNotebookBtn');
   const nbEmpty = el('spreadNotebookEmpty');
@@ -374,37 +433,61 @@ function openBook(subject, num = '01', theme = null) {
     loadLessonIntoSpread(subject, lessons[0]);
   }
 
+  if (activeSourceSpine) activeSourceSpine.classList.remove('is-pulled');
+  activeSourceSpine = sourceSpine || document.querySelector(`[data-sid="${subject.id}"]`);
+
   const backdrop = el('bookBackdrop');
   const stage = el('openBookStage');
+  const rig = el('book3dRig');
+  const box = el('book3dBox');
   const token = ++bookAnimToken;
   clearBookAnimTimers();
 
   backdrop.hidden = false;
   stage.hidden = false;
-  stage.classList.remove('is-presenting', 'is-opening', 'is-open', 'is-closing');
+  stage.classList.remove('is-pulling', 'is-opening', 'is-open', 'is-closing-flap', 'is-returning');
   backdrop.classList.remove('is-visible');
+  rig.style.transition = '';
+  box.style.transition = '';
+  rig.style.transform = '';
+  box.style.transform = '';
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  void stage.offsetWidth;
-
-  backdrop.classList.add('is-visible');
   if (prefersReduced) {
+    backdrop.classList.add('is-visible');
     stage.classList.add('is-open');
     return;
   }
 
-  stage.classList.add('is-presenting');
+  const flip = getSpineFlipTransform(activeSourceSpine);
+  if (activeSourceSpine) activeSourceSpine.classList.add('is-pulled');
+
+  if (flip) {
+    rig.style.transition = 'none';
+    box.style.transition = 'none';
+    rig.style.transform = `translate3d(calc(-50% + ${flip.dx}px), ${flip.dy}px, 0) scale(${flip.scale})`;
+    box.style.transform = 'rotateY(88deg) rotateX(0deg)';
+    void rig.offsetWidth;
+    rig.style.transition = '';
+    box.style.transition = '';
+    rig.style.transform = '';
+    box.style.transform = '';
+  }
+
+  backdrop.classList.add('is-visible');
+  stage.classList.add('is-pulling');
+
   bookAnimTimers.push(setTimeout(() => {
     if (token !== bookAnimToken) return;
-    stage.classList.remove('is-presenting');
+    stage.classList.remove('is-pulling');
     stage.classList.add('is-opening');
-  }, 260));
+  }, 400));
 
   bookAnimTimers.push(setTimeout(() => {
     if (token !== bookAnimToken) return;
     stage.classList.remove('is-opening');
     stage.classList.add('is-open');
-  }, 760));
+  }, 880));
 }
 
 function bindVignetteAccordions() {
@@ -541,14 +624,17 @@ function closeBook() {
   const stage = el('openBookStage');
   if (stage.hidden) return;
 
+  const rig = el('book3dRig');
+  const box = el('book3dBox');
   const token = ++bookAnimToken;
   clearBookAnimTimers();
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   backdrop.classList.remove('is-visible');
-  stage.classList.remove('is-presenting', 'is-opening', 'is-open');
+  stage.classList.remove('is-pulling', 'is-opening', 'is-open');
 
   if (prefersReduced) {
+    if (activeSourceSpine) activeSourceSpine.classList.remove('is-pulled');
     bookAnimTimers.push(setTimeout(() => {
       if (token !== bookAnimToken) return;
       backdrop.hidden = true;
@@ -557,13 +643,32 @@ function closeBook() {
     return;
   }
 
-  stage.classList.add('is-closing');
+  stage.classList.add('is-closing-flap');
+
   bookAnimTimers.push(setTimeout(() => {
     if (token !== bookAnimToken) return;
+    stage.classList.remove('is-closing-flap');
+    stage.classList.add('is-returning');
+    const flip = getSpineFlipTransform(activeSourceSpine);
+    if (flip) {
+      rig.style.transition = 'transform 340ms var(--ease-in-out), opacity 180ms ease 180ms';
+      box.style.transition = 'transform 340ms var(--ease-in-out)';
+      rig.style.transform = `translate3d(calc(-50% + ${flip.dx}px), ${flip.dy}px, 0) scale(${flip.scale})`;
+      box.style.transform = 'rotateY(88deg) rotateX(0deg)';
+    }
+  }, 340));
+
+  bookAnimTimers.push(setTimeout(() => {
+    if (token !== bookAnimToken) return;
+    if (activeSourceSpine) activeSourceSpine.classList.remove('is-pulled');
+    rig.style.transition = '';
+    box.style.transition = '';
+    rig.style.transform = '';
+    box.style.transform = '';
     backdrop.hidden = true;
     stage.hidden = true;
-    stage.classList.remove('is-closing');
-  }, 300));
+    stage.classList.remove('is-returning');
+  }, 700));
 }
 
 function renderBookmarksDrawer() {
