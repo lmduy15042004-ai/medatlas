@@ -66,6 +66,7 @@ function setOverviewMode(isOverview) {
 let bookAnimToken = 0;
 let bookAnimTimers = [];
 let activeSourceBook = null;
+let coverSvgSeq = 0;
 
 function clearBookAnimTimers() {
   bookAnimTimers.forEach(id => clearTimeout(id));
@@ -98,11 +99,19 @@ function getCoverFlipTransform(bookEl) {
 
 function renderBookSpine3d(subject, num, theme) {
   const spine = el('book3dSpine');
+  const rig = el('book3dRig');
+  if (rig) {
+    rig.classList.toggle('is-lao', subject.id === 'lao');
+    rig.classList.toggle('is-ngoai-nhi', subject.id === 'ngoai-nhi');
+  }
   if (!spine) return;
-  const extraCls = subject.id === 'lao' ? ' is-lao' : (theme?.lightInk ? ' is-light-ink' : '');
+  const isCustom = subject.id === 'lao' || subject.id === 'ngoai-nhi';
+  const extraCls = subject.id === 'lao'
+    ? ' is-lao'
+    : (subject.id === 'ngoai-nhi' ? ' is-ngoai-nhi' : (theme?.lightInk ? ' is-light-ink' : ''));
   spine.className = 'book-3d-spine' + extraCls;
-  spine.style.background = subject.id === 'lao' ? '' : (theme?.bg || SPINE_THEMES[0].bg);
-  spine.style.color = subject.id === 'lao' ? '' : (theme?.lightInk ? '#261e16' : '#f6efe2');
+  spine.style.background = isCustom ? '' : (theme?.bg || SPINE_THEMES[0].bg);
+  spine.style.color = isCustom ? '' : (theme?.lightInk ? '#261e16' : '#f6efe2');
   spine.innerHTML = `
     <span class="spine-num">${num}</span>
     <span class="spine-label">${subject.title}</span>
@@ -230,6 +239,138 @@ function renderBookCover(subject, num, theme) {
     `;
   }
 
+  if (subject.id === 'ngoai-nhi') {
+    const uid = `nn${++coverSvgSeq}`;
+    return `
+      <div class="cover-ngoai-nhi">
+        <div class="cover-nn-header">
+          <div class="cover-nn-uni">TRƯỜNG ĐẠI HỌC Y KHOA PHẠM NGỌC THẠCH</div>
+          <div class="cover-nn-dept">KHOA Y - BỘ MÔN NGOẠI NHI</div>
+        </div>
+
+        <div class="cover-nn-editors">
+          <div class="cover-nn-editors-line">PGS.TS.BS. TRƯƠNG QUANG ĐỊNH - TS.BS. PHẠM NGỌC THẠCH</div>
+          <div class="cover-nn-editors-sub">(Đồng chủ biên)</div>
+        </div>
+
+        <div class="cover-nn-scene">
+          <svg viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="${uid}MaskGrad" cx="56%" cy="50%" r="48%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                <stop offset="68%" stop-color="#ffffff" stop-opacity="0.96"/>
+                <stop offset="88%" stop-color="#ffffff" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+              </radialGradient>
+              <mask id="${uid}SoftCircle">
+                <rect width="360" height="210" fill="url(#${uid}MaskGrad)"/>
+              </mask>
+              <radialGradient id="${uid}WarmLight" cx="46%" cy="62%" r="44%">
+                <stop offset="0%" stop-color="#ffe7b0" stop-opacity="0.95"/>
+                <stop offset="45%" stop-color="#f39c38" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#2c53a8" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="${uid}GownBlue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4e82e0"/>
+                <stop offset="55%" stop-color="#2954b5"/>
+                <stop offset="100%" stop-color="#193884"/>
+              </linearGradient>
+              <linearGradient id="${uid}GownRight" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5d8ee6"/>
+                <stop offset="60%" stop-color="#305cc2"/>
+                <stop offset="100%" stop-color="#1c3d8c"/>
+              </linearGradient>
+              <linearGradient id="${uid}SkinWarm" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffbb5e"/>
+                <stop offset="60%" stop-color="#ee872c"/>
+                <stop offset="100%" stop-color="#cf6021"/>
+              </linearGradient>
+              <linearGradient id="${uid}TopFade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#54748e" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#54748e" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="${uid}BotFade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8de8db" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#8de8db" stop-opacity="0.96"/>
+              </linearGradient>
+              <filter id="${uid}Blur" x="-15%" y="-15%" width="130%" height="130%">
+                <feGaussianBlur stdDeviation="2.6"/>
+              </filter>
+            </defs>
+
+            <!-- Soft blurred background surgeon silhouette on left -->
+            <g opacity="0.42" filter="url(#${uid}Blur)">
+              <ellipse cx="48" cy="108" rx="48" ry="58" fill="#466f89"/>
+              <path d="M12 104 C28 96 58 98 76 116 L70 156 C44 160 22 152 6 138 Z" fill="#cde5ee"/>
+              <path d="M0 154 C30 144 68 150 96 178 L96 210 H0 Z" fill="#6398b2"/>
+            </g>
+
+            <!-- Soft feathered central surgical team vignette -->
+            <g mask="url(#${uid}SoftCircle)">
+              <rect x="64" y="8" width="290" height="194" fill="#2c4c6e"/>
+              <ellipse cx="185" cy="95" rx="135" ry="90" fill="#3a6085" opacity="0.65"/>
+
+              <g opacity="0.72">
+                <circle cx="186" cy="48" r="20" fill="#5e9699"/>
+                <rect x="172" y="48" width="28" height="16" rx="5" fill="#d9e8ef"/>
+                <path d="M150 74 C166 64 202 64 218 76 L232 135 H140 Z" fill="#355ea8"/>
+              </g>
+
+              <path d="M214 34 C194 48 182 72 174 108 L152 148 L194 166 L228 118 L272 132 L288 76 C268 48 242 32 214 34 Z" fill="url(#${uid}GownBlue)"/>
+              <circle cx="232" cy="42" r="22" fill="#d8a27c"/>
+              <path d="M210 34 C216 18 244 16 256 32 L254 44 C238 36 222 36 210 42 Z" fill="#2d6d82"/>
+              <path d="M214 48 L244 52 L240 66 L212 62 Z" fill="#eaf2f7"/>
+
+              <path d="M90 132 C145 122 225 126 305 144 L318 205 H86 Z" fill="#2a58b8"/>
+              <ellipse cx="164" cy="144" rx="88" ry="62" fill="url(#${uid}WarmLight)"/>
+
+              <path d="M118 112 C122 104 129 102 133 110 L146 130 C158 144 168 164 176 196 L142 198 C134 172 128 154 114 132 C108 122 112 115 118 112 Z" fill="url(#${uid}SkinWarm)"/>
+              <path d="M138 142 C152 134 172 136 184 148 C192 158 188 176 172 182 C158 186 146 176 140 164 Z" fill="#fff2d6"/>
+              <path d="M226 164 C244 156 268 156 284 168 L278 192 C258 194 238 190 222 180 Z" fill="#f7e8ca"/>
+              <path d="M196 172 L262 174 M210 176 L266 179" stroke="#d9e3ec" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="272" cy="176" r="5.5" stroke="#c5d2de" stroke-width="2.2" fill="none"/>
+
+              <path d="M286 44 C264 46 250 64 252 88 C254 108 268 122 288 126 C312 130 336 116 346 94 L344 58 C332 46 308 42 286 44 Z" fill="#e88a32"/>
+              <path d="M254 80 L282 76 L296 108 L266 116 C258 106 254 94 254 80 Z" fill="#e9f2f7"/>
+              <path d="M248 64 C258 40 294 30 330 40 C344 46 352 60 352 78 L322 72 C302 64 276 62 248 64 Z" fill="#2c6f82"/>
+              <path d="M262 72 L302 76 M282 88 L334 94" stroke="#f0f6fa" stroke-width="2" opacity="0.85"/>
+              <path d="M262 126 C292 114 334 114 358 130 V206 H244 C246 166 250 142 262 126 Z" fill="url(#${uid}GownRight)"/>
+            </g>
+
+            <!-- Soft top & bottom atmospheric blend into cover gradients -->
+            <rect width="360" height="30" fill="url(#${uid}TopFade)"/>
+            <rect y="168" width="360" height="42" fill="url(#${uid}BotFade)"/>
+          </svg>
+        </div>
+
+        <div class="cover-nn-title-block">
+          <h2 class="cover-nn-title">NGOẠI NHI</h2>
+          <div class="cover-nn-subtitle">GIÁO TRÌNH GIẢNG DẠY ĐẠI HỌC</div>
+        </div>
+
+        <div class="cover-nn-footer">
+          <div class="cover-nn-vnup-row">
+            <svg class="cover-nn-vnup-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="${uid}VnupSun" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffd22e"/>
+                  <stop offset="55%" stop-color="#f79b1e"/>
+                  <stop offset="100%" stop-color="#ea6b18"/>
+                </linearGradient>
+              </defs>
+              <circle cx="18" cy="18" r="14" fill="url(#${uid}VnupSun)"/>
+              <path d="M5 17 C11 11 21 11 29 14 C23 16 14 17 6 21 Z" fill="#82e4d6" opacity="0.92"/>
+              <path d="M7 23 C14 19 22 19 30 20 C24 24 16 26 9 27 Z" fill="#82e4d6" opacity="0.88"/>
+              <path d="M12 29 C17 27 22 26 27 25 C23 30 17 31 12 29 Z" fill="#82e4d6" opacity="0.8"/>
+            </svg>
+            <span class="cover-nn-vnup-text">VNUP</span>
+          </div>
+          <div class="cover-nn-pub">NHÀ XUẤT BẢN ĐẠI HỌC QUỐC GIA HÀ NỘI</div>
+        </div>
+      </div>
+    `;
+  }
+
   const bg = theme?.bg || 'linear-gradient(135deg, #e7dfd0, #f5efe2, #dfd5c1)';
   const coverCls = theme?.darkCover ? 'cover-default is-dark-cover' : 'cover-default';
   return `
@@ -274,12 +415,15 @@ function renderShelf() {
     const theme = SPINE_THEMES[idx % SPINE_THEMES.length];
     const num = String(idx + 1).padStart(2, '0');
     const spineCls = ['shelf-book-spine'];
+    const isCustom = s.id === 'lao' || s.id === 'ngoai-nhi';
     if (s.id === 'lao') {
       spineCls.push('is-lao');
+    } else if (s.id === 'ngoai-nhi') {
+      spineCls.push('is-ngoai-nhi');
     } else if (theme.lightInk) {
       spineCls.push('is-light-ink');
     }
-    const styleAttr = s.id === 'lao' ? '' : ` style="background:${theme.bg};"`;
+    const styleAttr = isCustom ? '' : ` style="background:${theme.bg};"`;
     return `
       <div class="shelf-book" role="button" tabindex="0" data-sid="${s.id}" aria-label="Xem bìa và mở môn ${s.title}">
         <div class="shelf-book-inner">
