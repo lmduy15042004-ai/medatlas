@@ -46,6 +46,139 @@ function setOverviewMode(isOverview) {
   el('btnToggleZoom').textContent = isOverview ? 'Vào kệ sách Y5' : 'Toàn cảnh phòng';
 }
 
+let bookAnimToken = 0;
+let bookAnimTimers = [];
+
+function clearBookAnimTimers() {
+  bookAnimTimers.forEach(id => clearTimeout(id));
+  bookAnimTimers = [];
+}
+
+function renderBookCover(subject, num, theme) {
+  if (subject.id === 'lao') {
+    return `
+      <div class="cover-lao">
+        <div class="cover-lao-top">
+          <svg class="cover-lao-crest" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M10 8H54V32C54 46 42 54 32 58C22 54 10 46 10 32V8Z" fill="#0c6e29" stroke="#e9df2c" stroke-width="2.2"/>
+            <path d="M14 12H50V31C50 42.5 40.5 49.5 32 53C23.5 49.5 14 42.5 14 31V12Z" fill="none" stroke="rgba(233,223,44,0.55)" stroke-width="1"/>
+            <text x="32" y="33" text-anchor="middle" fill="#f9ee19" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="16" letter-spacing="0.5">PNT</text>
+            <path d="M22 40H42" stroke="#e9df2c" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="32" cy="46" r="2.2" fill="#e9df2c"/>
+          </svg>
+          <div class="cover-lao-school">
+            <div class="cover-lao-uni">TRƯỜNG ĐẠI HỌC Y KHOA PHẠM NGỌC THẠCH</div>
+            <div class="cover-lao-dept">KHOA Y – BỘ MÔN LAO VÀ BỆNH PHỔI</div>
+          </div>
+        </div>
+
+        <div class="cover-lao-mid">
+          <div class="cover-lao-pill">GIÁO TRÌNH GIẢNG DẠY ĐẠI HỌC VÀ SAU ĐẠI HỌC</div>
+          <h2 class="cover-lao-title">BỆNH HỌC LAO</h2>
+          <div class="cover-lao-editors">
+            <span class="cover-lao-editors-label">Chủ biên:</span>
+            <span class="cover-lao-editors-names">TS.BS. Nguyễn Hữu Lân</span>
+            <span></span>
+            <span class="cover-lao-editors-names">ThS.BSCKII. Nguyễn Đình Thắng</span>
+          </div>
+        </div>
+
+        <div class="cover-lao-xray">
+          <svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="laoGlow" cx="50%" cy="55%" r="52%">
+                <stop offset="0%" stop-color="#3ee874" stop-opacity="0.42"/>
+                <stop offset="55%" stop-color="#157a35" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#030c05" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="tracheaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffd0c7"/>
+                <stop offset="45%" stop-color="#ff5e54"/>
+                <stop offset="100%" stop-color="#d92626"/>
+              </linearGradient>
+              <filter id="bronchiGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <rect width="360" height="220" fill="url(#laoGlow)"/>
+
+            <!-- Glowing green torso silhouette -->
+            <path d="M150 0 C152 24 148 38 130 46 L84 62 C64 70 54 90 50 120 L38 220 H322 L310 120 C306 90 296 70 276 62 L230 46 C212 38 208 24 210 0 Z"
+              fill="rgba(34, 175, 76, 0.24)" stroke="rgba(116, 255, 158, 0.55)" stroke-width="1.6"/>
+
+            <!-- Clavicles & spinal column -->
+            <path d="M180 12 V220" stroke="rgba(165, 255, 192, 0.28)" stroke-width="10" stroke-dasharray="6 5"/>
+            <path d="M174 58 C148 52 118 54 92 68" stroke="rgba(190, 255, 208, 0.52)" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M186 58 C212 52 242 54 268 68" stroke="rgba(190, 255, 208, 0.52)" stroke-width="3.2" stroke-linecap="round"/>
+
+            <!-- Translucent lung fields -->
+            <path d="M172 72 C142 74 114 96 106 140 C100 172 108 198 128 208 C148 214 166 202 172 184 Z"
+              fill="rgba(175, 255, 198, 0.17)" stroke="rgba(185, 255, 206, 0.48)" stroke-width="1.4"/>
+            <path d="M188 72 C218 74 246 96 254 140 C260 172 252 198 232 208 C212 214 194 202 188 184 Z"
+              fill="rgba(175, 255, 198, 0.17)" stroke="rgba(185, 255, 206, 0.48)" stroke-width="1.4"/>
+
+            <!-- Ribcage arcs -->
+            <g stroke="rgba(198, 255, 214, 0.42)" stroke-width="2.1" stroke-linecap="round" fill="none">
+              <path d="M114 88 C134 78 156 78 172 86"/>
+              <path d="M246 88 C226 78 204 78 188 86"/>
+              <path d="M106 112 C130 100 156 100 172 108"/>
+              <path d="M254 112 C230 100 204 100 188 108"/>
+              <path d="M102 138 C128 126 156 126 172 134"/>
+              <path d="M258 138 C232 126 204 126 188 134"/>
+              <path d="M104 164 C130 154 156 154 172 162"/>
+              <path d="M256 164 C230 154 204 154 188 162"/>
+              <path d="M110 190 C134 182 156 182 172 188"/>
+              <path d="M250 190 C226 182 204 182 188 188"/>
+            </g>
+
+            <!-- Red glowing trachea & bronchial tree -->
+            <g filter="url(#bronchiGlow)" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M180 18 V114" stroke="url(#tracheaGrad)" stroke-width="9.5"/>
+              <path d="M180 112 L152 132 L130 156 M152 132 L144 172 M152 132 L122 126 M130 156 L116 180 M130 156 L138 188 M144 172 L154 196"
+                stroke="#ff4d45" stroke-width="4.2" fill="none"/>
+              <path d="M180 112 L208 132 L230 156 M208 132 L216 172 M208 132 L238 126 M230 156 L244 180 M230 156 L222 188 M216 172 L206 196"
+                stroke="#ff4d45" stroke-width="4.2" fill="none"/>
+              <path d="M180 24 V112 M180 112 L152 132 L130 156 M180 112 L208 132 L230 156"
+                stroke="#ffd5ce" stroke-width="1.6" opacity="0.72" fill="none"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="cover-lao-footer">
+          <svg class="cover-lao-pub-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M5 4H27L24.5 23.5L16 28.5L7.5 23.5L5 4Z" stroke="#ffffff" stroke-width="2" fill="rgba(255,255,255,0.1)"/>
+            <path d="M16 9V22M11.5 11.5H20.5C20.5 14.5 18.5 16 16 16C13.5 16 11.5 14.5 11.5 11.5Z" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12.5 22H19.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="cover-lao-pub-text">NHÀ XUẤT BẢN Y HỌC</span>
+        </div>
+      </div>
+    `;
+  }
+
+  const bg = theme?.bg || 'linear-gradient(135deg, #e7dfd0, #f5efe2, #dfd5c1)';
+  return `
+    <div class="cover-default" style="background:${bg};">
+      <div class="cover-default-frame">
+        <div class="cover-default-kicker">
+          <span>${num} · ${subject.code || ''}</span>
+          <span>${subject.category || 'Chuyên khoa'}</span>
+        </div>
+        <div>
+          <h2 class="cover-default-title">${subject.title}</h2>
+          <p class="cover-default-desc">${subject.description || ''}</p>
+        </div>
+        <div class="cover-default-foot">ĐHYK Phạm Ngọc Thạch · Góc học y khoa</div>
+      </div>
+    </div>
+  `;
+}
+
 function renderShelf() {
   const row = el('booksRow');
   const q = normalizeVi(state.searchQuery);
@@ -64,9 +197,14 @@ function renderShelf() {
     const theme = SPINE_THEMES[idx % SPINE_THEMES.length];
     const num = String(idx + 1).padStart(2, '0');
     const cls = ['spine-btn'];
-    if (theme.gold) cls.push('is-gold');
+    if (s.id === 'lao') {
+      cls.push('is-lao');
+    } else if (theme.gold) {
+      cls.push('is-gold');
+    }
+    const styleAttr = s.id === 'lao' ? '' : ` style="background:${theme.bg};"`;
     return `
-      <button class="${cls.join(' ')}" type="button" data-sid="${s.id}" style="background:${theme.bg};" aria-label="Mở môn ${s.title}">
+      <button class="${cls.join(' ')}" type="button" data-sid="${s.id}"${styleAttr} aria-label="Mở môn ${s.title}">
         <span class="spine-num">${num}</span>
         <span class="spine-label">${s.title}</span>
         <span class="spine-dot"></span>
@@ -76,6 +214,7 @@ function renderShelf() {
 
   row.querySelectorAll('[data-sid]').forEach((btn, idx) => {
     const subj = subjects[idx];
+    const theme = SPINE_THEMES[idx % SPINE_THEMES.length];
     const onHover = () => {
       el('hoverTitle').textContent = `${String(idx + 1).padStart(2, '0')} · ${subj.title}`;
       el('hoverDesc').textContent = `${(subj.lessons || []).length} bài soạn · ${subj.notebookUrl ? 'Đã liên kết NotebookLM' : 'Chưa liên kết NotebookLM'} — Nhấn để mở sách`;
@@ -84,7 +223,7 @@ function renderShelf() {
     btn.addEventListener('focus', onHover);
     btn.addEventListener('click', () => {
       setOverviewMode(false);
-      openBook(subj, String(idx + 1).padStart(2, '0'));
+      openBook(subj, String(idx + 1).padStart(2, '0'), theme);
     });
   });
 
@@ -188,7 +327,7 @@ function parseMarkdown(md) {
   return html;
 }
 
-function openBook(subject, num = '01') {
+function openBook(subject, num = '01', theme = null) {
   state.currentSubject = subject;
   state.currentLesson = null;
 
@@ -196,6 +335,7 @@ function openBook(subject, num = '01') {
   el('spreadCategory').textContent = subject.category || 'Chuyên khoa';
   el('spreadSubjectTitle').textContent = subject.title;
   el('spreadSubjectDesc').textContent = subject.description || '';
+  el('bookCoverFront').innerHTML = renderBookCover(subject, num, theme);
 
   const nbBtn = el('spreadNotebookBtn');
   const nbEmpty = el('spreadNotebookEmpty');
@@ -234,8 +374,37 @@ function openBook(subject, num = '01') {
     loadLessonIntoSpread(subject, lessons[0]);
   }
 
-  el('bookBackdrop').hidden = false;
-  el('openBookStage').hidden = false;
+  const backdrop = el('bookBackdrop');
+  const stage = el('openBookStage');
+  const token = ++bookAnimToken;
+  clearBookAnimTimers();
+
+  backdrop.hidden = false;
+  stage.hidden = false;
+  stage.classList.remove('is-presenting', 'is-opening', 'is-open', 'is-closing');
+  backdrop.classList.remove('is-visible');
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  void stage.offsetWidth;
+
+  backdrop.classList.add('is-visible');
+  if (prefersReduced) {
+    stage.classList.add('is-open');
+    return;
+  }
+
+  stage.classList.add('is-presenting');
+  bookAnimTimers.push(setTimeout(() => {
+    if (token !== bookAnimToken) return;
+    stage.classList.remove('is-presenting');
+    stage.classList.add('is-opening');
+  }, 260));
+
+  bookAnimTimers.push(setTimeout(() => {
+    if (token !== bookAnimToken) return;
+    stage.classList.remove('is-opening');
+    stage.classList.add('is-open');
+  }, 760));
 }
 
 function bindVignetteAccordions() {
@@ -368,8 +537,33 @@ async function loadLessonIntoSpread(subject, lesson) {
 }
 
 function closeBook() {
-  el('bookBackdrop').hidden = true;
-  el('openBookStage').hidden = true;
+  const backdrop = el('bookBackdrop');
+  const stage = el('openBookStage');
+  if (stage.hidden) return;
+
+  const token = ++bookAnimToken;
+  clearBookAnimTimers();
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  backdrop.classList.remove('is-visible');
+  stage.classList.remove('is-presenting', 'is-opening', 'is-open');
+
+  if (prefersReduced) {
+    bookAnimTimers.push(setTimeout(() => {
+      if (token !== bookAnimToken) return;
+      backdrop.hidden = true;
+      stage.hidden = true;
+    }, 180));
+    return;
+  }
+
+  stage.classList.add('is-closing');
+  bookAnimTimers.push(setTimeout(() => {
+    if (token !== bookAnimToken) return;
+    backdrop.hidden = true;
+    stage.hidden = true;
+    stage.classList.remove('is-closing');
+  }, 300));
 }
 
 function renderBookmarksDrawer() {

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=12" />
+  <link rel="stylesheet" href="assets/css/style.css?v=13" />
 </head>
 <body>
   <div class="room is-overview" id="roomRoot">
@@ -87,10 +87,22 @@
       </section>
     </main>
 
-    <!-- Open Book Modal (2-page spread) -->
+    <!-- Open Book Modal (2-page spread + 3D cover) -->
     <div class="book-backdrop" id="bookBackdrop" hidden></div>
     <section class="open-book-stage" id="openBookStage" role="dialog" aria-modal="true" aria-labelledby="spreadSubjectTitle" hidden>
-      <div class="open-book-spread" id="openBookSpread">
+      <div class="book-3d-scene" id="book3dScene">
+        <div class="book-cover-3d" id="bookCover3d" aria-hidden="true">
+          <div class="book-cover-flap" id="bookCoverFlap">
+            <div class="book-cover-face book-cover-front" id="bookCoverFront"></div>
+            <div class="book-cover-face book-cover-back">
+              <div class="cover-inner-paper">
+                <div class="cover-inner-exlibris">ĐHYK Phạm Ngọc Thạch · Góc học y khoa</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="open-book-spread" id="openBookSpread">
         <div class="book-page book-page-left">
           <div class="page-top-meta">
             <span id="spreadCode" class="page-code">01</span>
@@ -148,6 +160,7 @@
             <button id="btnCompleteLesson" class="btn-gold" type="button" hidden>Đánh dấu hoàn thành</button>
           </div>
         </div>
+        </div>
       </div>
       <div class="open-book-hint">Nhấn Esc hoặc nút Đóng để cất sách về kệ</div>
     </section>
@@ -163,6 +176,6 @@
     </aside>
   </div>
 
-  <script src="assets/js/app.js?v=11"></script>
+  <script src="assets/js/app.js?v=12"></script>
 </body>
 </html>
