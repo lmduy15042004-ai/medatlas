@@ -10,16 +10,33 @@ const state = {
 };
 
 const SPINE_THEMES = [
-  { bg: 'linear-gradient(90deg, #e7dfd0, #f5efe2, #dfd5c1)' },
-  { bg: 'linear-gradient(90deg, #ede6d8, #f7f2e8, #e0d7c5)' },
-  { bg: 'linear-gradient(90deg, #e5dac5, #f2ead9, #d8cab0)' },
-  { bg: 'linear-gradient(90deg, #d7b272, #e9c98d, #c69a4f)', gold: true },
-  { bg: 'linear-gradient(90deg, #dfd6c5, #efe8da, #d2c6b1)' },
-  { bg: 'linear-gradient(90deg, #cfa560, #e1bd7e, #b88c44)', gold: true },
-  { bg: 'linear-gradient(90deg, #c38c4e, #d8a66a, #aa7438)', gold: true },
+  { bg: 'linear-gradient(90deg, #1b2838, #283c52, #15202d)', darkCover: true },
+  { bg: 'linear-gradient(90deg, #6e2b2b, #8a3a3a, #561f1f)', darkCover: true },
+  { bg: 'linear-gradient(90deg, #e5dac5, #f2ead9, #d8cab0)', lightInk: true },
+  { bg: 'linear-gradient(90deg, #2d4a3e, #3d6354, #20372e)', darkCover: true },
+  { bg: 'linear-gradient(90deg, #c99d56, #dfb774, #b0833c)', lightInk: true },
+  { bg: 'linear-gradient(90deg, #3e314a, #544363, #2d2336)', darkCover: true },
+  { bg: 'linear-gradient(90deg, #8c4a2f, #a85e3f, #6e3720)', darkCover: true },
+  { bg: 'linear-gradient(90deg, #dfd6c5, #efe8da, #d2c6b1)', lightInk: true },
+  { bg: 'linear-gradient(90deg, #2a3d45, #3a535e, #1e2d33)', darkCover: true },
+  { bg: 'linear-gradient(90deg, #4b3a2e, #634d3e, #372a21)', darkCover: true },
+  { bg: 'linear-gradient(90deg, #594a36, #736148, #443828)', darkCover: true },
 ];
 
 const el = (id) => document.getElementById(id);
+
+function applyTheme(theme) {
+  const mode = theme === 'night' ? 'night' : 'day';
+  document.documentElement.setAttribute('data-theme', mode);
+  localStorage.setItem('med-atlas-theme', mode);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', mode === 'night' ? '#0c0e13' : '#efe6d6');
+  const btn = el('btnThemeToggle');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(mode === 'night'));
+    btn.setAttribute('title', mode === 'night' ? 'Chuyển sang chế độ Ban ngày' : 'Chuyển sang chế độ Ban đêm');
+  }
+}
 
 function normalizeVi(str) {
   return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
@@ -48,42 +65,44 @@ function setOverviewMode(isOverview) {
 
 let bookAnimToken = 0;
 let bookAnimTimers = [];
-let activeSourceSpine = null;
+let activeSourceBook = null;
 
 function clearBookAnimTimers() {
   bookAnimTimers.forEach(id => clearTimeout(id));
   bookAnimTimers = [];
 }
 
-function getSpineFlipTransform(spineEl) {
+function getCoverFlipTransform(bookEl) {
   const scene = el('book3dScene');
-  if (!spineEl || !scene || window.innerWidth <= 900) return null;
+  if (!bookEl || !scene || window.innerWidth <= 900) return null;
 
-  const sRect = spineEl.getBoundingClientRect();
+  const isRevealed = bookEl.classList.contains('is-hovered');
+  const targetEl = (isRevealed && bookEl.querySelector('.shelf-book-cover')) || bookEl;
+  const sRect = targetEl.getBoundingClientRect();
   const sceneRect = scene.getBoundingClientRect();
   const rigWidth = sceneRect.width / 2;
   const rigHeight = sceneRect.height;
-  if (!rigWidth || !rigHeight) return null;
+  if (!rigWidth || !rigHeight || !sRect.height) return null;
 
   const sCenterX = sRect.left + sRect.width / 2;
   const sCenterY = sRect.top + sRect.height / 2;
   const rCenterX = sceneRect.left + sceneRect.width / 2;
   const rCenterY = sceneRect.top + sceneRect.height / 2;
 
-  const scale = Math.max(0.22, Math.min(0.65, sRect.height / rigHeight));
-  const spineHalfDepth = 34;
-  const scaledSpineCenterX = rCenterX - (rigWidth / 2 - spineHalfDepth) * scale;
-  const dx = sCenterX - scaledSpineCenterX;
+  const scale = Math.max(0.24, Math.min(0.65, sRect.height / rigHeight));
+  const dx = sCenterX - rCenterX;
   const dy = sCenterY - rCenterY;
 
-  return { dx, dy, scale };
+  return { dx, dy, scale, isRevealed };
 }
 
 function renderBookSpine3d(subject, num, theme) {
   const spine = el('book3dSpine');
   if (!spine) return;
-  spine.className = 'book-3d-spine' + (subject.id === 'lao' ? ' is-lao' : '');
+  const extraCls = subject.id === 'lao' ? ' is-lao' : (theme?.lightInk ? ' is-light-ink' : '');
+  spine.className = 'book-3d-spine' + extraCls;
   spine.style.background = subject.id === 'lao' ? '' : (theme?.bg || SPINE_THEMES[0].bg);
+  spine.style.color = subject.id === 'lao' ? '' : (theme?.lightInk ? '#261e16' : '#f6efe2');
   spine.innerHTML = `
     <span class="spine-num">${num}</span>
     <span class="spine-label">${subject.title}</span>
@@ -212,8 +231,9 @@ function renderBookCover(subject, num, theme) {
   }
 
   const bg = theme?.bg || 'linear-gradient(135deg, #e7dfd0, #f5efe2, #dfd5c1)';
+  const coverCls = theme?.darkCover ? 'cover-default is-dark-cover' : 'cover-default';
   return `
-    <div class="cover-default" style="background:${bg};">
+    <div class="${coverCls}" style="background:${bg};">
       <div class="cover-default-frame">
         <div class="cover-default-kicker">
           <span>${num} · ${subject.code || ''}</span>
@@ -246,43 +266,90 @@ function renderShelf() {
   });
 
   if (!subjects.length) {
-    row.innerHTML = '<div style="color:rgba(244,239,230,0.7);padding:40px 0;">Không tìm thấy môn học hoặc bài phù hợp.</div>';
+    row.innerHTML = '<div style="color:var(--ink-room-muted);padding:40px 0;">Không tìm thấy môn học hoặc bài phù hợp.</div>';
     return;
   }
 
   row.innerHTML = subjects.map((s, idx) => {
     const theme = SPINE_THEMES[idx % SPINE_THEMES.length];
     const num = String(idx + 1).padStart(2, '0');
-    const cls = ['spine-btn'];
+    const spineCls = ['shelf-book-spine'];
     if (s.id === 'lao') {
-      cls.push('is-lao');
-    } else if (theme.gold) {
-      cls.push('is-gold');
+      spineCls.push('is-lao');
+    } else if (theme.lightInk) {
+      spineCls.push('is-light-ink');
     }
     const styleAttr = s.id === 'lao' ? '' : ` style="background:${theme.bg};"`;
     return `
-      <button class="${cls.join(' ')}" type="button" data-sid="${s.id}"${styleAttr} aria-label="Mở môn ${s.title}">
-        <span class="spine-num">${num}</span>
-        <span class="spine-label">${s.title}</span>
-        <span class="spine-dot"></span>
-      </button>
+      <div class="shelf-book" role="button" tabindex="0" data-sid="${s.id}" aria-label="Xem bìa và mở môn ${s.title}">
+        <div class="shelf-book-inner">
+          <div class="${spineCls.join(' ')}"${styleAttr}>
+            <span class="spine-num">${num}</span>
+            <span class="spine-label">${s.title}</span>
+            <span class="spine-dot"></span>
+          </div>
+          <div class="shelf-book-cover">
+            ${renderBookCover(s, num, theme)}
+          </div>
+        </div>
+      </div>
     `;
   }).join('');
 
-  row.querySelectorAll('[data-sid]').forEach((btn, idx) => {
+  const bookEls = Array.from(row.querySelectorAll('.shelf-book'));
+  const hoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const setHoveredBook = (targetEl, subj, idx) => {
+    bookEls.forEach(b => b.classList.toggle('is-hovered', b === targetEl));
+    if (subj) {
+      el('hoverTitle').textContent = `${String(idx + 1).padStart(2, '0')} · ${subj.title}`;
+      el('hoverDesc').textContent = `${(subj.lessons || []).length} bài soạn · ${subj.notebookUrl ? 'Đã liên kết NotebookLM' : 'Chưa liên kết NotebookLM'} — Nhấn bìa để mở sách`;
+    }
+  };
+
+  if (subjects[0]) {
+    el('hoverTitle').textContent = `01 · ${subjects[0].title}`;
+    el('hoverDesc').textContent = 'Rê chuột vào gáy sách để xem bìa, nhấn bìa để mở sách';
+  }
+
+  bookEls.forEach((bookEl, idx) => {
     const subj = subjects[idx];
     const theme = SPINE_THEMES[idx % SPINE_THEMES.length];
-    const onHover = () => {
-      el('hoverTitle').textContent = `${String(idx + 1).padStart(2, '0')} · ${subj.title}`;
-      el('hoverDesc').textContent = `${(subj.lessons || []).length} bài soạn · ${subj.notebookUrl ? 'Đã liên kết NotebookLM' : 'Chưa liên kết NotebookLM'} — Nhấn để mở sách`;
-    };
-    btn.addEventListener('mouseenter', onHover);
-    btn.addEventListener('focus', onHover);
-    btn.addEventListener('click', () => {
+    const num = String(idx + 1).padStart(2, '0');
+
+    bookEl.addEventListener('mouseenter', () => {
+      if (!row.classList.contains('is-book-focused')) {
+        setHoveredBook(bookEl, subj, idx);
+      }
+    });
+    bookEl.addEventListener('focus', () => {
+      if (!row.classList.contains('is-book-focused')) {
+        setHoveredBook(bookEl, subj, idx);
+      }
+    });
+    bookEl.addEventListener('click', () => {
+      if (!hoverFine && !bookEl.classList.contains('is-hovered')) {
+        setHoveredBook(bookEl, subj, idx);
+        return;
+      }
       setOverviewMode(false);
-      openBook(subj, String(idx + 1).padStart(2, '0'), theme, btn);
+      openBook(subj, num, theme, bookEl);
+    });
+    bookEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setHoveredBook(bookEl, subj, idx);
+        setOverviewMode(false);
+        openBook(subj, num, theme, bookEl);
+      }
     });
   });
+
+  row.onmouseleave = () => {
+    if (!row.classList.contains('is-book-focused')) {
+      bookEls.forEach(b => b.classList.remove('is-hovered'));
+    }
+  };
 
   updateBookmarkCount();
 }
@@ -384,7 +451,7 @@ function parseMarkdown(md) {
   return html;
 }
 
-function openBook(subject, num = '01', theme = null, sourceSpine = null) {
+function openBook(subject, num = '01', theme = null, sourceBook = null) {
   state.currentSubject = subject;
   state.currentLesson = null;
 
@@ -433,8 +500,9 @@ function openBook(subject, num = '01', theme = null, sourceSpine = null) {
     loadLessonIntoSpread(subject, lessons[0]);
   }
 
-  if (activeSourceSpine) activeSourceSpine.classList.remove('is-pulled');
-  activeSourceSpine = sourceSpine || document.querySelector(`[data-sid="${subject.id}"]`);
+  const row = el('booksRow');
+  if (activeSourceBook) activeSourceBook.classList.remove('is-pulled');
+  activeSourceBook = sourceBook || document.querySelector(`.shelf-book[data-sid="${subject.id}"]`);
 
   const backdrop = el('bookBackdrop');
   const stage = el('openBookStage');
@@ -454,19 +522,21 @@ function openBook(subject, num = '01', theme = null, sourceSpine = null) {
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) {
+    if (row) row.classList.add('is-book-focused');
     backdrop.classList.add('is-visible');
     stage.classList.add('is-open');
     return;
   }
 
-  const flip = getSpineFlipTransform(activeSourceSpine);
-  if (activeSourceSpine) activeSourceSpine.classList.add('is-pulled');
+  const flip = getCoverFlipTransform(activeSourceBook);
+  if (row) row.classList.add('is-book-focused');
+  if (activeSourceBook) activeSourceBook.classList.add('is-pulled');
 
   if (flip) {
     rig.style.transition = 'none';
     box.style.transition = 'none';
     rig.style.transform = `translate3d(calc(-50% + ${flip.dx}px), ${flip.dy}px, 0) scale(${flip.scale})`;
-    box.style.transform = 'rotateY(88deg) rotateX(0deg)';
+    box.style.transform = flip.isRevealed ? 'rotateY(10deg) rotateX(0deg)' : 'rotateY(78deg) rotateX(0deg)';
     void rig.offsetWidth;
     rig.style.transition = '';
     box.style.transition = '';
@@ -481,13 +551,13 @@ function openBook(subject, num = '01', theme = null, sourceSpine = null) {
     if (token !== bookAnimToken) return;
     stage.classList.remove('is-pulling');
     stage.classList.add('is-opening');
-  }, 400));
+  }, 380));
 
   bookAnimTimers.push(setTimeout(() => {
     if (token !== bookAnimToken) return;
     stage.classList.remove('is-opening');
     stage.classList.add('is-open');
-  }, 880));
+  }, 860));
 }
 
 function bindVignetteAccordions() {
@@ -624,6 +694,7 @@ function closeBook() {
   const stage = el('openBookStage');
   if (stage.hidden) return;
 
+  const row = el('booksRow');
   const rig = el('book3dRig');
   const box = el('book3dBox');
   const token = ++bookAnimToken;
@@ -634,7 +705,8 @@ function closeBook() {
   stage.classList.remove('is-pulling', 'is-opening', 'is-open');
 
   if (prefersReduced) {
-    if (activeSourceSpine) activeSourceSpine.classList.remove('is-pulled');
+    if (row) row.classList.remove('is-book-focused');
+    if (activeSourceBook) activeSourceBook.classList.remove('is-pulled');
     bookAnimTimers.push(setTimeout(() => {
       if (token !== bookAnimToken) return;
       backdrop.hidden = true;
@@ -649,18 +721,19 @@ function closeBook() {
     if (token !== bookAnimToken) return;
     stage.classList.remove('is-closing-flap');
     stage.classList.add('is-returning');
-    const flip = getSpineFlipTransform(activeSourceSpine);
+    if (row) row.classList.remove('is-book-focused');
+    const flip = getCoverFlipTransform(activeSourceBook);
     if (flip) {
       rig.style.transition = 'transform 340ms var(--ease-in-out), opacity 180ms ease 180ms';
       box.style.transition = 'transform 340ms var(--ease-in-out)';
       rig.style.transform = `translate3d(calc(-50% + ${flip.dx}px), ${flip.dy}px, 0) scale(${flip.scale})`;
-      box.style.transform = 'rotateY(88deg) rotateX(0deg)';
+      box.style.transform = flip.isRevealed ? 'rotateY(10deg) rotateX(0deg)' : 'rotateY(78deg) rotateX(0deg)';
     }
   }, 340));
 
   bookAnimTimers.push(setTimeout(() => {
     if (token !== bookAnimToken) return;
-    if (activeSourceSpine) activeSourceSpine.classList.remove('is-pulled');
+    if (activeSourceBook) activeSourceBook.classList.remove('is-pulled');
     rig.style.transition = '';
     box.style.transition = '';
     rig.style.transform = '';
@@ -688,13 +761,16 @@ function renderBookmarksDrawer() {
   wrap.querySelectorAll('[data-open]').forEach(item => {
     item.addEventListener('click', () => {
       const [sid, lid] = item.dataset.open.split(':');
-      const subj = all.find(s => s.id === sid);
+      const idx = all.findIndex(s => s.id === sid);
+      const subj = all[idx];
       const lesson = (subj?.lessons || []).find(l => l.id === lid);
       el('bmBackdrop').hidden = true;
       el('bmDrawer').hidden = true;
       if (subj && lesson) {
         setOverviewMode(false);
-        openBook(subj);
+        const num = String(idx + 1).padStart(2, '0');
+        const theme = SPINE_THEMES[idx % SPINE_THEMES.length];
+        openBook(subj, num, theme);
         loadLessonIntoSpread(subj, lesson);
       }
     });
@@ -702,11 +778,20 @@ function renderBookmarksDrawer() {
 }
 
 async function init() {
+  applyTheme(localStorage.getItem('med-atlas-theme') || 'day');
   applyReaderFont();
-  setOverviewMode(true);
+  setOverviewMode(false);
   const res = await fetch('data/catalog.json?v=' + Date.now());
   state.catalog = await res.json();
   renderShelf();
+
+  const themeBtn = el('btnThemeToggle');
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'day';
+      applyTheme(cur === 'night' ? 'day' : 'night');
+    };
+  }
 
   el('btnEnterShelf').onclick = () => setOverviewMode(false);
   el('btnToggleZoom').onclick = () => setOverviewMode(!el('roomRoot').classList.contains('is-overview'));

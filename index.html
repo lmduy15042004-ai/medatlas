@@ -10,11 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=14" />
+  <link rel="stylesheet" href="assets/css/style.css?v=15" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('med-atlas-theme') || 'day';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
-  <div class="room is-overview" id="roomRoot">
-    <!-- Ambient warm glow & moonlit window backdrop -->
+  <div class="room" id="roomRoot">
+    <!-- Day Mode Sunlight & Night Mode Ambient Lamp / Window Backdrop -->
+    <div class="sunlight-beams" aria-hidden="true"></div>
     <div class="lamp-glow" aria-hidden="true"></div>
     <div class="room-window" aria-hidden="true">
       <div class="moon"></div>
@@ -23,11 +30,24 @@
       <div class="star s3"></div>
     </div>
 
+    <!-- Floating Day / Night Toggle (works both on shelf & when book is open) -->
+    <button id="btnThemeToggle" class="theme-toggle-btn" type="button" aria-label="Chuyển chế độ Sáng / Tối" title="Chuyển chế độ Ngày / Đêm">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+    </button>
+
     <!-- Top minimal bar -->
     <header class="topbar">
       <button class="topbar-brand" id="btnHome" type="button" aria-label="Về toàn cảnh phòng">
         <span class="brand-dot"></span>
         <span>Góc học y khoa</span>
+        <span class="brand-sep">·</span>
+        <span class="brand-sub">Kệ sách</span>
       </button>
       <div class="topbar-actions">
         <button id="btnToggleZoom" class="topbar-pill" type="button">Toàn cảnh phòng</button>
@@ -50,8 +70,13 @@
 
       <section class="shelf-wrap" aria-label="Kệ sách Y5 và Y6">
         <div class="hero-caption">
+          <h1 class="hero-title">Góc học y khoa</h1>
           <div class="hero-kicker">Thư viện tương tác · ĐHYK Phạm Ngọc Thạch</div>
-          <h1 class="hero-title">Góc học<br />y khoa</h1>
+          <div class="active-book-readout" id="activeBookReadout">
+            <span class="active-book-name" id="hoverTitle">Lâm Sàng Bệnh Phổi và Lao</span>
+            <span class="active-book-dot">·</span>
+            <span class="active-book-meta" id="hoverDesc">Rê chuột vào gáy sách để xem bìa, nhấn bìa để mở sách</span>
+          </div>
           <button id="btnEnterShelf" class="enter-shelf-btn" type="button">Phóng to vào kệ sách Y5 →</button>
         </div>
 
@@ -60,6 +85,7 @@
           <div class="tier-header">
             <span class="tier-badge">Y5</span>
             <span class="tier-label">Học kì 2 (10 môn) + Ngoại Nhi</span>
+            <span class="tier-hint">Rê chuột xem bìa · Nhấn bìa để mở sách</span>
           </div>
           <div class="books-row" id="booksRow"></div>
           <div class="shelf-brass-bar" aria-hidden="true"></div>
@@ -77,12 +103,6 @@
             </div>
             <div class="shelf-wood-lower" aria-hidden="true"></div>
           </div>
-        </div>
-
-        <!-- Hover preview bar -->
-        <div class="hover-info" id="hoverInfo">
-          <div class="hover-info-title" id="hoverTitle">Di chuột vào một cuốn sách</div>
-          <div class="hover-info-desc" id="hoverDesc">Nhấn vào gáy sách để mở trang sách hai mặt và truy cập NotebookLM của môn.</div>
         </div>
       </section>
     </main>
@@ -186,6 +206,6 @@
     </aside>
   </div>
 
-  <script src="assets/js/app.js?v=13"></script>
+  <script src="assets/js/app.js?v=14"></script>
 </body>
 </html>
