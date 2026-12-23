@@ -7,6 +7,7 @@
 
   const STORAGE_KEY = 'med-atlas-smart-v1';
   const GIST_CFG_KEY = 'med-atlas-gist-config';
+  const GEMINI_CFG_KEY = 'med-atlas-gemini-config';
   const SYNC_FILENAME = 'med-atlas-sync.json';
 
   function nowIso() {
@@ -316,6 +317,28 @@
       this._emitSync({ status: 'unconfigured', lastSyncedAt: null, error: null, gistUrl: null });
     }
 
+    // ---------- Local-only Gemini API (BYOK) Config (never synced to Gist) ----------
+    getGeminiConfig() {
+      const parsed = safeParse(localStorage.getItem(GEMINI_CFG_KEY), null);
+      return {
+        apiKey: (parsed?.apiKey || '').trim(),
+        model: (parsed?.model || 'gemini-2.5-flash').trim(),
+        autoAnswer: parsed?.autoAnswer !== false,
+      };
+    }
+
+    saveGeminiConfig({ apiKey, model = 'gemini-2.5-flash', autoAnswer = true }) {
+      localStorage.setItem(GEMINI_CFG_KEY, JSON.stringify({
+        apiKey: String(apiKey || '').trim(),
+        model: String(model || 'gemini-2.5-flash').trim(),
+        autoAnswer: Boolean(autoAnswer),
+      }));
+    }
+
+    clearGeminiConfig() {
+      localStorage.removeItem(GEMINI_CFG_KEY);
+    }
+
     _initSyncLifecycle() {
       const cfg = this.getGistConfig();
       if (!cfg.token) {
@@ -620,9 +643,86 @@
     }
   }
 
+  /**
+   * Client-Side RAG Provider using Gemini API (BYOK — key stored locally only)
+   */
+  class GeminiKnowledgeProvider {
+    constructor(store) {
+      this.store = store;
+      this.providerId = 'gemini-api-rag';
+    }
+
+    isConfigured() {
+      return Boolean(this.store.getGeminiConfig().apiKey);
+    }
+
+    async askWithRag({ questionText, passages = [], subjectTitle = '' }) {
+      const cfg = this.store.getGeminiConfig();
+      if (!cfg.apiKey) {
+        throw new Error('Chưa nhập Gemini API Key. Mở mục "Đồng bộ" để dán key từ Google AI Studio.');
+      }
+
+      const contextBlocks = passages.map((p, idx) => {
+        const meta = [p.bookTitle, p.lessonTitle, p.headingPath].filter(Boolean).join(' › ');
+        return `[Đoạn ${idx + 1}] (${meta})\n${p.snippet || p.text || ''}`;
+      }).join('\n\n');
+
+      const systemPrompt = [
+        'Bạn là trợ lý học y khoa lâm sàng cho sinh viên Y5 (Med Atlas).',
+        'Trả lời ngắn gọn, chính xác, rõ ràng bằng tiếng Việt dựa trên các đoạn trích giáo trình bên dưới.',
+        'Nếu đoạn trích chưa đủ thông tin, hãy nêu rõ phần nào có trong giáo trình và phần nào là kiến thức y khoa bổ sung.',
+        'Cuối câu trả lời, giữ cấu trúc Markdown sạch (gạch đầu dòng / in đậm điểm mấu chốt).',
+      ].join(' ');
+
+      const userPrompt = [
+        subjectTitle ? `Môn học đang mở: ${subjectTitle}` : '',
+        `Câu hỏi: ${questionText}`,
+        contextBlocks ? `\nCác đoạn giáo trình liên quan:\n${contextBlocks}` : '\n(Chưa tìm thấy đoạn trích khớp trực tiếp trong bài soạn.)',
+      ].filter(Boolean).join('\n');
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: { temperature: 0.25 },
+        }),
+      });
+
+      if (!res.ok) {
+        let msg = `Gemini API lỗi (${res.status})`;
+        try {
+          const errJson = await res.json();
+          if (errJson?.error?.message) msg = errJson.error.message;
+        } catch (_) {}
+        throw new Error(msg);
+      }
+
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+      if (!text) {
+        throw new Error('Gemini API không trả về nội dung.');
+      }
+
+      const citations = passages.slice(0, 4).map(p => ({
+        label: [p.lessonTitle, p.headingPath].filter(Boolean).join(' · ') || p.bookTitle || 'Giáo trình',
+        bookId: p.bookId,
+        lessonId: p.lessonId,
+        paragraphId: p.paragraphId || null,
+        excerpt: (p.snippet || '').slice(0, 140),
+      }));
+
+      return { content: text, model: cfg.model, citations };
+    }
+  }
+
   const store = new LocalFirstStore();
   const provider = new NotebookLMManualBridge(store);
+  const geminiProvider = new GeminiKnowledgeProvider(store);
 
   global.MedAtlasStore = store;
   global.MedAtlasKnowledgeProvider = provider;
+  global.MedAtlasGeminiProvider = geminiProvider;
 })(window);

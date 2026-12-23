@@ -315,6 +315,36 @@
         </div>
       </div>
 
+      <div id="geminiApiSection" style="border-top:1px solid rgba(95,88,77,0.2);padding-top:14px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);">TỰ ĐỘNG TRẢ LỜI TRONG WEB (GEMINI API — BYOK)</span>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="font-size:0.74rem;color:var(--blue);text-decoration:none;">Lấy key miễn phí ↗</a>
+        </div>
+        <div style="font-size:0.76rem;color:var(--ink-muted);margin-bottom:8px;">
+          Key chỉ lưu cục bộ trong trình duyệt máy này (không đồng bộ lên GitHub Gist). Khi đặt câu hỏi, web tự lọc các đoạn giáo trình liên quan và gọi Gemini API trả lời ngay tại chỗ.
+        </div>
+        <div class="smart-field">
+          <label for="geminiApiKeyInput">Gemini API Key</label>
+          <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy..." autocomplete="off" />
+        </div>
+        <div class="smart-field">
+          <label for="geminiModelSelect">Model Gemini</label>
+          <select id="geminiModelSelect" style="width:100%;border:1px solid rgba(95,88,77,0.28);border-radius:10px;padding:8px 10px;font-size:0.84rem;background:#fffdf9;color:var(--ink);">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Nhanh, khuyên dùng)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Phân tích sâu)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;margin-bottom:10px;cursor:pointer;">
+          <input id="geminiAutoAnswerCheck" type="checkbox" checked />
+          <span>Tự động trả lời ngay khi đặt câu hỏi mới</span>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnSaveGeminiConfig" class="smart-submit-btn" type="button">Lưu cấu hình Gemini</button>
+          <button id="btnClearGeminiConfig" class="mini-btn" type="button">Xóa key</button>
+        </div>
+      </div>
+
       <div id="notebookLinksSection" style="border-top:1px solid rgba(95,88,77,0.2);padding-top:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <span style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);">LIÊN KẾT NOTEBOOKLM THEO MÔN</span>
@@ -327,9 +357,9 @@
     <div id="smartToast" class="smart-toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="assets/js/storage-sync.js?v=2"></script>
+  <script src="assets/js/storage-sync.js?v=3"></script>
   <script src="assets/js/search-engine.js?v=2"></script>
-  <script src="assets/js/smart-bookshelf.js?v=2"></script>
+  <script src="assets/js/smart-bookshelf.js?v=3"></script>
   <script src="assets/js/app.js?v=17"></script>
 </body>
 </html>

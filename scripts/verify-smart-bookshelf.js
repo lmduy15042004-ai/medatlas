@@ -177,9 +177,10 @@ const smartJs = fs.readFileSync('assets/js/smart-bookshelf.js', 'utf8');
 const dynamicIds = new Set([
   'newInquiryInput', 'btnSubmitNewInquiry', 'inqQuestionText', 'btnInqPin',
   'selInqUnderstanding', 'btnInqCopyLink', 'btnInqDelete', 'btnCopyQ',
-  'btnOpenNblm', 'btnConfigNblm', 'btnTogglePasteAns', 'pasteAnswerForm',
-  'answerContentInput', 'citationLessonSelect', 'citationLabelInput',
-  'btnSaveAnswer', 'inqPersonalNote', 'inqFollowUpInput', 'btnInqFollowUp',
+  'btnAutoAnswerGemini', 'btnOpenNblm', 'btnConfigNblm', 'btnTogglePasteAns',
+  'pasteAnswerForm', 'answerContentInput', 'citationLessonSelect',
+  'citationLabelInput', 'btnSaveAnswer', 'inqPersonalNote', 'inqFollowUpInput',
+  'btnInqFollowUp',
 ]);
 const missingIds = Array.from(new Set(Array.from(smartJs.matchAll(/\$\('([^']+)'\)/g)).map(m => m[1])))
   .filter(id => !htmlIds.has(id) && !dynamicIds.has(id));

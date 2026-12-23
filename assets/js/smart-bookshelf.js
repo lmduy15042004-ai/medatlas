@@ -43,6 +43,7 @@
     returnToInquiryId: null,
     appearingBookId: null,
     lastAnimatedQuestionId: null,
+    geminiBusyInquiryId: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -638,9 +639,59 @@
   // =========================================================================
   // 4. ASK & REMEMBER FLOW + 2-PAGE NOTEBOOK UI
   // =========================================================================
+  async function runGeminiAutoAnswer(subject, inquiry) {
+    const store = global.MedAtlasStore;
+    const gemini = global.MedAtlasGeminiProvider;
+    const search = global.MedAtlasSearch;
+    const app = global.MedAtlasApp;
+    if (!store || !gemini || !search || !inquiry) return;
+
+    if (!gemini.isConfigured()) {
+      openSyncModal('gemini');
+      showToast('Nhập Gemini API Key để bật tự động trả lời ngay trong web.');
+      return;
+    }
+
+    if (ui.geminiBusyInquiryId === inquiry.id) return;
+    ui.geminiBusyInquiryId = inquiry.id;
+    const curSubj = app?.getState()?.currentSubject;
+    if (curSubj && curSubj.id === subject.id && ui.activeBookTab === 'inquiries') {
+      renderInquiryNotebook(subject);
+    }
+
+    try {
+      await search.ensureIndexed();
+      const sRes = search.search(inquiry.questionText, { mode: 'SEARCH', limit: 6 });
+      const passages = (sRes.results || []).filter(r => r.snippet);
+      const ans = await gemini.askWithRag({
+        questionText: inquiry.questionText,
+        passages,
+        subjectTitle: subject.title,
+      });
+      store.addAnswer(inquiry.id, {
+        content: ans.content,
+        provider: `gemini:${ans.model}`,
+        citations: ans.citations,
+      });
+      store.updateInquiry(inquiry.id, { isRead: true });
+      showToast('Đã tự động trả lời từ giáo trình bằng Gemini!');
+    } catch (err) {
+      store.updateInquiry(inquiry.id, { status: 'error' });
+      showToast(`Lỗi Gemini API: ${err.message}`, 4200);
+    } finally {
+      ui.geminiBusyInquiryId = null;
+      renderAllRibbons();
+      const activeSubj = app?.getState()?.currentSubject;
+      if (activeSubj && activeSubj.id === subject.id && ui.activeBookTab === 'inquiries') {
+        renderInquiryNotebook(subject);
+      }
+    }
+  }
+
   async function submitQuestionFlow(questionText, { primaryBookId, bookIds = [], lessonIds = [], queryType = 'TYPE_C' }) {
     const store = global.MedAtlasStore;
     const provider = global.MedAtlasKnowledgeProvider;
+    const gemini = global.MedAtlasGeminiProvider;
     const app = global.MedAtlasApp;
     if (!store || !app) return;
 
@@ -661,11 +712,18 @@
     ui.lastAnimatedQuestionId = inquiry.id;
     renderAllRibbons();
 
-    const bridgeResult = await provider.askQuestion(subject, inquiry.questionText);
-    if (bridgeResult.copied) {
-      showToast('Đã lưu thắc mắc & sao chép câu hỏi. Nhấn "Mở NotebookLM" để tra cứu!');
+    const geminiCfg = store.getGeminiConfig();
+    const shouldAutoGemini = Boolean(gemini?.isConfigured() && geminiCfg.autoAnswer);
+
+    if (shouldAutoGemini) {
+      showToast('Đang tự động tổng hợp câu trả lời từ giáo trình...');
     } else {
-      showToast('Đã lưu thắc mắc vào quyển sách.');
+      const bridgeResult = await provider.askQuestion(subject, inquiry.questionText);
+      if (bridgeResult.copied) {
+        showToast('Đã lưu thắc mắc & sao chép câu hỏi. Nhấn "Mở NotebookLM" để tra cứu!');
+      } else {
+        showToast('Đã lưu thắc mắc vào quyển sách.');
+      }
     }
 
     // If book is already open on this subject, just switch tab
@@ -678,6 +736,10 @@
         initialTab: 'inquiries',
         inquiryId: inquiry.id,
       });
+    }
+
+    if (shouldAutoGemini) {
+      runGeminiAutoAnswer(subject, inquiry);
     }
   }
 
@@ -878,15 +940,22 @@
           ${renderHandwritingHtml(selected.questionText, animateHw)}
         </h3>
 
-        <!-- NotebookLM Manual Bridge Box -->
+        <!-- NotebookLM Manual Bridge + Gemini Auto-Answer Box -->
         <div class="inq-bridge-box">
           <div class="inq-bridge-head">
             <span class="inq-bridge-status">
-              ${conn.connected ? '✦ NotebookLM Manual Bridge (Sẵn sàng)' : '⚠ Chưa liên kết NotebookLM cho môn này'}
+              ${ui.geminiBusyInquiryId === selected.id
+                ? '⏳ Đang tổng hợp câu trả lời từ giáo trình (Gemini)...'
+                : (global.MedAtlasGeminiProvider?.isConfigured()
+                    ? '✦ Sẵn sàng Tự động trả lời (Gemini API) & NotebookLM Bridge'
+                    : (conn.connected ? '✦ NotebookLM Manual Bridge (Sẵn sàng)' : '⚠ Chưa liên kết NotebookLM cho môn này'))}
             </span>
-            <span style="font-size:0.72rem;color:var(--ink-muted);">0 token · Lưu nguyên văn kèm nguồn</span>
+            <span style="font-size:0.72rem;color:var(--ink-muted);">Tự động gắn nguồn · Lưu lịch sử</span>
           </div>
           <div class="inq-bridge-actions">
+            <button id="btnAutoAnswerGemini" class="smart-submit-btn" type="button" ${ui.geminiBusyInquiryId === selected.id ? 'disabled' : ''}>
+              ${ui.geminiBusyInquiryId === selected.id ? 'Đang trả lời...' : '✦ Tự động trả lời (Gemini)'}
+            </button>
             <button id="btnCopyQ" class="mini-btn" type="button">📋 Sao chép câu hỏi</button>
             ${safeConnUrl
               ? `<a id="btnOpenNblm" class="mini-btn close" href="${escapeHtml(safeConnUrl)}" target="_blank" rel="noopener noreferrer">Mở NotebookLM ↗</a>`
@@ -968,6 +1037,10 @@
       ui.selectedInquiryId = null;
       renderAllRibbons();
       renderInquiryNotebook(subject);
+    });
+
+    $('btnAutoAnswerGemini')?.addEventListener('click', () => {
+      runGeminiAutoAnswer(subject, selected);
     });
 
     $('btnCopyQ')?.addEventListener('click', async () => {
@@ -1124,12 +1197,19 @@
     if ($('gistTokenInput')) $('gistTokenInput').value = cfg.token || '';
     if ($('gistIdInput')) $('gistIdInput').value = cfg.gistId || '';
 
+    const gCfg = store.getGeminiConfig();
+    if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = gCfg.apiKey || '';
+    if ($('geminiModelSelect')) $('geminiModelSelect').value = gCfg.model || 'gemini-2.5-flash';
+    if ($('geminiAutoAnswerCheck')) $('geminiAutoAnswerCheck').checked = gCfg.autoAnswer !== false;
+
     renderNotebookLinksList();
     backdrop.hidden = false;
     modal.hidden = false;
 
     if (focusSection === 'notebooks') {
       $('notebookLinksSection')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (focusSection === 'gemini') {
+      $('geminiApiSection')?.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
@@ -1388,6 +1468,24 @@
       if ($('gistTokenInput')) $('gistTokenInput').value = '';
       if ($('gistIdInput')) $('gistIdInput').value = '';
       showToast('Đã ngắt kết nối GitHub Gist (dữ liệu cục bộ vẫn được giữ).');
+    });
+
+    $('btnSaveGeminiConfig')?.addEventListener('click', () => {
+      const apiKey = $('geminiApiKeyInput')?.value.trim() || '';
+      const model = $('geminiModelSelect')?.value || 'gemini-2.5-flash';
+      const autoAnswer = Boolean($('geminiAutoAnswerCheck')?.checked);
+      store.saveGeminiConfig({ apiKey, model, autoAnswer });
+      showToast(apiKey ? `Đã lưu Gemini API (${model}) — chỉ lưu cục bộ trên máy này!` : 'Đã lưu cấu hình (chưa có API Key).');
+      const curSubj = app.getState().currentSubject;
+      if (curSubj && ui.activeBookTab === 'inquiries') renderInquiryNotebook(curSubj);
+    });
+
+    $('btnClearGeminiConfig')?.addEventListener('click', () => {
+      store.clearGeminiConfig();
+      if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = '';
+      showToast('Đã xóa Gemini API Key khỏi máy này.');
+      const curSubj = app.getState().currentSubject;
+      if (curSubj && ui.activeBookTab === 'inquiries') renderInquiryNotebook(curSubj);
     });
 
     $('btnSaveNotebookLinks')?.addEventListener('click', () => {
