@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css?v=16" />
+  <link rel="stylesheet" href="assets/css/smart-bookshelf.css?v=2" />
   <script>
     (function(){
       var t = localStorage.getItem('med-atlas-theme') || 'day';
@@ -51,10 +52,12 @@
       </button>
       <div class="topbar-actions">
         <button id="btnToggleZoom" class="topbar-pill" type="button">Toàn cảnh phòng</button>
-        <div class="search-mini">
-          <input id="globalSearch" type="search" placeholder="Tìm môn / bài..." aria-label="Tìm môn hoặc bài học" />
-        </div>
-        <button id="btnBookmarks" class="topbar-pill" type="button">Đã lưu (<span id="bookmarkCount">0</span>)</button>
+        <button id="btnGlobalInquiries" class="topbar-pill" type="button">Thắc mắc (<span id="globalInquiriesCount">0</span>)</button>
+        <button id="btnBookmarks" class="topbar-pill" type="button">Bài đã lưu (<span id="bookmarkCount">0</span>)</button>
+        <button id="btnSyncSettings" class="topbar-pill sync-pill" type="button" title="Đồng bộ đa thiết bị & NotebookLM">
+          <span id="syncStatusDot" class="sync-dot"></span>
+          <span id="syncStatusLabel">Đồng bộ</span>
+        </button>
       </div>
     </header>
 
@@ -78,6 +81,24 @@
             <span class="active-book-meta" id="hoverDesc">Rê chuột vào gáy sách để xem bìa, nhấn bìa để mở sách</span>
           </div>
           <button id="btnEnterShelf" class="enter-shelf-btn" type="button">Phóng to vào kệ sách Y5 →</button>
+        </div>
+
+        <!-- SMART SEARCH BAR -->
+        <div class="smart-search-wrap" id="smartSearchWrap">
+          <div class="smart-search-bar" role="search">
+            <svg class="smart-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <div class="smart-search-input-wrap">
+              <input id="smartSearchInput" class="smart-search-input" type="text" autocomplete="off" placeholder="Bạn muốn tìm kiến thức gì?" aria-label="Tìm kiếm kiến thức hoặc đặt thắc mắc" />
+            </div>
+            <button id="smartSearchClear" class="smart-search-clear" type="button" aria-label="Xóa nội dung" hidden>✕</button>
+            <button id="smartModeBtn" class="smart-mode-btn" type="button" data-mode="AUTO" title="Chuyển chế độ Tự động / Tìm kiếm / Thắc mắc">✦ Tự động</button>
+            <span class="smart-kbd-hint" aria-hidden="true">Ctrl K</span>
+            <button id="smartSubmitBtn" class="smart-submit-btn" type="button">Đi ↵</button>
+          </div>
+          <div id="smartSearchDropdown" class="smart-search-dropdown" role="listbox" hidden></div>
         </div>
 
         <div class="shelf-frame">
@@ -148,12 +169,37 @@
             <div id="spreadNotebookEmpty" class="notebook-empty" hidden>Chưa liên kết NotebookLM</div>
           </div>
 
-          <div class="page-section-label">Danh sách bài soạn</div>
-          <div id="spreadLessons" class="spread-lessons"></div>
+          <div class="book-mode-tabs" role="tablist" aria-label="Chế độ xem trong sách">
+            <button id="tabBtnLessons" class="book-mode-tab is-active" type="button" role="tab">Bài soạn</button>
+            <button id="tabBtnInquiries" class="book-mode-tab" type="button" role="tab">
+              Thắc mắc <span id="tabInquiriesBadge" class="tab-badge">0</span>
+            </button>
+          </div>
 
-          <div id="spreadTocWrap" class="spread-toc-wrap" hidden>
-            <div class="page-section-label" style="margin-top:18px;">Mục lục bài này</div>
-            <nav id="spreadToc" class="spread-toc" aria-label="Mục lục bài học"></nav>
+          <div id="lessonLeftGroup">
+            <div class="page-section-label">Danh sách bài soạn</div>
+            <div id="spreadLessons" class="spread-lessons"></div>
+
+            <div id="spreadTocWrap" class="spread-toc-wrap" hidden>
+              <div class="page-section-label" style="margin-top:18px;">Mục lục bài này</div>
+              <nav id="spreadToc" class="spread-toc" aria-label="Mục lục bài học"></nav>
+            </div>
+          </div>
+
+          <div id="inquiryLeftPanel" class="inquiry-left-panel" hidden>
+            <div class="inq-controls">
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input id="inqSearchInput" class="inq-search-input" type="search" placeholder="Tìm trong thắc mắc..." aria-label="Tìm trong thắc mắc" />
+                <button id="btnNewInquiry" class="mini-btn close" type="button" style="white-space:nowrap;">+ Mới</button>
+              </div>
+              <div class="inq-filters">
+                <button class="inq-filter-pill is-active" type="button" data-inq-filter="all">Tất cả</button>
+                <button class="inq-filter-pill" type="button" data-inq-filter="pending">Đang chờ</button>
+                <button class="inq-filter-pill" type="button" data-inq-filter="pinned">Đã ghim</button>
+                <button class="inq-filter-pill" type="button" data-inq-filter="review">Cần ôn lại</button>
+              </div>
+            </div>
+            <div id="inquiryListWrap" class="inq-list"></div>
           </div>
         </div>
 
@@ -169,6 +215,10 @@
               <button id="btnBookmarkLesson" class="mini-btn" type="button">Lưu bài</button>
               <button id="btnCloseBook" class="mini-btn close" type="button" aria-label="Đóng sách">Đóng ✕</button>
             </div>
+          </div>
+          <div id="passageBreadcrumbBar" class="passage-breadcrumb-bar" hidden>
+            <span id="passageBreadcrumbPath" class="passage-breadcrumb-path"></span>
+            <button id="btnReturnToInquiry" class="mini-btn close" type="button" hidden>← Quay lại thắc mắc</button>
           </div>
           <div id="spreadEditor" class="spread-editor" hidden>
             <div class="editor-toolbar">
@@ -186,6 +236,7 @@
             <textarea id="editorTextarea" class="editor-textarea" spellcheck="false" aria-label="Nội dung Markdown bài học"></textarea>
           </div>
           <div id="spreadContent" class="prose"></div>
+          <div id="inquiryRightPanel" class="inquiry-right-panel" hidden></div>
           <div class="page-right-footer">
             <button id="btnCompleteLesson" class="btn-gold" type="button" hidden>Đánh dấu hoàn thành</button>
           </div>
@@ -195,7 +246,7 @@
       <div class="open-book-hint">Nhấn Esc hoặc nút Đóng để cất sách về kệ</div>
     </section>
 
-    <!-- Bookmarks Drawer -->
+    <!-- Saved Lessons Drawer -->
     <div class="drawer-backdrop" id="bmBackdrop" hidden></div>
     <aside class="bm-drawer" id="bmDrawer" hidden>
       <div class="bm-header">
@@ -204,8 +255,81 @@
       </div>
       <div id="bookmarksList" class="bm-list"></div>
     </aside>
+
+    <!-- Global Inquiries Library Drawer -->
+    <div class="drawer-backdrop" id="globalInqBackdrop" hidden></div>
+    <aside class="bm-drawer" id="globalInqDrawer" hidden>
+      <div class="bm-header">
+        <h3>Tất cả thắc mắc</h3>
+        <button id="closeGlobalInqDrawer" class="mini-btn" type="button">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;padding:0 16px 12px;">
+        <select id="globalInqBookFilter" style="flex:1;border-radius:8px;padding:6px 8px;font-size:0.8rem;background:#1a1e28;color:#f6efe2;border:1px solid rgba(230,198,132,0.25);">
+          <option value="all">Tất cả môn</option>
+        </select>
+        <select id="globalInqStatusFilter" style="flex:1;border-radius:8px;padding:6px 8px;font-size:0.8rem;background:#1a1e28;color:#f6efe2;border:1px solid rgba(230,198,132,0.25);">
+          <option value="all">Mọi trạng thái</option>
+          <option value="pending">Đang chờ</option>
+          <option value="answered">Đã trả lời</option>
+          <option value="pinned">Đã ghim</option>
+          <option value="review">Cần ôn lại</option>
+        </select>
+      </div>
+      <div id="globalInquiriesList" class="bm-list"></div>
+    </aside>
+
+    <!-- Private GitHub Gist Sync & NotebookLM Settings Modal -->
+    <div class="smart-modal-backdrop" id="smartSyncBackdrop" hidden></div>
+    <section class="smart-modal" id="smartSyncModal" role="dialog" aria-modal="true" aria-label="Cấu hình Đồng bộ và NotebookLM" hidden>
+      <div class="smart-modal-head">
+        <h3>Đồng bộ đa thiết bị & NotebookLM</h3>
+        <button id="closeSyncModal" class="mini-btn" type="button">✕</button>
+      </div>
+
+      <div id="syncModalStatusText" style="font-size:0.82rem;padding:9px 12px;border-radius:10px;background:rgba(184,140,68,0.1);margin-bottom:14px;">
+        Chưa kết nối GitHub Gist — dữ liệu hiện đang lưu cục bộ trên máy này.
+      </div>
+
+      <div class="smart-field">
+        <label for="gistTokenInput">GitHub Personal Access Token (chỉ tick duy nhất quyền <code>gist</code>)</label>
+        <input id="gistTokenInput" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+      </div>
+      <div class="smart-field">
+        <label for="gistIdInput">Secret Gist ID (để trống khi kết nối lần đầu — tự tạo mới)</label>
+        <input id="gistIdInput" type="text" placeholder="Tự động điền sau khi kết nối..." autocomplete="off" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <button id="btnConnectGist" class="smart-submit-btn" type="button">Kết nối & Đồng bộ</button>
+        <button id="btnSyncNow" class="mini-btn" type="button">Đồng bộ ngay</button>
+        <button id="btnDisconnectGist" class="mini-btn" type="button">Ngắt kết nối</button>
+      </div>
+
+      <div style="border-top:1px solid rgba(95,88,77,0.2);padding-top:14px;margin-bottom:16px;">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);margin-bottom:8px;">SAO LƯU THỦ CÔNG (JSON)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnExportJson" class="mini-btn" type="button">↓ Xuất file JSON</button>
+          <label class="mini-btn" style="cursor:pointer;">
+            ↑ Nhập & gộp JSON
+            <input id="importJsonInput" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div id="notebookLinksSection" style="border-top:1px solid rgba(95,88,77,0.2);padding-top:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);">LIÊN KẾT NOTEBOOKLM THEO MÔN</span>
+          <button id="btnSaveNotebookLinks" class="mini-btn close" type="button">Lưu liên kết</button>
+        </div>
+        <div id="notebookLinksList"></div>
+      </div>
+    </section>
+
+    <div id="smartToast" class="smart-toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="assets/js/app.js?v=15"></script>
+  <script src="assets/js/storage-sync.js?v=2"></script>
+  <script src="assets/js/search-engine.js?v=2"></script>
+  <script src="assets/js/smart-bookshelf.js?v=2"></script>
+  <script src="assets/js/app.js?v=17"></script>
 </body>
 </html>

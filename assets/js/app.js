@@ -496,6 +496,7 @@ function renderShelf() {
   };
 
   updateBookmarkCount();
+  window.MedAtlasSmart?.renderAllRibbons();
 }
 
 function inlineMd(text) {
@@ -507,16 +508,19 @@ function inlineMd(text) {
     .replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
-function parseMarkdown(md) {
+function parseMarkdown(md, isNested = false) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   let html = '';
   let i = 0;
+  let pid = 0;
+  const pidAttr = () => (isNested ? '' : ` data-pid="p-${pid++}"`);
 
   while (i < lines.length) {
     const line = lines[i];
 
     const calloutMatch = line.match(/^>\s*\[!(LECTURER|VIGNETTE|LS|ANSWER)\]\s*(.*)$/i);
     if (calloutMatch) {
+      const attr = pidAttr();
       const kind = calloutMatch[1].toLowerCase();
       const title = calloutMatch[2].trim() || kind.toUpperCase();
       const bodyLines = [];
@@ -526,9 +530,9 @@ function parseMarkdown(md) {
         i++;
       }
       if (kind === 'vignette') {
-        const innerHtml = parseMarkdown(bodyLines.join('\n'));
+        const innerHtml = parseMarkdown(bodyLines.join('\n'), true);
         html += `
-          <div class="vignette-accordion" data-accordion>
+          <div class="vignette-accordion" data-accordion${attr}>
             <button class="vignette-trigger" type="button" aria-expanded="false">
               <span>${inlineMd(title)}</span>
               <span class="vignette-trigger-meta">
@@ -550,22 +554,24 @@ function parseMarkdown(md) {
           lecturer: 'callout callout-lecturer',
           answer: 'callout callout-answer',
         };
-        html += `<div class="${clsMap[kind] || 'callout'}"><div class="callout-title">${inlineMd(title)}</div>${inner}</div>`;
+        html += `<div class="${clsMap[kind] || 'callout'}"${attr}><div class="callout-title">${inlineMd(title)}</div>${inner}</div>`;
       }
       continue;
     }
 
     const hMatch = line.match(/^(#{1,3})\s+(.*)$/);
     if (hMatch) {
+      const attr = pidAttr();
       const depth = hMatch[1].length;
       const rawTitle = hMatch[2].trim();
       const slug = 'sec-' + normalizeVi(rawTitle).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + i;
-      html += `<h${depth} id="${slug}">${inlineMd(rawTitle)}</h${depth}>`;
+      html += `<h${depth} id="${slug}"${attr}>${inlineMd(rawTitle)}</h${depth}>`;
       i++;
       continue;
     }
 
     if (line.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
+      const attr = pidAttr();
       const headers = line.split('|').map(c => c.trim()).filter(Boolean);
       i += 2;
       let rows = '';
@@ -574,28 +580,30 @@ function parseMarkdown(md) {
         rows += `<tr>${cols.map(c => `<td>${inlineMd(c)}</td>`).join('')}</tr>`;
         i++;
       }
-      html += `<table><thead><tr>${headers.map(h => `<th>${inlineMd(h)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+      html += `<table${attr}><thead><tr>${headers.map(h => `<th>${inlineMd(h)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
       continue;
     }
 
     if (/^\s*[-*]\s+/.test(line)) {
+      const attr = pidAttr();
       let items = '';
       while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
         items += `<li>${inlineMd(lines[i].replace(/^\s*[-*]\s+/, ''))}</li>`;
         i++;
       }
-      html += `<ul>${items}</ul>`;
+      html += `<ul${attr}>${items}</ul>`;
       continue;
     }
 
     if (line.trim() === '') { i++; continue; }
-    html += `<p>${inlineMd(line)}</p>`;
+    const attr = pidAttr();
+    html += `<p${attr}>${inlineMd(line)}</p>`;
     i++;
   }
   return html;
 }
 
-function openBook(subject, num = '01', theme = null, sourceBook = null) {
+function openBook(subject, num = '01', theme = null, sourceBook = null, options = {}) {
   state.currentSubject = subject;
   state.currentLesson = null;
 
@@ -609,14 +617,18 @@ function openBook(subject, num = '01', theme = null, sourceBook = null) {
 
   const nbBtn = el('spreadNotebookBtn');
   const nbEmpty = el('spreadNotebookEmpty');
-  if (subject.notebookUrl) {
-    nbBtn.href = subject.notebookUrl;
+  const nbLink = window.MedAtlasStore?.getNotebookLink(subject);
+  const resolvedNbUrl = nbLink?.url || subject.notebookUrl;
+  if (resolvedNbUrl) {
+    nbBtn.href = resolvedNbUrl;
     nbBtn.hidden = false;
     nbEmpty.hidden = true;
   } else {
     nbBtn.hidden = true;
     nbEmpty.hidden = false;
   }
+
+  window.MedAtlasSmart?.updateBookModeTabBadge(subject.id);
 
   const lessons = subject.lessons || [];
   const lessonsWrap = el('spreadLessons');
@@ -641,7 +653,22 @@ function openBook(subject, num = '01', theme = null, sourceBook = null) {
         if (lesson) loadLessonIntoSpread(subject, lesson);
       });
     });
-    loadLessonIntoSpread(subject, lessons[0]);
+    const savedPos = window.MedAtlasStore?.getReadingPosition(subject.id);
+    const targetLesson = (options.lessonId && lessons.find(l => l.id === options.lessonId))
+      || (savedPos?.lessonId && lessons.find(l => l.id === savedPos.lessonId))
+      || lessons[0];
+    loadLessonIntoSpread(subject, targetLesson, {
+      paragraphId: options.paragraphId || null,
+      headingPath: options.headingPath || '',
+      restoreScroll: !options.lessonId && !options.paragraphId ? (savedPos?.scrollTop || 0) : 0,
+    });
+  }
+
+  // Switch tab (lessons vs inquiries)
+  if (options.initialTab === 'inquiries') {
+    window.MedAtlasSmart?.switchBookTab('inquiries', options.inquiryId || null);
+  } else {
+    window.MedAtlasSmart?.switchBookTab('lessons');
   }
 
   const row = el('booksRow');
@@ -800,7 +827,7 @@ function setEditMode(isEditing) {
   }
 }
 
-async function loadLessonIntoSpread(subject, lesson) {
+async function loadLessonIntoSpread(subject, lesson, options = {}) {
   state.currentLesson = lesson;
   setEditMode(false);
   el('spreadLessons').querySelectorAll('.lesson-btn').forEach(b => {
@@ -814,6 +841,13 @@ async function loadLessonIntoSpread(subject, lesson) {
   el('btnCompleteLesson').textContent = state.completed.includes(key) ? 'Đã hoàn thành ✓' : 'Đánh dấu hoàn thành';
   el('spreadContent').innerHTML = '<p style="color:#5f584d;">Đang mở trang sách...</p>';
 
+  window.MedAtlasStore?.recordRecentLesson({
+    bookId: subject.id,
+    lessonId: lesson.id,
+    title: lesson.title,
+    subjectTitle: subject.title,
+  });
+
   try {
     const draft = localStorage.getItem(getDraftKey(subject, lesson));
     if (draft !== null) {
@@ -826,6 +860,21 @@ async function loadLessonIntoSpread(subject, lesson) {
     el('spreadContent').innerHTML = parseMarkdown(state.currentMd);
     bindVignetteAccordions();
     renderToc();
+    window.MedAtlasSmart?.focusPassageInSpread(options.paragraphId || null, {
+      subject,
+      lesson,
+      headingPath: options.headingPath || '',
+      fromInquiryId: options.fromInquiryId || null,
+    });
+    if (options.restoreScroll && !options.paragraphId) {
+      const pageRight = document.querySelector('.book-page-right');
+      if (pageRight) pageRight.scrollTop = options.restoreScroll;
+    }
+    window.MedAtlasSmart?.updateDeepLinkHash({
+      bookId: subject.id,
+      lessonId: lesson.id,
+      paragraphId: options.paragraphId || null,
+    });
   } catch (err) {
     state.currentMd = '';
     el('spreadContent').innerHTML = `<div class="callout callout-ls"><div class="callout-title">Không tải được bài soạn</div><p>${err.message}</p></div>`;
@@ -837,6 +886,17 @@ function closeBook() {
   const backdrop = el('bookBackdrop');
   const stage = el('openBookStage');
   if (stage.hidden) return;
+
+  if (state.currentSubject && state.currentLesson) {
+    const pageRight = document.querySelector('.book-page-right');
+    window.MedAtlasStore?.saveReadingPosition(state.currentSubject.id, {
+      lessonId: state.currentLesson.id,
+      scrollTop: pageRight ? pageRight.scrollTop : 0,
+    });
+  }
+  if (location.hash.startsWith('#/books/')) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
 
   const row = el('booksRow');
   const rig = el('book3dRig');
@@ -948,11 +1008,14 @@ async function init() {
     el('hoverDesc').textContent = 'Kệ sách năm 6 đang được chuẩn bị — Coming soon…';
   };
 
-  el('globalSearch').addEventListener('input', (e) => {
-    state.searchQuery = e.target.value;
-    if (e.target.value.trim()) setOverviewMode(false);
-    renderShelf();
-  });
+  const legacySearch = el('globalSearch');
+  if (legacySearch) {
+    legacySearch.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      if (e.target.value.trim()) setOverviewMode(false);
+      renderShelf();
+    });
+  }
   el('btnCloseBook').onclick = closeBook;
   el('bookBackdrop').onclick = closeBook;
   document.addEventListener('keydown', (e) => {
@@ -960,6 +1023,10 @@ async function init() {
       closeBook();
       el('bmBackdrop').hidden = true;
       el('bmDrawer').hidden = true;
+      if (el('globalInqBackdrop')) el('globalInqBackdrop').hidden = true;
+      if (el('globalInqDrawer')) el('globalInqDrawer').hidden = true;
+      if (el('smartSyncBackdrop')) el('smartSyncBackdrop').hidden = true;
+      if (el('smartSyncModal')) el('smartSyncModal').hidden = true;
     }
   });
 
@@ -985,6 +1052,7 @@ async function init() {
     el('spreadContent').innerHTML = parseMarkdown(state.currentMd);
     bindVignetteAccordions();
     renderToc();
+    window.MedAtlasSearch?.reindexLesson(state.currentSubject, state.currentLesson, state.currentMd);
     setEditMode(false);
   };
   el('btnDownloadMd').onclick = () => {
@@ -1036,6 +1104,17 @@ async function init() {
   };
   el('closeBmDrawer').onclick = () => { el('bmBackdrop').hidden = true; el('bmDrawer').hidden = true; };
   el('bmBackdrop').onclick = () => { el('bmBackdrop').hidden = true; el('bmDrawer').hidden = true; };
+  window.MedAtlasApp = {
+    getAllSubjects,
+    getState: () => state,
+    openBook,
+    loadLessonIntoSpread,
+    closeBook,
+    setOverviewMode,
+    parseMarkdown,
+    SPINE_THEMES,
+  };
+  window.MedAtlasSmart?.init();
 }
 
 init();
