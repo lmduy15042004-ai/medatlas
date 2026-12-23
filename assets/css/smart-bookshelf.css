@@ -331,6 +331,12 @@
   --ribbon-edge: #5d7b99;
   --ribbon-fold: #d5e4f1;
 }
+.shelf-book[data-sid="ngoai-nhi"] .book-question-ribbon {
+  left: 8px;
+  width: 18px;
+  height: 36px;
+  transform-origin: -8px top;
+}
 
 /* Spine-level folded top tab (visible when book rests showing only its spine) */
 .spine-ribbon-tab {

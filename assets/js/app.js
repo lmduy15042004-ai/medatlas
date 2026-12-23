@@ -243,6 +243,7 @@ function renderBookCover(subject, num, theme) {
     const uid = `nn${++coverSvgSeq}`;
     return `
       <div class="cover-ngoai-nhi">
+        <img class="cover-nn-photo" src="assets/img/cover-ngoai-nhi.jpg" alt="" loading="lazy" onload="this.closest('.cover-ngoai-nhi')?.classList.add('has-photo')" onerror="this.remove()" />
         <div class="cover-nn-header">
           <div class="cover-nn-uni">TRƯỜNG ĐẠI HỌC Y KHOA PHẠM NGỌC THẠCH</div>
           <div class="cover-nn-dept">KHOA Y - BỘ MÔN NGOẠI NHI</div>
@@ -254,92 +255,164 @@ function renderBookCover(subject, num, theme) {
         </div>
 
         <div class="cover-nn-scene">
-          <svg viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+          <svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
             <defs>
-              <radialGradient id="${uid}MaskGrad" cx="56%" cy="50%" r="48%">
+              <radialGradient id="${uid}MaskGrad" cx="59%" cy="49%" r="48%">
                 <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-                <stop offset="68%" stop-color="#ffffff" stop-opacity="0.96"/>
-                <stop offset="88%" stop-color="#ffffff" stop-opacity="0.45"/>
+                <stop offset="62%" stop-color="#ffffff" stop-opacity="0.98"/>
+                <stop offset="82%" stop-color="#ffffff" stop-opacity="0.58"/>
                 <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
               </radialGradient>
               <mask id="${uid}SoftCircle">
-                <rect width="360" height="210" fill="url(#${uid}MaskGrad)"/>
+                <rect width="360" height="220" fill="url(#${uid}MaskGrad)"/>
               </mask>
-              <radialGradient id="${uid}WarmLight" cx="46%" cy="62%" r="44%">
-                <stop offset="0%" stop-color="#ffe7b0" stop-opacity="0.95"/>
-                <stop offset="45%" stop-color="#f39c38" stop-opacity="0.72"/>
+              <radialGradient id="${uid}WarmLight" cx="44%" cy="66%" r="42%">
+                <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.98"/>
+                <stop offset="32%" stop-color="#ffb85c" stop-opacity="0.82"/>
+                <stop offset="68%" stop-color="#df7728" stop-opacity="0.34"/>
                 <stop offset="100%" stop-color="#2c53a8" stop-opacity="0"/>
               </radialGradient>
-              <linearGradient id="${uid}GownBlue" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#4e82e0"/>
-                <stop offset="55%" stop-color="#2954b5"/>
-                <stop offset="100%" stop-color="#193884"/>
+              <radialGradient id="${uid}FaceLight" cx="35%" cy="48%" r="65%">
+                <stop offset="0%" stop-color="#ffbf6b"/>
+                <stop offset="48%" stop-color="#e57d2b"/>
+                <stop offset="85%" stop-color="#a84919"/>
+                <stop offset="100%" stop-color="#6b2e13"/>
+              </radialGradient>
+              <linearGradient id="${uid}GownMid" x1="0.15" y1="0" x2="0.85" y2="1">
+                <stop offset="0%" stop-color="#5d90e8"/>
+                <stop offset="45%" stop-color="#3160c4"/>
+                <stop offset="100%" stop-color="#19357d"/>
               </linearGradient>
               <linearGradient id="${uid}GownRight" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#5d8ee6"/>
-                <stop offset="60%" stop-color="#305cc2"/>
-                <stop offset="100%" stop-color="#1c3d8c"/>
+                <stop offset="0%" stop-color="#6b9ced"/>
+                <stop offset="45%" stop-color="#3a6cd1"/>
+                <stop offset="100%" stop-color="#1e4296"/>
               </linearGradient>
-              <linearGradient id="${uid}SkinWarm" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffbb5e"/>
-                <stop offset="60%" stop-color="#ee872c"/>
-                <stop offset="100%" stop-color="#cf6021"/>
+              <linearGradient id="${uid}CapTeal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7ebbc0"/>
+                <stop offset="52%" stop-color="#47838c"/>
+                <stop offset="100%" stop-color="#244f59"/>
+              </linearGradient>
+              <linearGradient id="${uid}MaskCloth" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f7fbfe"/>
+                <stop offset="65%" stop-color="#dce8f0"/>
+                <stop offset="100%" stop-color="#b8cad6"/>
+              </linearGradient>
+              <linearGradient id="${uid}SkinLimb" x1="0" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#ffc166"/>
+                <stop offset="50%" stop-color="#f08224"/>
+                <stop offset="100%" stop-color="#c44f1a"/>
               </linearGradient>
               <linearGradient id="${uid}TopFade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#54748e" stop-opacity="0.9"/>
-                <stop offset="100%" stop-color="#54748e" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#66859b" stop-opacity="0.98"/>
+                <stop offset="55%" stop-color="#66859b" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#66859b" stop-opacity="0"/>
               </linearGradient>
               <linearGradient id="${uid}BotFade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#8de8db" stop-opacity="0"/>
-                <stop offset="100%" stop-color="#8de8db" stop-opacity="0.96"/>
+                <stop offset="0%" stop-color="#9bf4e9" stop-opacity="0"/>
+                <stop offset="58%" stop-color="#9bf4e9" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#9bf4e9" stop-opacity="1"/>
               </linearGradient>
-              <filter id="${uid}Blur" x="-15%" y="-15%" width="130%" height="130%">
-                <feGaussianBlur stdDeviation="2.6"/>
+              <radialGradient id="${uid}BgGlow" cx="45%" cy="38%" r="55%">
+                <stop offset="0%" stop-color="#6a95ab" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#1e354d" stop-opacity="0.2"/>
+              </radialGradient>
+              <filter id="${uid}FarBlur" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4.2"/>
+              </filter>
+              <filter id="${uid}MidBlur" x="-15%" y="-15%" width="130%" height="130%">
+                <feGaussianBlur stdDeviation="1.6"/>
+              </filter>
+              <filter id="${uid}SoftEdge" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="0.65"/>
               </filter>
             </defs>
 
-            <!-- Soft blurred background surgeon silhouette on left -->
-            <g opacity="0.42" filter="url(#${uid}Blur)">
-              <ellipse cx="48" cy="108" rx="48" ry="58" fill="#466f89"/>
-              <path d="M12 104 C28 96 58 98 76 116 L70 156 C44 160 22 152 6 138 Z" fill="#cde5ee"/>
-              <path d="M0 154 C30 144 68 150 96 178 L96 210 H0 Z" fill="#6398b2"/>
+            <!-- Soft out-of-focus background assistant on left side (matching photo composition) -->
+            <g opacity="0.52" filter="url(#${uid}FarBlur)">
+              <path d="M-8 66 C18 44 64 46 88 76 C98 96 92 128 74 148 L-8 158 Z" fill="#527890"/>
+              <path d="M4 58 C28 42 66 44 86 72 C70 68 38 68 8 82 Z" fill="#7aa4b8"/>
+              <path d="M36 94 C58 88 82 94 92 114 L82 146 C58 150 34 142 22 128 Z" fill="#d9edf4"/>
+              <path d="M-10 144 C26 134 74 140 106 172 L110 220 H-10 Z" fill="#6ca0b8"/>
+              <path d="M10 156 C42 150 76 158 96 190 L88 220 H6 Z" fill="#8bc2d6" opacity="0.65"/>
             </g>
 
-            <!-- Soft feathered central surgical team vignette -->
+            <!-- Feathered circular central OR scene -->
             <g mask="url(#${uid}SoftCircle)">
-              <rect x="64" y="8" width="290" height="194" fill="#2c4c6e"/>
-              <ellipse cx="185" cy="95" rx="135" ry="90" fill="#3a6085" opacity="0.65"/>
+              <!-- Atmospheric OR background -->
+              <rect x="68" y="4" width="292" height="212" fill="#2d4c69"/>
+              <rect x="68" y="4" width="292" height="212" fill="url(#${uid}BgGlow)"/>
 
-              <g opacity="0.72">
-                <circle cx="186" cy="48" r="20" fill="#5e9699"/>
-                <rect x="172" y="48" width="28" height="16" rx="5" fill="#d9e8ef"/>
-                <path d="M150 74 C166 64 202 64 218 76 L232 135 H140 Z" fill="#355ea8"/>
+              <!-- Blurred background nurses / equipment -->
+              <g filter="url(#${uid}MidBlur)" opacity="0.78">
+                <ellipse cx="144" cy="48" rx="22" ry="26" fill="#6b5239" opacity="0.55"/>
+                <circle cx="188" cy="44" r="20" fill="#78a6a4"/>
+                <path d="M170 46 Q188 54 206 46 L202 64 Q188 68 174 64 Z" fill="#d4e6ee"/>
+                <path d="M148 76 C168 64 206 64 226 78 L238 142 H138 Z" fill="#3a63ad"/>
               </g>
 
-              <path d="M214 34 C194 48 182 72 174 108 L152 148 L194 166 L228 118 L272 132 L288 76 C268 48 242 32 214 34 Z" fill="url(#${uid}GownBlue)"/>
-              <circle cx="232" cy="42" r="22" fill="#d8a27c"/>
-              <path d="M210 34 C216 18 244 16 256 32 L254 44 C238 36 222 36 210 42 Z" fill="#2d6d82"/>
-              <path d="M214 48 L244 52 L240 66 L212 62 Z" fill="#eaf2f7"/>
+              <!-- Center surgeon in royal blue surgical gown (soft focus) -->
+              <g filter="url(#${uid}SoftEdge)">
+                <path d="M214 34 C192 50 178 78 168 114 L148 156 L194 172 L228 122 L276 138 L294 74 C272 46 244 30 214 34 Z" fill="url(#${uid}GownMid)"/>
+                <!-- Realistic cloth fold highlights on central gown -->
+                <path d="M208 62 C198 86 190 112 184 142" stroke="#78aaf5" stroke-width="4" stroke-linecap="round" opacity="0.38"/>
+                <path d="M224 58 C218 88 214 114 210 136" stroke="#142b66" stroke-width="5" stroke-linecap="round" opacity="0.36"/>
+                <path d="M242 66 C244 92 246 112 244 134" stroke="#75a6f2" stroke-width="3.5" stroke-linecap="round" opacity="0.32"/>
 
-              <path d="M90 132 C145 122 225 126 305 144 L318 205 H86 Z" fill="#2a58b8"/>
-              <ellipse cx="164" cy="144" rx="88" ry="62" fill="url(#${uid}WarmLight)"/>
+                <!-- Center surgeon head, glasses, cap & mask -->
+                <ellipse cx="232" cy="44" rx="21" ry="24" fill="#d99f77"/>
+                <path d="M210 34 C216 16 246 14 256 32 L254 44 C238 35 222 35 210 42 Z" fill="url(#${uid}CapTeal)"/>
+                <path d="M216 44 H228 M234 44 H246" stroke="#1e2d3b" stroke-width="1.6" opacity="0.65"/>
+                <path d="M214 49 Q230 53 246 49 L242 66 Q230 70 216 65 Z" fill="url(#${uid}MaskCloth)"/>
+              </g>
 
-              <path d="M118 112 C122 104 129 102 133 110 L146 130 C158 144 168 164 176 196 L142 198 C134 172 128 154 114 132 C108 122 112 115 118 112 Z" fill="url(#${uid}SkinWarm)"/>
-              <path d="M138 142 C152 134 172 136 184 148 C192 158 188 176 172 182 C158 186 146 176 140 164 Z" fill="#fff2d6"/>
-              <path d="M226 164 C244 156 268 156 284 168 L278 192 C258 194 238 190 222 180 Z" fill="#f7e8ca"/>
-              <path d="M196 172 L262 174 M210 176 L266 179" stroke="#d9e3ec" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="272" cy="176" r="5.5" stroke="#c5d2de" stroke-width="2.2" fill="none"/>
+              <!-- Sterile surgical drape & warm overhead OR spotlight -->
+              <path d="M84 128 C144 118 228 122 316 142 L324 216 H82 Z" fill="#2753b2"/>
+              <path d="M96 138 C148 130 210 132 268 148" stroke="#5b8ce8" stroke-width="3" opacity="0.35"/>
+              <ellipse cx="158" cy="150" rx="92" ry="64" fill="url(#${uid}WarmLight)"/>
 
-              <path d="M286 44 C264 46 250 64 252 88 C254 108 268 122 288 126 C312 130 336 116 346 94 L344 58 C332 46 308 42 286 44 Z" fill="#e88a32"/>
-              <path d="M254 80 L282 76 L296 108 L266 116 C258 106 254 94 254 80 Z" fill="#e9f2f7"/>
-              <path d="M248 64 C258 40 294 30 330 40 C344 46 352 60 352 78 L322 72 C302 64 276 62 248 64 Z" fill="#2c6f82"/>
-              <path d="M262 72 L302 76 M282 88 L334 94" stroke="#f0f6fa" stroke-width="2" opacity="0.85"/>
-              <path d="M262 126 C292 114 334 114 358 130 V206 H244 C246 166 250 142 262 126 Z" fill="url(#${uid}GownRight)"/>
+              <!-- Illuminated pediatric limb held gently in warm OR spotlight -->
+              <g filter="url(#${uid}SoftEdge)">
+                <path d="M114 112 C119 102 127 101 131 110 L144 132 C157 148 168 170 176 204 L140 206 C133 178 126 156 110 132 C105 123 108 116 114 112 Z" fill="url(#${uid}SkinLimb)"/>
+                <path d="M120 112 C128 124 140 144 150 174" stroke="#ffe29e" stroke-width="3.2" stroke-linecap="round" opacity="0.62"/>
+                <!-- Surgeon latex-gloved hands -->
+                <path d="M138 148 C154 136 176 138 188 152 C196 164 190 184 172 190 C156 194 144 182 138 168 Z" fill="#fff3d6"/>
+                <path d="M150 156 C164 150 176 154 182 166" stroke="#d8b989" stroke-width="1.6" opacity="0.5"/>
+                <path d="M222 168 C242 158 268 158 286 170 L282 198 C260 200 238 196 220 184 Z" fill="#f7ead0"/>
+                <!-- Metallic surgical forceps / scissors -->
+                <path d="M192 174 L264 176 M208 179 L268 182" stroke="#eef4f8" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M192 176 L264 178" stroke="#6f8496" stroke-width="1" opacity="0.6"/>
+                <circle cx="274" cy="178" r="5.5" stroke="#d0dce6" stroke-width="2.2" fill="none"/>
+              </g>
+
+              <!-- Foreground right surgeon (crisp profile, teal cap with white straps, warm OR rim light, folded blue gown) -->
+              <g filter="url(#${uid}SoftEdge)">
+                <!-- Head / cheek / ear under warm OR light -->
+                <path d="M284 44 C262 46 248 64 250 90 C252 112 268 126 290 130 C316 134 340 120 350 96 L348 56 C334 44 308 40 284 44 Z" fill="url(#${uid}FaceLight)"/>
+                <!-- Warm highlight on ear & temple -->
+                <ellipse cx="298" cy="84" rx="10" ry="15" fill="#ffb864" opacity="0.55"/>
+                <path d="M260 72 C264 68 270 68 274 72" stroke="#5e2c14" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+
+                <!-- Pleated white surgical mask -->
+                <path d="M250 82 L282 78 L296 112 L264 120 C255 110 250 96 250 82 Z" fill="url(#${uid}MaskCloth)"/>
+                <path d="M254 92 L286 88 M257 101 L290 98 M261 110 L292 107" stroke="#9eb3c4" stroke-width="1.2" opacity="0.55"/>
+
+                <!-- Teal surgical cap & white tie-straps -->
+                <path d="M244 64 C256 36 294 26 334 38 C348 44 356 60 356 80 L324 72 C302 64 274 62 244 64 Z" fill="url(#${uid}CapTeal)"/>
+                <path d="M254 60 C278 46 312 44 344 54" stroke="#a7d7dc" stroke-width="2" opacity="0.45"/>
+                <path d="M266 76 L320 56 M282 88 L338 66" stroke="#f2f7fa" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+
+                <!-- Foreground royal-blue sterile gown with natural fabric folds -->
+                <path d="M260 128 C292 114 336 114 360 132 V216 H242 C244 172 248 144 260 128 Z" fill="url(#${uid}GownRight)"/>
+                <path d="M274 136 C268 164 266 188 266 212" stroke="#79aaf5" stroke-width="4.5" stroke-linecap="round" opacity="0.32"/>
+                <path d="M298 134 C296 164 294 188 296 212" stroke="#132c6b" stroke-width="5" stroke-linecap="round" opacity="0.34"/>
+                <path d="M326 140 C324 166 324 190 328 212" stroke="#6ea2f2" stroke-width="4" stroke-linecap="round" opacity="0.28"/>
+              </g>
             </g>
 
-            <!-- Soft top & bottom atmospheric blend into cover gradients -->
-            <rect width="360" height="30" fill="url(#${uid}TopFade)"/>
-            <rect y="168" width="360" height="42" fill="url(#${uid}BotFade)"/>
+            <!-- Seamless top & bottom atmospheric blend into cover gradients -->
+            <rect width="360" height="36" fill="url(#${uid}TopFade)"/>
+            <rect y="170" width="360" height="50" fill="url(#${uid}BotFade)"/>
           </svg>
         </div>
 
@@ -353,15 +426,14 @@ function renderBookCover(subject, num, theme) {
             <svg class="cover-nn-vnup-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="${uid}VnupSun" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffd22e"/>
+                  <stop offset="0%" stop-color="#ffd52e"/>
                   <stop offset="55%" stop-color="#f79b1e"/>
                   <stop offset="100%" stop-color="#ea6b18"/>
                 </linearGradient>
               </defs>
               <circle cx="18" cy="18" r="14" fill="url(#${uid}VnupSun)"/>
-              <path d="M5 17 C11 11 21 11 29 14 C23 16 14 17 6 21 Z" fill="#82e4d6" opacity="0.92"/>
-              <path d="M7 23 C14 19 22 19 30 20 C24 24 16 26 9 27 Z" fill="#82e4d6" opacity="0.88"/>
-              <path d="M12 29 C17 27 22 26 27 25 C23 30 17 31 12 29 Z" fill="#82e4d6" opacity="0.8"/>
+              <path d="M4 20 C11 14 21 13 31 15 C24 18 14 20 5 23 Z" fill="#7be2d5" opacity="0.96"/>
+              <path d="M8 26 C15 22 23 21 31 22 C25 26 17 28 10 29 Z" fill="#7be2d5" opacity="0.92"/>
             </svg>
             <span class="cover-nn-vnup-text">VNUP</span>
           </div>
