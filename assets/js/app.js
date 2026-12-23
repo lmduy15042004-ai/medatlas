@@ -108,7 +108,7 @@ function parseMarkdown(md) {
   while (i < lines.length) {
     const line = lines[i];
 
-    const calloutMatch = line.match(/^>\s*\[!(LECTURER|VIGNETTE|LS)\]\s*(.*)$/i);
+    const calloutMatch = line.match(/^>\s*\[!(LECTURER|VIGNETTE|LS|ANSWER)\]\s*(.*)$/i);
     if (calloutMatch) {
       const kind = calloutMatch[1].toLowerCase();
       const title = calloutMatch[2].trim() || kind.toUpperCase();
@@ -118,9 +118,33 @@ function parseMarkdown(md) {
         bodyLines.push(lines[i].replace(/^>\s?/, ''));
         i++;
       }
-      const inner = bodyLines.map(l => l.trim() === '' ? '' : `<p>${inlineMd(l)}</p>`).join('');
-      const cls = kind === 'ls' ? 'callout callout-ls' : (kind === 'lecturer' ? 'callout callout-lecturer' : 'callout callout-vignette');
-      html += `<div class="${cls}"><div class="callout-title">${inlineMd(title)}</div>${inner}</div>`;
+      if (kind === 'vignette') {
+        const innerHtml = parseMarkdown(bodyLines.join('\n'));
+        html += `
+          <div class="vignette-accordion" data-accordion>
+            <button class="vignette-trigger" type="button" aria-expanded="false">
+              <span>${inlineMd(title)}</span>
+              <span class="vignette-trigger-meta">
+                <span class="vignette-state-label">Mở bệnh án</span>
+                <svg class="vignette-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <div class="vignette-panel" aria-hidden="true">
+              <div class="vignette-body">${innerHtml}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        const inner = bodyLines.map(l => l.trim() === '' ? '' : `<p>${inlineMd(l)}</p>`).join('');
+        const clsMap = {
+          ls: 'callout callout-ls',
+          lecturer: 'callout callout-lecturer',
+          answer: 'callout callout-answer',
+        };
+        html += `<div class="${clsMap[kind] || 'callout'}"><div class="callout-title">${inlineMd(title)}</div>${inner}</div>`;
+      }
       continue;
     }
 
@@ -214,17 +238,77 @@ function openBook(subject, num = '01') {
   el('openBookStage').hidden = false;
 }
 
+function bindVignetteAccordions() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el('spreadContent').querySelectorAll('[data-accordion]').forEach(acc => {
+    const trigger = acc.querySelector('.vignette-trigger');
+    const panel = acc.querySelector('.vignette-panel');
+    const label = acc.querySelector('.vignette-state-label');
+    if (!trigger || !panel) return;
+
+    let onEnd = null;
+    const clearEnd = () => {
+      if (onEnd) {
+        panel.removeEventListener('transitionend', onEnd);
+        onEnd = null;
+      }
+    };
+
+    trigger.addEventListener('click', () => {
+      const opening = !acc.classList.contains('is-open');
+      clearEnd();
+
+      if (prefersReduced) {
+        acc.classList.toggle('is-open', opening);
+        trigger.setAttribute('aria-expanded', String(opening));
+        panel.setAttribute('aria-hidden', String(!opening));
+        panel.style.height = opening ? 'auto' : '0px';
+        if (label) label.textContent = opening ? 'Thu gọn' : 'Mở bệnh án';
+        return;
+      }
+
+      if (opening) {
+        acc.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.setAttribute('aria-hidden', 'false');
+        if (label) label.textContent = 'Thu gọn';
+        const startHeight = panel.getBoundingClientRect().height;
+        panel.style.height = `${startHeight}px`;
+        void panel.offsetHeight;
+        panel.style.height = `${panel.scrollHeight}px`;
+        onEnd = (e) => {
+          if (e.propertyName === 'height' && acc.classList.contains('is-open')) {
+            panel.style.height = 'auto';
+            clearEnd();
+          }
+        };
+        panel.addEventListener('transitionend', onEnd);
+      } else {
+        const startHeight = panel.getBoundingClientRect().height;
+        panel.style.height = `${startHeight}px`;
+        void panel.offsetHeight;
+        acc.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        panel.setAttribute('aria-hidden', 'true');
+        if (label) label.textContent = 'Mở bệnh án';
+        panel.style.height = '0px';
+      }
+    });
+  });
+}
+
 function renderToc() {
   const wrap = el('spreadTocWrap');
   const nav = el('spreadToc');
-  const headings = el('spreadContent').querySelectorAll('h2, h3');
+  const headings = Array.from(el('spreadContent').querySelectorAll('h2, h3'))
+    .filter(h => !h.closest('.vignette-accordion'));
   if (!headings.length) {
     wrap.hidden = true;
     nav.innerHTML = '';
     return;
   }
   wrap.hidden = false;
-  nav.innerHTML = Array.from(headings).map(h => {
+  nav.innerHTML = headings.map(h => {
     const cls = h.tagName === 'H3' ? 'toc-link is-sub' : 'toc-link';
     return `<button class="${cls}" type="button" data-target="${h.id}">${h.textContent}</button>`;
   }).join('');
@@ -274,6 +358,7 @@ async function loadLessonIntoSpread(subject, lesson) {
       state.currentMd = await res.text();
     }
     el('spreadContent').innerHTML = parseMarkdown(state.currentMd);
+    bindVignetteAccordions();
     renderToc();
   } catch (err) {
     state.currentMd = '';
@@ -370,6 +455,7 @@ async function init() {
     state.currentMd = el('editorTextarea').value;
     localStorage.setItem(getDraftKey(state.currentSubject, state.currentLesson), state.currentMd);
     el('spreadContent').innerHTML = parseMarkdown(state.currentMd);
+    bindVignetteAccordions();
     renderToc();
     setEditMode(false);
   };

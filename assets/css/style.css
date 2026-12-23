@@ -716,19 +716,103 @@ html, body {
 .callout {
   margin: 16px 0;
   padding: 14px 16px;
-  border-radius: 6px;
-  border-left: 4px solid #805415;
-  background: var(--gold-soft);
+  border-radius: 8px;
+  border: 1px solid rgba(128, 84, 21, 0.16);
+  border-left: 4px solid #b45309;
+  background: #fef7e8;
   font-family: 'Be Vietnam Pro', sans-serif;
   font-size: 0.9rem;
 }
-.callout-title { font-weight: 700; color: #805415; margin-bottom: 6px; }
-.callout-lecturer { border-left-color: #2c6e49; background: #eef6f0; }
-.callout-lecturer .callout-title { color: #1f5336; }
-.callout-vignette { border-left-color: #7c626e; background: #f5efea; }
-.callout-vignette .callout-title { color: #573e49; }
-.callout-ls { border-left-color: var(--blue); background: rgba(29, 94, 168, 0.08); }
-.callout-ls .callout-title { color: var(--blue); }
+.callout-title { font-weight: 700; color: #92400e; margin-bottom: 6px; }
+
+.callout-lecturer {
+  border-color: rgba(42, 133, 90, 0.2);
+  border-left-color: #2a855a;
+  background: #edf7f1;
+}
+.callout-lecturer .callout-title { color: #1b6341; }
+
+.callout-ls {
+  border-color: rgba(37, 99, 235, 0.2);
+  border-left-color: #2563eb;
+  background: #eff5ff;
+}
+.callout-ls .callout-title { color: #1d4ed8; }
+
+.callout-answer {
+  border-color: rgba(15, 118, 110, 0.22);
+  border-left-color: #0f766e;
+  background: #eefaf8;
+}
+.callout-answer .callout-title { color: #115e59; }
+
+/* Collapsible Vignette Dropdown (Lively Terracotta on Warm Cream) */
+.vignette-accordion {
+  margin: 18px 0;
+  border-radius: 8px;
+  border: 1px solid rgba(194, 89, 63, 0.24);
+  border-left: 4px solid #c2593f;
+  background: #fdf2eb;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  overflow: hidden;
+}
+.vignette-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: #9c3b23;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: background-color 160ms ease, transform 160ms var(--ease-out);
+}
+.vignette-trigger:active { transform: scale(0.99); }
+@media (hover: hover) and (pointer: fine) {
+  .vignette-trigger:hover { background: rgba(194, 89, 63, 0.08); }
+}
+.vignette-trigger-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #b44c33;
+  flex-shrink: 0;
+}
+.vignette-chevron {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  transition: transform 220ms var(--ease-out);
+}
+.vignette-accordion.is-open .vignette-chevron {
+  transform: rotate(180deg);
+}
+.vignette-panel {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: height 220ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+.vignette-accordion.is-open .vignette-panel {
+  opacity: 1;
+}
+.vignette-body {
+  padding: 2px 16px 16px;
+  border-top: 1px dashed rgba(194, 89, 63, 0.24);
+  color: var(--ink);
+  font-size: 0.89rem;
+  line-height: 1.65;
+}
+.vignette-body p { margin: 8px 0; }
+.vignette-body table { margin: 10px 0; font-size: 0.82rem; }
 
 .page-right-footer {
   padding-top: 16px;
@@ -911,8 +995,11 @@ html, body {
   .shelf-wrap,
   .spine-btn,
   .enter-shelf-btn,
-  .open-book-spread {
-    transition: opacity 200ms ease !important;
+  .open-book-spread,
+  .vignette-panel,
+  .vignette-chevron,
+  .vignette-trigger {
+    transition: opacity 180ms ease !important;
     transform: none !important;
   }
 }
