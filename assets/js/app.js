@@ -930,12 +930,14 @@ function setEditMode(isEditing) {
   const editorHost = el('spreadEditor');
   const contentEl = el('spreadContent');
   const btn = el('btnEditLesson');
+  const footer = document.querySelector('.page-right-footer');
   if (!editorHost || !contentEl) return;
 
   if (!isEditing) {
     window.MedAtlasWordEditor?.close();
     editorHost.hidden = true;
     contentEl.hidden = false;
+    if (footer) footer.hidden = false;
     if (btn) btn.textContent = 'Sửa / Chèn ảnh';
     return;
   }
@@ -947,6 +949,7 @@ function setEditMode(isEditing) {
 
   editorHost.hidden = false;
   contentEl.hidden = true;
+  if (footer) footer.hidden = true;
   if (btn) btn.textContent = 'Đang sửa...';
 
   window.MedAtlasWordEditor.open({

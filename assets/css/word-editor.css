@@ -1,5 +1,7 @@
 /* ==========================================================================
    Med Atlas — Word-Style Document Paper UI & TipTap WYSIWYG Editor
+   Lưu ý: Trong cả chế độ Ngày và Đêm, trang sách đang mở (.open-book-spread)
+   luôn giữ tone giấy kem ấm hài hòa với trang trái (.book-page-left) và chữ mực đậm.
    ========================================================================== */
 
 /* ---------- 1. Word-Style Document Paper (Reading + Editing) ---------- */
@@ -7,25 +9,30 @@
   background: #f4efe4;
 }
 
-[data-theme="night"] .book-page-right {
-  background: #171a22;
+/* Fix flex-shrink/basis bug: đảm bảo nội dung bài & editor luôn đẩy .page-right-footer xuống đáy, không bao giờ bị đè */
+#spreadContent.prose,
+#spreadEditor.spread-editor {
+  flex: 1 0 auto;
+  min-height: auto;
+}
+
+.page-right-footer {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
 }
 
 /* Trang giấy căn giữa cho phần đọc bài (.prose) */
 #spreadContent.prose {
+  width: 100%;
   max-width: 840px;
-  margin: 14px auto 28px;
+  margin: 14px auto 24px;
   padding: 36px 46px 44px;
   background: #fffdf9;
+  color: #24221e;
   border: 1px solid rgba(130, 112, 86, 0.22);
   border-radius: 10px;
   box-shadow: 0 4px 20px rgba(42, 33, 22, 0.06);
-}
-
-[data-theme="night"] #spreadContent.prose {
-  background: #1f232e;
-  border-color: rgba(230, 198, 132, 0.14);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
 }
 
 #spreadContent.prose img {
@@ -56,15 +63,16 @@
 
 /* ---------- 2. Word Editor Workspace & Sticky Ribbon ---------- */
 .word-editor-shell {
+  width: 100%;
   max-width: 860px;
   margin: 8px auto 32px;
 }
 
 .word-ribbon-wrap {
   position: sticky;
-  top: 0;
+  top: 6px;
   z-index: 30;
-  background: rgba(255, 253, 249, 0.96);
+  background: rgba(255, 253, 249, 0.97);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(130, 112, 86, 0.28);
@@ -72,12 +80,6 @@
   box-shadow: 0 6px 20px rgba(42, 33, 22, 0.09);
   padding: 8px 10px;
   margin-bottom: 14px;
-}
-
-[data-theme="night"] .word-ribbon-wrap {
-  background: rgba(31, 35, 46, 0.96);
-  border-color: rgba(230, 198, 132, 0.22);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 .word-ribbon-row {
@@ -163,34 +165,6 @@
   background: #f7e9cc;
 }
 
-[data-theme="night"] .wr-btn {
-  background: #282d3b;
-  color: #f3ede2;
-  border-color: rgba(230, 198, 132, 0.2);
-}
-
-[data-theme="night"] .wr-btn:hover {
-  background: #333a4c;
-}
-
-[data-theme="night"] .wr-btn.is-active {
-  background: #e6c684;
-  color: #171a22;
-  border-color: #e6c684;
-}
-
-[data-theme="night"] .wr-btn--primary {
-  background: #2c7a5b;
-  color: #ffffff;
-  border-color: #2c7a5b;
-}
-
-[data-theme="night"] .wr-btn--upload {
-  background: rgba(230, 198, 132, 0.15);
-  color: #f0d49a;
-  border-color: rgba(230, 198, 132, 0.4);
-}
-
 /* Highlight swatches */
 .wr-swatch {
   width: 24px;
@@ -223,10 +197,6 @@
   color: #6d6356;
 }
 
-[data-theme="night"] .word-editor-status {
-  color: #a8a095;
-}
-
 .word-status-pill {
   font-weight: 500;
 }
@@ -246,17 +216,12 @@
 /* ---------- 3. Editable Word Paper Canvas (TipTap ProseMirror) ---------- */
 .word-paper-surface {
   background: #ffffff;
+  color: #241f1a;
   border: 1px solid rgba(130, 112, 86, 0.25);
   border-radius: 10px;
   box-shadow: 0 4px 22px rgba(42, 33, 22, 0.07);
   padding: 36px 46px 56px;
   min-height: 62vh;
-}
-
-[data-theme="night"] .word-paper-surface {
-  background: #1f232e;
-  border-color: rgba(230, 198, 132, 0.16);
-  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.35);
 }
 
 .word-paper-surface .ProseMirror {
@@ -265,10 +230,6 @@
   font-size: var(--reader-size, 16.5px);
   line-height: 1.72;
   color: #241f1a;
-}
-
-[data-theme="night"] .word-paper-surface .ProseMirror {
-  color: #ede6da;
 }
 
 .word-paper-surface .ProseMirror h1 {
@@ -360,10 +321,6 @@
   text-align: left;
 }
 
-[data-theme="night"] .word-paper-surface .ProseMirror th {
-  background: #2b3140;
-}
-
 .word-paper-surface .ProseMirror .selectedCell {
   background: rgba(201, 157, 86, 0.18);
 }
@@ -394,19 +351,6 @@
   border-color: #7a4988;
 }
 
-[data-theme="night"] .med-callout-node[data-callout-kind="ls"] {
-  background: rgba(194, 130, 28, 0.14);
-}
-[data-theme="night"] .med-callout-node[data-callout-kind="answer"] {
-  background: rgba(27, 122, 110, 0.15);
-}
-[data-theme="night"] .med-callout-node[data-callout-kind="lecturer"] {
-  background: rgba(45, 106, 79, 0.16);
-}
-[data-theme="night"] .med-callout-node[data-callout-kind="vignette"] {
-  background: rgba(122, 73, 136, 0.16);
-}
-
 .med-callout-head {
   display: flex;
   align-items: center;
@@ -424,10 +368,6 @@
   color: inherit;
   flex-shrink: 0;
   user-select: none;
-}
-
-[data-theme="night"] .med-callout-badge {
-  background: rgba(255, 255, 255, 0.12);
 }
 
 .med-callout-title-input {
@@ -448,19 +388,10 @@
   box-shadow: 0 0 0 1px rgba(130, 112, 86, 0.35);
 }
 
-[data-theme="night"] .med-callout-title-input:focus {
-  background: rgba(0, 0, 0, 0.25);
-}
-
 .med-callout-node[data-callout-kind="ls"] .med-callout-head       { color: #7c4d08; }
 .med-callout-node[data-callout-kind="answer"] .med-callout-head   { color: #14574e; }
 .med-callout-node[data-callout-kind="lecturer"] .med-callout-head { color: #1f4d38; }
 .med-callout-node[data-callout-kind="vignette"] .med-callout-head { color: #592e66; }
-
-[data-theme="night"] .med-callout-node[data-callout-kind="ls"] .med-callout-head       { color: #f5c97a; }
-[data-theme="night"] .med-callout-node[data-callout-kind="answer"] .med-callout-head   { color: #7ce0d2; }
-[data-theme="night"] .med-callout-node[data-callout-kind="lecturer"] .med-callout-head { color: #8ad6ad; }
-[data-theme="night"] .med-callout-node[data-callout-kind="vignette"] .med-callout-head { color: #d8a9e8; }
 
 .med-callout-body p:last-child,
 .med-callout-body ul:last-child,
@@ -482,12 +413,6 @@
   line-height: 1.6;
   resize: vertical;
   outline: none;
-}
-
-[data-theme="night"] .word-raw-md {
-  background: #1a1e28;
-  color: #e6dfd2;
-  border-color: rgba(230, 198, 132, 0.2);
 }
 
 /* Responsive padding on tablet/mobile */
