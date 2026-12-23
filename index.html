@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css?v=18" />
   <link rel="stylesheet" href="assets/css/smart-bookshelf.css?v=4" />
+  <link rel="stylesheet" href="assets/css/word-editor.css?v=1" />
   <script>
     (function(){
       var t = localStorage.getItem('med-atlas-theme') || 'day';
@@ -220,21 +221,7 @@
             <span id="passageBreadcrumbPath" class="passage-breadcrumb-path"></span>
             <button id="btnReturnToInquiry" class="mini-btn close" type="button" hidden>← Quay lại thắc mắc</button>
           </div>
-          <div id="spreadEditor" class="spread-editor" hidden>
-            <div class="editor-toolbar">
-              <span class="editor-hint">Sửa Markdown trực tiếp (tự lưu nháp trên máy). Bấm <strong>Chèn ảnh slide</strong> để dán/tải ảnh trực tiếp vào vị trí con trỏ.</span>
-              <div class="editor-actions">
-                <label class="mini-btn" style="cursor:pointer;">
-                  + Chèn ảnh slide
-                  <input id="slideImageInput" type="file" accept="image/*" hidden />
-                </label>
-                <button id="btnSaveEdit" class="mini-btn close" type="button">Lưu xem trước</button>
-                <button id="btnDownloadMd" class="mini-btn" type="button">Tải .md</button>
-                <button id="btnCancelEdit" class="mini-btn" type="button">Hủy</button>
-              </div>
-            </div>
-            <textarea id="editorTextarea" class="editor-textarea" spellcheck="false" aria-label="Nội dung Markdown bài học"></textarea>
-          </div>
+          <div id="spreadEditor" class="spread-editor" hidden></div>
           <div id="spreadContent" class="prose"></div>
           <div id="inquiryRightPanel" class="inquiry-right-panel" hidden></div>
           <div class="page-right-footer">
@@ -291,7 +278,7 @@
       </div>
 
       <div class="smart-field">
-        <label for="gistTokenInput">GitHub Personal Access Token (chỉ tick duy nhất quyền <code>gist</code>)</label>
+        <label for="gistTokenInput">GitHub Personal Access Token (tick quyền <code>gist</code> để đồng bộ &amp; <code>repo</code> để tải ảnh slide trực tiếp)</label>
         <input id="gistTokenInput" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
       </div>
       <div class="smart-field">
@@ -357,9 +344,10 @@
     <div id="smartToast" class="smart-toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="assets/js/storage-sync.js?v=4"></script>
+  <script src="assets/js/storage-sync.js?v=5"></script>
   <script src="assets/js/search-engine.js?v=2"></script>
   <script src="assets/js/smart-bookshelf.js?v=5"></script>
-  <script src="assets/js/app.js?v=19"></script>
+  <script type="module" src="assets/js/word-editor.js?v=1"></script>
+  <script src="assets/js/app.js?v=20"></script>
 </body>
 </html>

@@ -1,0 +1,500 @@
+/* ==========================================================================
+   Med Atlas — Word-Style Document Paper UI & TipTap WYSIWYG Editor
+   ========================================================================== */
+
+/* ---------- 1. Word-Style Document Paper (Reading + Editing) ---------- */
+.book-page-right {
+  background: #f4efe4;
+}
+
+[data-theme="night"] .book-page-right {
+  background: #171a22;
+}
+
+/* Trang giấy căn giữa cho phần đọc bài (.prose) */
+#spreadContent.prose {
+  max-width: 840px;
+  margin: 14px auto 28px;
+  padding: 36px 46px 44px;
+  background: #fffdf9;
+  border: 1px solid rgba(130, 112, 86, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(42, 33, 22, 0.06);
+}
+
+[data-theme="night"] #spreadContent.prose {
+  background: #1f232e;
+  border-color: rgba(230, 198, 132, 0.14);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+#spreadContent.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 16px auto;
+  border-radius: 8px;
+  border: 1px solid rgba(130, 112, 86, 0.2);
+  box-shadow: 0 2px 10px rgba(36, 28, 18, 0.08);
+}
+
+#spreadContent.prose mark {
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: #1f1b16;
+}
+
+#spreadContent.prose ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+#spreadContent.prose ol li,
+#spreadContent.prose ul li {
+  margin-bottom: 5px;
+}
+
+/* ---------- 2. Word Editor Workspace & Sticky Ribbon ---------- */
+.word-editor-shell {
+  max-width: 860px;
+  margin: 8px auto 32px;
+}
+
+.word-ribbon-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 253, 249, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(130, 112, 86, 0.28);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(42, 33, 22, 0.09);
+  padding: 8px 10px;
+  margin-bottom: 14px;
+}
+
+[data-theme="night"] .word-ribbon-wrap {
+  background: rgba(31, 35, 46, 0.96);
+  border-color: rgba(230, 198, 132, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.word-ribbon-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.word-ribbon-row + .word-ribbon-row {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(130, 112, 86, 0.22);
+}
+
+.word-ribbon-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-right: 7px;
+  border-right: 1px solid rgba(130, 112, 86, 0.2);
+}
+
+.word-ribbon-group:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.word-ribbon-spacer {
+  flex: 1;
+}
+
+.wr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid rgba(130, 112, 86, 0.26);
+  border-radius: 6px;
+  background: #ffffff;
+  color: #2b241d;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.wr-btn:hover {
+  background: #f3ecdf;
+  border-color: rgba(130, 112, 86, 0.48);
+}
+
+.wr-btn.is-active {
+  background: #2b241d;
+  color: #fffdf9;
+  border-color: #2b241d;
+}
+
+.wr-btn--primary {
+  background: #1f4e3d;
+  color: #ffffff;
+  border-color: #1f4e3d;
+  font-weight: 600;
+}
+
+.wr-btn--primary:hover {
+  background: #163b2e;
+  border-color: #163b2e;
+}
+
+.wr-btn--upload {
+  background: #fdf6e7;
+  border-color: #c99d56;
+  color: #6b4510;
+  font-weight: 600;
+}
+
+.wr-btn--upload:hover {
+  background: #f7e9cc;
+}
+
+[data-theme="night"] .wr-btn {
+  background: #282d3b;
+  color: #f3ede2;
+  border-color: rgba(230, 198, 132, 0.2);
+}
+
+[data-theme="night"] .wr-btn:hover {
+  background: #333a4c;
+}
+
+[data-theme="night"] .wr-btn.is-active {
+  background: #e6c684;
+  color: #171a22;
+  border-color: #e6c684;
+}
+
+[data-theme="night"] .wr-btn--primary {
+  background: #2c7a5b;
+  color: #ffffff;
+  border-color: #2c7a5b;
+}
+
+[data-theme="night"] .wr-btn--upload {
+  background: rgba(230, 198, 132, 0.15);
+  color: #f0d49a;
+  border-color: rgba(230, 198, 132, 0.4);
+}
+
+/* Highlight swatches */
+.wr-swatch {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 12px;
+  color: #221d18 !important;
+}
+.wr-swatch--yellow { background: #fef08a !important; }
+.wr-swatch--green  { background: #bbf7d0 !important; }
+.wr-swatch--pink   { background: #fecdd3 !important; }
+.wr-swatch--blue   { background: #dbeafe !important; }
+
+/* Callout buttons with matching left color bars */
+.wr-callout-ls       { border-left: 3.5px solid #c2821c !important; }
+.wr-callout-answer   { border-left: 3.5px solid #1b7a6e !important; }
+.wr-callout-lecturer { border-left: 3.5px solid #2d6a4f !important; }
+.wr-callout-vignette { border-left: 3.5px solid #7a4988 !important; }
+
+/* Status bar below ribbon */
+.word-editor-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #6d6356;
+}
+
+[data-theme="night"] .word-editor-status {
+  color: #a8a095;
+}
+
+.word-status-pill {
+  font-weight: 500;
+}
+
+.word-status-pill.is-uploading {
+  color: #b45309;
+}
+
+.word-status-pill.is-ok {
+  color: #15803d;
+}
+
+.word-status-pill.is-err {
+  color: #b91c1c;
+}
+
+/* ---------- 3. Editable Word Paper Canvas (TipTap ProseMirror) ---------- */
+.word-paper-surface {
+  background: #ffffff;
+  border: 1px solid rgba(130, 112, 86, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 4px 22px rgba(42, 33, 22, 0.07);
+  padding: 36px 46px 56px;
+  min-height: 62vh;
+}
+
+[data-theme="night"] .word-paper-surface {
+  background: #1f232e;
+  border-color: rgba(230, 198, 132, 0.16);
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.35);
+}
+
+.word-paper-surface .ProseMirror {
+  outline: none;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: var(--reader-size, 16.5px);
+  line-height: 1.72;
+  color: #241f1a;
+}
+
+[data-theme="night"] .word-paper-surface .ProseMirror {
+  color: #ede6da;
+}
+
+.word-paper-surface .ProseMirror h1 {
+  font-family: 'Lora', 'Noto Serif', serif;
+  font-size: 1.65rem;
+  color: #805415;
+  margin: 0 0 14px;
+}
+
+.word-paper-surface .ProseMirror h2 {
+  font-family: 'Lora', 'Noto Serif', serif;
+  font-size: 1.28rem;
+  margin: 24px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(130, 112, 86, 0.22);
+}
+
+.word-paper-surface .ProseMirror h3 {
+  font-size: 1.06rem;
+  margin: 18px 0 8px;
+  font-weight: 700;
+}
+
+.word-paper-surface .ProseMirror p {
+  margin: 0 0 11px;
+}
+
+.word-paper-surface .ProseMirror ul,
+.word-paper-surface .ProseMirror ol {
+  margin: 0 0 13px;
+  padding-left: 22px;
+}
+
+.word-paper-surface .ProseMirror li {
+  margin-bottom: 4px;
+}
+
+.word-paper-surface .ProseMirror hr {
+  border: none;
+  border-top: 1px solid rgba(130, 112, 86, 0.28);
+  margin: 20px 0;
+}
+
+.word-paper-surface .ProseMirror mark {
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: #1f1b16;
+}
+
+.word-paper-surface .ProseMirror img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 16px auto;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  box-shadow: 0 2px 10px rgba(36, 28, 18, 0.1);
+  transition: opacity 0.2s ease, border-color 0.15s ease;
+}
+
+.word-paper-surface .ProseMirror img.ProseMirror-selectednode {
+  border-color: #c99d56;
+  box-shadow: 0 0 0 3px rgba(201, 157, 86, 0.28);
+}
+
+.word-paper-surface .ProseMirror img[data-uploading="true"] {
+  opacity: 0.55;
+  filter: grayscale(0.2);
+}
+
+/* Tables inside TipTap */
+.word-paper-surface .ProseMirror table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 0.93em;
+}
+
+.word-paper-surface .ProseMirror th,
+.word-paper-surface .ProseMirror td {
+  border: 1px solid rgba(130, 112, 86, 0.3);
+  padding: 8px 10px;
+  vertical-align: top;
+}
+
+.word-paper-surface .ProseMirror th {
+  background: #efe6d4;
+  font-weight: 600;
+  text-align: left;
+}
+
+[data-theme="night"] .word-paper-surface .ProseMirror th {
+  background: #2b3140;
+}
+
+.word-paper-surface .ProseMirror .selectedCell {
+  background: rgba(201, 157, 86, 0.18);
+}
+
+/* ---------- 4. Editable Med Atlas Callout Boxes inside TipTap ---------- */
+.med-callout-node {
+  margin: 16px 0;
+  border-radius: 10px;
+  border-left: 4px solid;
+  padding: 12px 16px 14px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.med-callout-node[data-callout-kind="ls"] {
+  background: #fdf6e7;
+  border-color: #c2821c;
+}
+.med-callout-node[data-callout-kind="answer"] {
+  background: #edf8f6;
+  border-color: #1b7a6e;
+}
+.med-callout-node[data-callout-kind="lecturer"] {
+  background: #eef6f0;
+  border-color: #2d6a4f;
+}
+.med-callout-node[data-callout-kind="vignette"] {
+  background: #f7f2fa;
+  border-color: #7a4988;
+}
+
+[data-theme="night"] .med-callout-node[data-callout-kind="ls"] {
+  background: rgba(194, 130, 28, 0.14);
+}
+[data-theme="night"] .med-callout-node[data-callout-kind="answer"] {
+  background: rgba(27, 122, 110, 0.15);
+}
+[data-theme="night"] .med-callout-node[data-callout-kind="lecturer"] {
+  background: rgba(45, 106, 79, 0.16);
+}
+[data-theme="night"] .med-callout-node[data-callout-kind="vignette"] {
+  background: rgba(122, 73, 136, 0.16);
+}
+
+.med-callout-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.med-callout-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.07);
+  color: inherit;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+[data-theme="night"] .med-callout-badge {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.med-callout-title-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.95em;
+  font-weight: 700;
+  color: inherit;
+  padding: 2px 4px;
+  border-radius: 4px;
+  outline: none;
+}
+
+.med-callout-title-input:focus {
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 0 1px rgba(130, 112, 86, 0.35);
+}
+
+[data-theme="night"] .med-callout-title-input:focus {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.med-callout-node[data-callout-kind="ls"] .med-callout-head       { color: #7c4d08; }
+.med-callout-node[data-callout-kind="answer"] .med-callout-head   { color: #14574e; }
+.med-callout-node[data-callout-kind="lecturer"] .med-callout-head { color: #1f4d38; }
+.med-callout-node[data-callout-kind="vignette"] .med-callout-head { color: #592e66; }
+
+[data-theme="night"] .med-callout-node[data-callout-kind="ls"] .med-callout-head       { color: #f5c97a; }
+[data-theme="night"] .med-callout-node[data-callout-kind="answer"] .med-callout-head   { color: #7ce0d2; }
+[data-theme="night"] .med-callout-node[data-callout-kind="lecturer"] .med-callout-head { color: #8ad6ad; }
+[data-theme="night"] .med-callout-node[data-callout-kind="vignette"] .med-callout-head { color: #d8a9e8; }
+
+.med-callout-body p:last-child,
+.med-callout-body ul:last-child,
+.med-callout-body ol:last-child {
+  margin-bottom: 0;
+}
+
+/* Raw Markdown toggle textarea */
+.word-raw-md {
+  width: 100%;
+  min-height: 60vh;
+  padding: 20px 24px;
+  border: 1px solid rgba(130, 112, 86, 0.28);
+  border-radius: 10px;
+  background: #fffdf9;
+  color: #241f1a;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+
+[data-theme="night"] .word-raw-md {
+  background: #1a1e28;
+  color: #e6dfd2;
+  border-color: rgba(230, 198, 132, 0.2);
+}
+
+/* Responsive padding on tablet/mobile */
+@media (max-width: 900px) {
+  #spreadContent.prose,
+  .word-paper-surface {
+    padding: 22px 18px 34px;
+    border-radius: 8px;
+  }
+}

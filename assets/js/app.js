@@ -667,6 +667,17 @@ function parseMarkdown(md, isNested = false) {
       continue;
     }
 
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const attr = pidAttr();
+      let items = '';
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        items += `<li>${inlineMd(lines[i].replace(/^\s*\d+\.\s+/, ''))}</li>`;
+        i++;
+      }
+      html += `<ol${attr}>${items}</ol>`;
+      continue;
+    }
+
     if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
       html += '<hr class="prose-hr" />';
       i++;
@@ -896,14 +907,79 @@ function getDraftKey(subject, lesson) {
   return `med-atlas-draft:${subject.id}:${lesson.id}`;
 }
 
+function showAppToast(msg, duration = 2800) {
+  const toast = el('smartToast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('is-visible');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toast.classList.remove('is-visible'), duration);
+}
+
+function downloadLessonMd(content) {
+  if (!state.currentLesson) return;
+  const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (state.currentLesson.file || 'bai-soan.md').split('/').pop();
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 function setEditMode(isEditing) {
-  el('spreadEditor').hidden = !isEditing;
-  el('spreadContent').hidden = isEditing;
-  el('btnEditLesson').textContent = isEditing ? 'Đang sửa...' : 'Sửa / Chèn ảnh';
-  if (isEditing) {
-    el('editorTextarea').value = state.currentMd;
-    el('editorTextarea').focus();
+  const editorHost = el('spreadEditor');
+  const contentEl = el('spreadContent');
+  const btn = el('btnEditLesson');
+  if (!editorHost || !contentEl) return;
+
+  if (!isEditing) {
+    window.MedAtlasWordEditor?.close();
+    editorHost.hidden = true;
+    contentEl.hidden = false;
+    if (btn) btn.textContent = 'Sửa / Chèn ảnh';
+    return;
   }
+
+  if (!window.MedAtlasWordEditor) {
+    showAppToast('Trình soạn thảo Word (TipTap) đang tải, vui lòng thử lại sau 1 giây...');
+    return;
+  }
+
+  editorHost.hidden = false;
+  contentEl.hidden = true;
+  if (btn) btn.textContent = 'Đang sửa...';
+
+  window.MedAtlasWordEditor.open({
+    container: editorHost,
+    markdown: state.currentMd,
+    subject: state.currentSubject,
+    lesson: state.currentLesson,
+    onSave: (newMd) => {
+      if (!state.currentSubject || !state.currentLesson) return;
+      state.currentMd = newMd;
+      try {
+        localStorage.setItem(getDraftKey(state.currentSubject, state.currentLesson), state.currentMd);
+      } catch (_) {}
+      window.MedAtlasStore?.saveLessonDraft(
+        state.currentSubject.id,
+        state.currentLesson.id,
+        state.currentMd
+      );
+      contentEl.innerHTML = parseMarkdown(state.currentMd);
+      bindVignetteAccordions();
+      renderToc();
+      window.MedAtlasSearch?.reindexLesson(state.currentSubject, state.currentLesson, state.currentMd);
+      setEditMode(false);
+      const hasGist = Boolean(window.MedAtlasStore?.getGistConfig?.().token);
+      showAppToast(
+        hasGist
+          ? '✓ Đã lưu bài soạn & đang đồng bộ lên GitHub Gist'
+          : '✓ Đã lưu bài soạn trên máy (kết nối Gist để đồng bộ đa thiết bị)'
+      );
+    },
+    onCancel: () => setEditMode(false),
+    onDownload: (md) => downloadLessonMd(md),
+  });
 }
 
 async function loadLessonIntoSpread(subject, lesson, options = {}) {
@@ -928,9 +1004,12 @@ async function loadLessonIntoSpread(subject, lesson, options = {}) {
   });
 
   try {
-    const draft = localStorage.getItem(getDraftKey(subject, lesson));
-    if (draft !== null) {
-      state.currentMd = draft;
+    const syncedDraft = window.MedAtlasStore?.getLessonDraft?.(subject.id, lesson.id);
+    const localDraft = localStorage.getItem(getDraftKey(subject, lesson));
+    if (syncedDraft && typeof syncedDraft.content === 'string') {
+      state.currentMd = syncedDraft.content;
+    } else if (localDraft !== null) {
+      state.currentMd = localDraft;
     } else {
       const res = await fetch(lesson.file + '?v=' + Date.now());
       if (!res.ok) throw new Error('Không tìm thấy file bài học.');
@@ -965,6 +1044,7 @@ function closeBook() {
   const backdrop = el('bookBackdrop');
   const stage = el('openBookStage');
   if (stage.hidden) return;
+  setEditMode(false);
 
   if (state.currentSubject && state.currentLesson) {
     const pageRight = document.querySelector('.book-page-right');
@@ -1100,6 +1180,7 @@ async function init() {
   el('bookBackdrop').onclick = closeBook;
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (window.MedAtlasWordEditor?.isOpen?.()) return;
       closeBook();
       el('bmBackdrop').hidden = true;
       el('bmDrawer').hidden = true;
@@ -1124,41 +1205,6 @@ async function init() {
     if (!state.currentSubject || !state.currentLesson) return;
     setEditMode(el('spreadEditor').hidden);
   };
-  el('btnCancelEdit').onclick = () => setEditMode(false);
-  el('btnSaveEdit').onclick = () => {
-    if (!state.currentSubject || !state.currentLesson) return;
-    state.currentMd = el('editorTextarea').value;
-    localStorage.setItem(getDraftKey(state.currentSubject, state.currentLesson), state.currentMd);
-    el('spreadContent').innerHTML = parseMarkdown(state.currentMd);
-    bindVignetteAccordions();
-    renderToc();
-    window.MedAtlasSearch?.reindexLesson(state.currentSubject, state.currentLesson, state.currentMd);
-    setEditMode(false);
-  };
-  el('btnDownloadMd').onclick = () => {
-    if (!state.currentLesson) return;
-    const blob = new Blob([el('editorTextarea').value], { type: 'text/markdown;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = (state.currentLesson.file || 'bai-soan.md').split('/').pop();
-    a.click();
-    URL.revokeObjectURL(a.href);
-  };
-  el('slideImageInput').addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const ta = el('editorTextarea');
-      const snippet = `\n![Slide - ${file.name}](${reader.result})\n`;
-      const start = ta.selectionStart ?? ta.value.length;
-      const end = ta.selectionEnd ?? ta.value.length;
-      ta.value = ta.value.slice(0, start) + snippet + ta.value.slice(end);
-      ta.focus();
-      e.target.value = '';
-    };
-    reader.readAsDataURL(file);
-  });
 
   el('btnBookmarkLesson').onclick = () => {
     if (!state.currentSubject || !state.currentLesson) return;

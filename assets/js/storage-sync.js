@@ -27,6 +27,7 @@
       readingPositions: {},
       recentLessons: [],
       notebookLinks: {},
+      lessonDrafts: {},
     };
   }
 
@@ -65,6 +66,7 @@
         readingPositions: parsed.readingPositions && typeof parsed.readingPositions === 'object' ? parsed.readingPositions : {},
         recentLessons: Array.isArray(parsed.recentLessons) ? parsed.recentLessons : [],
         notebookLinks: parsed.notebookLinks && typeof parsed.notebookLinks === 'object' ? parsed.notebookLinks : {},
+        lessonDrafts: parsed.lessonDrafts && typeof parsed.lessonDrafts === 'object' ? parsed.lessonDrafts : {},
       };
     }
 
@@ -252,6 +254,29 @@
 
     getReadingPosition(bookId) {
       return this.data.readingPositions[bookId] || null;
+    }
+
+    // ---------- Synced Lesson Drafts (Markdown edited via Word Editor) ----------
+    getLessonDraft(bookId, lessonId) {
+      if (!bookId || !lessonId) return null;
+      const key = `${bookId}:${lessonId}`;
+      const entry = this.data.lessonDrafts && this.data.lessonDrafts[key];
+      if (!entry || typeof entry.content !== 'string') return null;
+      return entry;
+    }
+
+    saveLessonDraft(bookId, lessonId, content) {
+      if (!bookId || !lessonId) return null;
+      const key = `${bookId}:${lessonId}`;
+      if (!this.data.lessonDrafts || typeof this.data.lessonDrafts !== 'object') {
+        this.data.lessonDrafts = {};
+      }
+      this.data.lessonDrafts[key] = {
+        content: String(content || ''),
+        updatedAt: nowIso(),
+      };
+      this._save(true);
+      return this.data.lessonDrafts[key];
     }
 
     // ---------- Notebook Links ----------
@@ -534,6 +559,15 @@
       // Merge notebookLinks
       const notebookLinks = { ...(b.notebookLinks || {}), ...(a.notebookLinks || {}) };
 
+      // Merge lessonDrafts by updatedAt
+      const lessonDrafts = { ...(b.lessonDrafts || {}) };
+      Object.entries(a.lessonDrafts || {}).forEach(([k, v]) => {
+        const rv = lessonDrafts[k];
+        if (!rv || (v.updatedAt || '') >= (rv.updatedAt || '')) {
+          lessonDrafts[k] = v;
+        }
+      });
+
       // Merge searchHistory (dedupe by query)
       const histMap = new Map();
       [...(a.searchHistory || []), ...(b.searchHistory || [])].forEach(h => {
@@ -566,6 +600,7 @@
         readingPositions,
         recentLessons,
         notebookLinks,
+        lessonDrafts,
       };
     }
   }
