@@ -698,6 +698,15 @@ html, body {
 }
 .prose h3 { font-size: 1.05rem; margin: 16px 0 8px; }
 .prose p { margin: 0 0 12px; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
+  background: rgba(95, 88, 77, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .prose ul { margin: 0 0 14px; padding-left: 20px; }
 .prose table {
   width: 100%;
@@ -780,11 +789,22 @@ html, body {
 .vignette-trigger-meta {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #b44c33;
+  color: #9c3b23;
+  background: #ffffff;
+  border: 1px solid rgba(194, 89, 63, 0.38);
+  border-radius: 999px;
+  padding: 5px 12px;
+  box-shadow: 0 1px 2px rgba(156, 59, 35, 0.08);
   flex-shrink: 0;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.vignette-accordion.is-open .vignette-trigger-meta {
+  background: #c2593f;
+  border-color: #c2593f;
+  color: #ffffff;
 }
 .vignette-chevron {
   display: inline-block;
@@ -929,18 +949,21 @@ html, body {
     width: 100vw;
     height: 100dvh;
     border-radius: 0;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
+    display: block;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     border: none;
   }
   .book-gutter, .open-book-hint { display: none; }
   .book-page {
+    height: auto;
+    overflow: visible;
     padding: 16px;
-    -webkit-overflow-scrolling: touch;
   }
   .book-page-left {
-    padding-top: max(16px, env(safe-area-inset-top));
-    max-height: 36dvh;
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: 14px;
+    max-height: none;
     border-bottom: 1px solid rgba(95, 88, 77, 0.22);
   }
   .page-subject-title { font-size: 1.32rem; margin-bottom: 6px; }
@@ -957,22 +980,55 @@ html, body {
     width: auto;
     min-width: 190px;
     flex-shrink: 0;
-    padding: 8px 10px;
+    padding: 9px 12px;
     font-size: 0.84rem;
+  }
+  .spread-toc-wrap {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .spread-toc-wrap .page-section-label {
+    margin-top: 0 !important;
+    margin-bottom: 8px;
+  }
+  .spread-toc {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-link,
+  .toc-link.is-sub {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(95, 88, 77, 0.2);
+    border-radius: 999px;
+    white-space: nowrap;
   }
 
   .book-page-right {
-    padding-bottom: max(20px, env(safe-area-inset-bottom));
+    padding-top: 0;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
   .page-right-bar {
     position: sticky;
     top: 0;
     background: var(--paper);
-    z-index: 5;
-    padding: 8px 0 10px;
-    margin-bottom: 12px;
+    z-index: 15;
+    margin: 0 -16px 14px;
+    padding: max(12px, env(safe-area-inset-top)) 16px 10px;
+    border-bottom: 1px solid rgba(95, 88, 77, 0.22);
+    box-shadow: 0 2px 8px rgba(36, 34, 30, 0.06);
   }
   .mini-btn { padding: 7px 11px; font-size: 0.82rem; }
+  .vignette-trigger {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
   .prose { font-size: 15.5px; line-height: 1.65; }
   .prose h1 { font-size: 1.38rem; }
   .prose h2 { font-size: 1.14rem; }
