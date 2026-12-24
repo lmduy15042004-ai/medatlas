@@ -1184,6 +1184,7 @@ async function init() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (window.MedAtlasWordEditor?.isOpen?.()) return;
+      if (el('ocrModal') && !el('ocrModal').hidden) return;
       closeBook();
       el('bmBackdrop').hidden = true;
       el('bmDrawer').hidden = true;

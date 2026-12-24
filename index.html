@@ -168,6 +168,18 @@
               Mở NotebookLM của môn ↗
             </a>
             <div id="spreadNotebookEmpty" class="notebook-empty" hidden>Chưa liên kết NotebookLM</div>
+            <button id="spreadOcrBtn" class="btn-ocr-trigger" type="button" title="Xử lý PDF scan thành Markdown và chuyển sang NotebookLM">
+              <svg class="btn-ocr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+                <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+                <path d="M7 8h8"/>
+                <path d="M7 12h10"/>
+                <path d="M7 16h6"/>
+              </svg>
+              <span>Xử lý tài liệu scan</span>
+            </button>
           </div>
 
           <div class="book-mode-tabs" role="tablist" aria-label="Chế độ xem trong sách">
@@ -350,5 +362,6 @@
   <script src="assets/js/smart-bookshelf.js?v=6"></script>
   <script type="module" src="assets/js/word-editor.js?v=1"></script>
   <script src="assets/js/app.js?v=21"></script>
+  <script src="assets/js/ocr-loader.js?v=1" defer></script>
 </body>
 </html>

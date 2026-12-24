@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Med Atlas — NotebookLM Bridge",
+  "version": "1.0.0",
+  "description": "Cầu nối tùy chọn chuyển bản Markdown OCR từ Med Atlas Hub sang đúng NotebookLM của môn học (chỉ gửi Markdown, không đọc cookie/mật khẩu).",
+  "permissions": [
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://lmduy15042004-ai.github.io/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://notebooklm.google.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lmduy15042004-ai.github.io/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "hub-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

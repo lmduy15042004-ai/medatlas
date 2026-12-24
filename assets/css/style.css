@@ -2377,3 +2377,32 @@ html, body {
     display: none !important;
   }
 }
+
+/* Secondary OCR trigger right below NotebookLM button */
+.btn-ocr-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(95, 88, 77, 0.28);
+  background: rgba(255, 253, 248, 0.62);
+  color: var(--ink, #24221e);
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+}
+.btn-ocr-trigger:hover {
+  border-color: var(--brass, #b88c44);
+  background: rgba(184, 140, 68, 0.12);
+}
+.btn-ocr-trigger:active { transform: scale(0.98); }
+.btn-ocr-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  color: var(--ink-muted, #5f584d);
+}
