@@ -44,6 +44,7 @@
     appearingBookId: null,
     lastAnimatedQuestionId: null,
     geminiBusyInquiryId: null,
+    geminiStatusText: '',
   };
 
   const $ = (id) => document.getElementById(id);
@@ -655,6 +656,7 @@
 
     if (ui.geminiBusyInquiryId === inquiry.id) return;
     ui.geminiBusyInquiryId = inquiry.id;
+    ui.geminiStatusText = 'Đang tổng hợp câu trả lời từ giáo trình...';
     const curSubj = app?.getState()?.currentSubject;
     if (curSubj && curSubj.id === subject.id && ui.activeBookTab === 'inquiries') {
       renderInquiryNotebook(subject);
@@ -668,6 +670,12 @@
         questionText: inquiry.questionText,
         passages,
         subjectTitle: subject.title,
+        onStatus: (statusMsg) => {
+          ui.geminiStatusText = statusMsg;
+          const statusEl = document.querySelector('.inq-bridge-status');
+          if (statusEl) statusEl.textContent = statusMsg;
+          showToast(statusMsg, 2200);
+        },
       });
       store.addAnswer(inquiry.id, {
         content: ans.content,
@@ -675,12 +683,17 @@
         citations: ans.citations,
       });
       store.updateInquiry(inquiry.id, { isRead: true });
-      showToast('Đã tự động trả lời từ giáo trình bằng Gemini!');
+      showToast(
+        ans.usedFallback
+          ? `Đã trả lời bằng model dự phòng (${ans.model})!`
+          : 'Đã tự động trả lời từ giáo trình bằng Gemini!'
+      );
     } catch (err) {
       store.updateInquiry(inquiry.id, { status: 'error' });
       showToast(`Lỗi Gemini API: ${err.message}`, 4200);
     } finally {
       ui.geminiBusyInquiryId = null;
+      ui.geminiStatusText = '';
       renderAllRibbons();
       const activeSubj = app?.getState()?.currentSubject;
       if (activeSubj && activeSubj.id === subject.id && ui.activeBookTab === 'inquiries') {
@@ -967,7 +980,7 @@
 
         <!-- Compact Answer & Bridge Toolbar -->
         <div class="inq-bridge-box ${isAnswered ? 'is-compact' : ''}">
-          ${isBusy ? `<div class="inq-bridge-head"><span class="inq-bridge-status">Đang tổng hợp câu trả lời từ giáo trình...</span></div>` : (!isAnswered ? `
+          ${isBusy ? `<div class="inq-bridge-head"><span class="inq-bridge-status">${escapeHtml(ui.geminiStatusText || 'Đang tổng hợp câu trả lời từ giáo trình...')}</span></div>` : (!isAnswered ? `
             <div class="inq-bridge-head">
               <span class="inq-bridge-status">
                 ${global.MedAtlasGeminiProvider?.isConfigured()

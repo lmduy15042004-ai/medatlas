@@ -680,6 +680,7 @@
 
   /**
    * Client-Side RAG Provider using Gemini API (BYOK — key stored locally only)
+   * Includes automatic retry with exponential backoff + multi-model fallback on 503/429.
    */
   class GeminiKnowledgeProvider {
     constructor(store) {
@@ -691,7 +692,74 @@
       return Boolean(this.store.getGeminiConfig().apiKey);
     }
 
-    async askWithRag({ questionText, passages = [], subjectTitle = '' }) {
+    _sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    _isAuthError(status, msg) {
+      const lower = String(msg || '').toLowerCase();
+      return (
+        status === 401 ||
+        status === 403 ||
+        (status === 400 && (lower.includes('api key') || lower.includes('api_key')))
+      );
+    }
+
+    _isRetryableError(status, msg) {
+      const lower = String(msg || '').toLowerCase();
+      return (
+        status === 429 ||
+        status === 500 ||
+        status === 502 ||
+        status === 503 ||
+        status === 504 ||
+        lower.includes('high demand') ||
+        lower.includes('overloaded') ||
+        lower.includes('temporarily unavailable') ||
+        lower.includes('resource exhausted') ||
+        lower.includes('rate limit')
+      );
+    }
+
+    _buildModelQueue(primaryModel) {
+      const fallbacks = [
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash',
+      ];
+      return Array.from(new Set([primaryModel, ...fallbacks].filter(Boolean)));
+    }
+
+    async _callSingleModel({ apiKey, model, payload }) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        let msg = `Gemini API lỗi (${res.status})`;
+        try {
+          const errJson = await res.json();
+          if (errJson?.error?.message) msg = errJson.error.message;
+        } catch (_) {}
+        const err = new Error(msg);
+        err.status = res.status;
+        throw err;
+      }
+
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+      if (!text) {
+        const err = new Error('Gemini API không trả về nội dung.');
+        err.status = 502;
+        throw err;
+      }
+      return text;
+    }
+
+    async askWithRag({ questionText, passages = [], subjectTitle = '', onStatus = null }) {
       const cfg = this.store.getGeminiConfig();
       if (!cfg.apiKey) {
         throw new Error('Chưa nhập Gemini API Key. Mở mục "Đồng bộ" để dán key từ Google AI Studio.');
@@ -715,41 +783,75 @@
         contextBlocks ? `\nCác đoạn giáo trình liên quan:\n${contextBlocks}` : '\n(Chưa tìm thấy đoạn trích khớp trực tiếp trong bài soạn.)',
       ].filter(Boolean).join('\n');
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-          generationConfig: { temperature: 0.25 },
-        }),
-      });
+      const payload = {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+        generationConfig: { temperature: 0.25 },
+      };
 
-      if (!res.ok) {
-        let msg = `Gemini API lỗi (${res.status})`;
-        try {
-          const errJson = await res.json();
-          if (errJson?.error?.message) msg = errJson.error.message;
-        } catch (_) {}
-        throw new Error(msg);
+      const models = this._buildModelQueue(cfg.model);
+      let lastError = null;
+
+      for (let mIdx = 0; mIdx < models.length; mIdx++) {
+        const model = models[mIdx];
+        const maxAttempts = mIdx === 0 ? 3 : 2;
+
+        if (mIdx > 0 && typeof onStatus === 'function') {
+          onStatus(`Model chính đang quá tải, đang chuyển sang ${model}...`);
+        }
+
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+          try {
+            const text = await this._callSingleModel({
+              apiKey: cfg.apiKey,
+              model,
+              payload,
+            });
+
+            const citations = passages.slice(0, 4).map(p => ({
+              label: [p.lessonTitle, p.headingPath].filter(Boolean).join(' · ') || p.bookTitle || 'Giáo trình',
+              bookId: p.bookId,
+              lessonId: p.lessonId,
+              paragraphId: p.paragraphId || null,
+              excerpt: (p.snippet || '').slice(0, 140),
+            }));
+
+            return {
+              content: text,
+              model,
+              usedFallback: mIdx > 0,
+              citations,
+            };
+          } catch (err) {
+            lastError = err;
+            const status = err?.status || 0;
+            const msg = err?.message || '';
+
+            if (this._isAuthError(status, msg)) {
+              throw err;
+            }
+
+            if (status === 404) {
+              break;
+            }
+
+            const canRetry = this._isRetryableError(status, msg) || status === 0;
+            if (canRetry && attempt < maxAttempts) {
+              const delayMs = 1500 * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 400);
+              if (typeof onStatus === 'function') {
+                onStatus(`${model} đang bận, tự động thử lại lần ${attempt + 1}/${maxAttempts}...`);
+              }
+              await this._sleep(delayMs);
+              continue;
+            }
+
+            break;
+          }
+        }
       }
 
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
-      if (!text) {
-        throw new Error('Gemini API không trả về nội dung.');
-      }
-
-      const citations = passages.slice(0, 4).map(p => ({
-        label: [p.lessonTitle, p.headingPath].filter(Boolean).join(' · ') || p.bookTitle || 'Giáo trình',
-        bookId: p.bookId,
-        lessonId: p.lessonId,
-        paragraphId: p.paragraphId || null,
-        excerpt: (p.snippet || '').slice(0, 140),
-      }));
-
-      return { content: text, model: cfg.model, citations };
+      const finalMsg = lastError?.message || 'Các model Gemini đều đang quá tải tạm thời.';
+      throw new Error(`${finalMsg} (Đã tự động thử lại và chuyển model dự phòng nhưng máy chủ Google vẫn bận — hãy thử lại sau ít phút).`);
     }
   }
 
