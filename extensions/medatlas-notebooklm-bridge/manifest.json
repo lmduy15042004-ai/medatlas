@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Med Atlas — NotebookLM Bridge",
-  "version": "1.0.0",
-  "description": "Cầu nối tùy chọn chuyển bản Markdown OCR từ Med Atlas Hub sang đúng NotebookLM của môn học (chỉ gửi Markdown, không đọc cookie/mật khẩu).",
+  "version": "1.1.0",
+  "description": "Cầu nối tùy chọn chuyển bản Markdown OCR từ Med Atlas Hub sang đúng nguồn (Sources) của NotebookLM môn học (chỉ gửi Markdown, không đọc cookie/mật khẩu).",
   "permissions": [
     "tabs",
     "scripting"

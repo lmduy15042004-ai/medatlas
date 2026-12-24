@@ -5,6 +5,7 @@
   'use strict';
 
   const CHANNEL = 'MEDATLAS_NOTEBOOKLM_BRIDGE_V1';
+  const BRIDGE_VERSION = '1.1.0';
   const ALLOWED_ORIGINS = new Set([
     'https://lmduy15042004-ai.github.io',
     'http://localhost:8000',
@@ -28,8 +29,8 @@
           channel: CHANNEL,
           type: 'PONG',
           reqId: msg.reqId,
-          version: '1.0.0',
-          capabilities: ['import_markdown'],
+          version: BRIDGE_VERSION,
+          capabilities: ['import_markdown', 'auto_add_source'],
         },
         event.origin
       );
