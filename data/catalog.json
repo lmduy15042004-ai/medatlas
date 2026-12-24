@@ -23,6 +23,11 @@
               "id": "xet-nghiem-lao-va-lao-khang-thuoc",
               "title": "Xét nghiệm chẩn đoán lao và lao kháng thuốc",
               "file": "content/lao/bai-02-xet-nghiem-lao-va-lao-khang-thuoc.md"
+            },
+            {
+              "id": "chan-doan-lao-thach-thuc-va-chien-luoc-cham-dut-benh-lao",
+              "title": "Chẩn đoán lao, thách thức trong chẩn đoán và chiến lược chấm dứt bệnh lao",
+              "file": "content/lao/bai-03-chan-doan-lao-thach-thuc-va-chien-luoc-cham-dut-benh-lao.md"
             }
           ]
         },
