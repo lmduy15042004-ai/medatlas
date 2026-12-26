@@ -1,0 +1,12 @@
+# Local OCR test artifacts & temporary Chrome profiles
+_ocr_test/
+
+# Intermediate A02 workflow drafts
+A02-*.md
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env

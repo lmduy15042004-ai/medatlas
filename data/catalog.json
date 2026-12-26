@@ -42,8 +42,9 @@
             {
               "id": "lao-mang-nao",
               "title": "Lao màng não",
-              "lecturer": "ThS.BS Trần Thái Thụ",
-              "locked": true
+              "file": "content/lao/lao-mang-nao.md",
+              "sourceMap": "content/lao/lao-mang-nao.sources.json",
+              "lecturer": "ThS.BS Trần Thái Thụ"
             },
             {
               "id": "lao-mang-phoi",
