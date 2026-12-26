@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-26T04:02:19.137Z",
+  "updated_by_device": "dev_my3titwc_ksnx",
+  "subjects": {},
+  "lessons": {
+    "lao::dieu-tri-benh-lao": {
+      "key": "lao::dieu-tri-benh-lao",
+      "subject_id": "lao",
+      "lesson_id": "dieu-tri-benh-lao",
+      "title": "Điều trị bệnh lao",
+      "revision": 1,
+      "content_hash": "0ca04d6212f9aa1a6e5129c1c8dfe2e8d763ccdda52a13246ae28ee59d1c3643",
+      "sources_hash": "063c1b85abd4511df34ff989001c8fe919276fd95a2a255cb1b0a0b4dc812a6f",
+      "bundle_hash": "fb1f21a94c1b2a9d18260b99fa2af8042b9e751ad18ac7eaf24df380545831a9",
+      "audit_status": "AUDITED_WITH_WARNINGS",
+      "updated_at": "2026-12-26T03:46:09.483Z",
+      "updated_by_device": "dev_my3titwc_ksnx",
+      "deleted": false,
+      "deleted_at": null,
+      "restored_at": null,
+      "md_path": "sync-data/lessons/lao/dieu-tri-benh-lao.md",
+      "sources_path": "sync-data/lessons/lao/dieu-tri-benh-lao.sources.json"
+    }
+  },
+  "tombstones": {}
+}
