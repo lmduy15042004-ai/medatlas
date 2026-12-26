@@ -1,0 +1,451 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "lao-mang-phoi",
+  "subject_id": "lao",
+  "title": "Lao màng phổi",
+  "source_mode": "NOTEBOOKLM_STRICT",
+  "notebook_id": "8f19956b-927a-48e0-83bd-c236d21ee31a",
+  "request_id": "req_20261226_rbca_9h6fo",
+  "workflow_version": "a02-v2.0",
+  "generation_mode": "NEW_LESSON",
+  "update_scopes": [],
+  "template_id": "lao-benh-phoi",
+  "depth": "D",
+  "parent_revision": null,
+  "content_hash": null,
+  "sources_hash": null,
+  "generated_at": "2026-12-26T11:00:00+07:00",
+  "sources": [
+    {
+      "source_id": "S01",
+      "display_name": "Slide bài giảng Lao màng phổi (OCR — ThS.BS.CKII Lê Thành Đạt)",
+      "original_filename": "LAO MÀNG PHỔI - OCR.md",
+      "source_type": "lecture_slide",
+      "access_status": "READABLE_OCR",
+      "notes": "PDF p.001–p.025: Mục tiêu, dịch tễ, giải phẫu, sinh bệnh học, lâm sàng, X-quang (Oleg Mironov), siêu âm, CT, Light, ADA, IFN-γ, sinh thiết mù, nội soi lồng ngực, lưu đồ tiếp cận TDMP, điều trị A1 và theo dõi."
+    },
+    {
+      "source_id": "S02",
+      "display_name": "Giáo trình Bệnh Học Lao PNT 2024 (OCR)",
+      "original_filename": "Bệnh Học Lao",
+      "source_type": "textbook_ocr",
+      "access_status": "READABLE_OCR",
+      "notes": "Chương Lao màng phổi PDF p.117, p.123–p.131 (sinh bệnh học, lâm sàng, cận lâm sàng, ADA1/ADA2, bóc vỏ màng phổi, bộ câu hỏi lượng giá p.130–p.131), X-quang/CT p.064, p.376."
+    },
+    {
+      "source_id": "S03",
+      "display_name": "Hướng dẫn chẩn đoán, điều trị và dự phòng bệnh lao — Bộ Y tế 2024 (QĐ 162/QĐ-BYT)",
+      "original_filename": "Hướng dẫn chẩn đoán, điều trị, dự phòng _ Bộ Y Tế 2024_ Mới nhất.pdf",
+      "source_type": "national_guideline",
+      "access_status": "READABLE",
+      "notes": "Phác đồ A1/A2/A2a và Bảng 6 theo dõi điều trị lao màng phổi (siêu âm màng phổi hàng tháng, X-quang ngực)."
+    },
+    {
+      "source_id": "S04",
+      "display_name": "Ghi âm bài giảng Lao — Phần 1 (Transcript)",
+      "original_filename": "GHI ÂM LAO P1",
+      "source_type": "lecturer_transcript",
+      "access_status": "FOUND_BUT_PARTIAL",
+      "notes": "Transcript ASR nguyên văn về ngưỡng ADA 40 U/L, IFN-γ 3,7 IU/mL, lý do AFB dịch màng phổi nhạy 0–10% và ưu tiên Xpert + cấy."
+    },
+    {
+      "source_id": "S05",
+      "display_name": "Bệnh án mẫu — TDMP / Tràn mủ màng phổi cần chẩn đoán phân biệt với Lao màng phổi (Đã khử định danh)",
+      "original_filename": "BỆNH ÁN TDMP - NHÓM 7 - ĐỢT 5.pdf",
+      "source_type": "student_case",
+      "access_status": "READABLE",
+      "notes": "BN nam 58 tuổi, hội chứng 3 giảm 2/3 dưới phổi (P), AFB & Xpert đàm/DMP âm tính, chẩn đoán tràn mủ màng phổi dẫn lưu + kháng sinh phủ kỵ khí; đã khử định danh hoàn toàn."
+    },
+    {
+      "source_id": "S06",
+      "display_name": "Tài liệu Ôn thi Lâm sàng Lao",
+      "original_filename": "_(trí edited) ÔN THI.docx.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Phân biệt X-quang TDMP vs xẹp phổi vs u phổi, không dùng corticoid thường quy cho lao màng phổi."
+    },
+    {
+      "source_id": "S07",
+      "display_name": "Ghi chú Lâm sàng & Vấn đáp Lao (Anh Thụ / Anh Phúc)",
+      "original_filename": "LAO-ANH-THỤ Anh Phúc.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Tiêu chuẩn Light, hiệu Protein/Albumin dịch thấm giả dịch tiết, kim Abrams, cell-block, chỉ định đặt ODL, vị trí chọc dò KLS 8–9 đường nách sau."
+    },
+    {
+      "source_id": "S08",
+      "display_name": "Bộ câu hỏi vấn đáp lâm sàng Lao",
+      "original_filename": "Bộ-câu-hỏi-LS-lao.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "So sánh độ nhạy sinh thiết màng phổi mù giữa lao và ung thư, chống chỉ định sinh thiết mù khi tràn mủ màng phổi."
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "1",
+      "title": "1. Mục tiêu học tập",
+      "anchor": "1-muc-tieu-hoc-tap"
+    },
+    {
+      "section_id": "2",
+      "title": "2. Đại cương, Dịch tễ & Sinh bệnh học",
+      "anchor": "2-dai-cuong-dich-te-sinh-benh-hoc"
+    },
+    {
+      "section_id": "3",
+      "title": "3. Lâm sàng & Hình ảnh học",
+      "anchor": "3-lam-sang-hinh-anh-hoc"
+    },
+    {
+      "section_id": "4",
+      "title": "4. Cận lâm sàng Chẩn đoán Lao màng phổi (Dịch màng phổi, Sinh thiết & Nội soi)",
+      "anchor": "4-can-lam-sang-chan-doan-lao-mang-phoi-dich-mang-phoi-sinh-thiet-noi-soi"
+    },
+    {
+      "section_id": "5",
+      "title": "5. Chẩn đoán phân biệt & Lưu đồ Tiếp cận Tràn dịch màng phổi",
+      "anchor": "5-chan-doan-phan-biet-luu-do-tiep-can-tran-dich-mang-phoi"
+    },
+    {
+      "section_id": "6",
+      "title": "6. Điều trị, Theo dõi & Tiên lượng Lao màng phổi",
+      "anchor": "6-dieu-tri-theo-doi-tien-luong-lao-mang-phoi"
+    },
+    {
+      "section_id": "7",
+      "title": "7. Bệnh án mẫu sinh viên (Đã khử định danh) — Chẩn đoán phân biệt TDMP dịch tiết (Tràn mủ màng phổi vs Lao màng phổi)",
+      "anchor": "7-benh-an-mau-sinh-vien-da-khu-dinh-danh-chan-doan-phan-biet-tdmp-dich-tiet-tran-mu-mang-phoi-vs-lao-mang-phoi"
+    },
+    {
+      "section_id": "8",
+      "title": "8. Tổng kết, Checklist lâm sàng & Ngân hàng Câu hỏi Vấn đáp",
+      "anchor": "8-tong-ket-checklist-lam-sang-ngan-hang-cau-hoi-van-dap"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-01",
+      "source_id": "S01",
+      "pdf_page": 2,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Mục tiêu học tập bài Lao màng phổi (PDF p.002), dịch tễ 20–40%, giải phẫu 10–20 mL dịch (p.004–p.005)."
+    },
+    {
+      "evidence_id": "EV-02",
+      "source_id": "S02",
+      "pdf_page": 123,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Sinh bệnh học quá mẫn muộn, Neutrophil ưu thế giai đoạn đầu sau chuyển sang Lympho, tự giới hạn 2–4 tháng nhưng 43–65% tái phát trong 5–7 năm (PDF p.123–p.124)."
+    },
+    {
+      "evidence_id": "EV-03",
+      "source_id": "S01",
+      "pdf_page": 9,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Lâm sàng ho khan 70%, đau ngực kiểu màng phổi 75%, phân độ lượng ít 34%/trung bình 47%/nhiều 18%, X-quang Damoiseau & Oleg Mironov (PDF p.009–p.011)."
+    },
+    {
+      "evidence_id": "EV-04",
+      "source_id": "S01",
+      "pdf_page": 12,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Tiêu chuẩn Light, Lympho > 50%, ADA > 40 U/L, IFN-γ > 3,7 IU/mL, AFB 0–10%, cấy 23–58%, Xpert 43,7%, sinh thiết mù 69–97%, nội soi > 90% (PDF p.012–p.016)."
+    },
+    {
+      "evidence_id": "EV-05",
+      "source_id": "S01",
+      "pdf_page": 24,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Điều trị A1 (2RHZE/4RHE), chọc giải áp, vật lý trị liệu, dày màng phổi 50%, chỉ bóc vỏ sau >= 6 tháng nếu khó thở/rò PQ-MP (PDF p.024–p.025)."
+    },
+    {
+      "evidence_id": "EV-06",
+      "source_id": "S02",
+      "pdf_page": 130,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Bộ 6 câu hỏi lượng giá Lao màng phổi (câu 7–12) và đáp án chuẩn (PDF p.130–p.131)."
+    }
+  ],
+  "transcripts": [
+    {
+      "transcript_id": "P1-T01",
+      "source_id": "S04",
+      "anchor": "med-tr-P1-T01",
+      "topic": "Ngưỡng ADA > 40 U/L, các nguyên nhân tăng giả và hạn chế chi phí của IFN-γ"
+    },
+    {
+      "transcript_id": "P1-T02",
+      "source_id": "S04",
+      "anchor": "med-tr-P1-T02",
+      "topic": "Lý do AFB dịch màng phổi nhạy 0–10% và chỉ định ưu tiên Xpert + cấy dịch"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q01",
+      "question_text": "Cơ chế sinh bệnh học cốt lõi của tràn dịch màng phổi do lao là gì và vì sao vẫn phải điều trị dù dịch có thể tự hết?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "2"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q02",
+      "question_text": "Tại sao trong 2 tuần đầu của lao màng phổi, dịch màng phổi có thể ưu thế Neutrophil trước khi chuyển sang Lympho?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "2"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q03",
+      "question_text": "Triệu chứng cơ năng, thực thể điển hình của lao màng phổi và thời điểm nghe tiếng cọ màng phổi?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "3"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q04",
+      "question_text": "Phân biệt X-quang ngực giữa TDMP tự do, xẹp phổi và u phổi khổng lồ?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "3"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S06"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q05",
+      "question_text": "Trình bày Tiêu chuẩn Light và cách xử trí khi lâm sàng nghi dịch thấm nhưng Light ra dịch tiết?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "4"
+      ],
+      "source_ids": [
+        "S01",
+        "S06",
+        "S07"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q06",
+      "question_text": "Ngưỡng ADA gợi ý lao màng phổi, nguyên nhân dương tính giả và lý do AFB dịch màng phổi nhạy thấp (0–10%)?",
+      "origin": "LECTURER",
+      "section_ids": [
+        "4"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S04"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q07",
+      "question_text": "So sánh độ nhạy chẩn đoán giữa soi AFB, cấy dịch, Xpert, sinh thiết màng phổi mù và nội soi lồng ngực?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "4"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q08",
+      "question_text": "Phác đồ điều trị lao màng phổi người lớn, chỉ định chọc giải áp vs ODL và vai trò Corticoid?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "6"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S06"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q09",
+      "question_text": "Tỷ lệ dày màng phổi sau điều trị và điều kiện cân nhắc phẫu thuật bóc vỏ màng phổi?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "6"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q10",
+      "question_text": "Câu nào ĐÚNG về sinh lý bệnh học của lao màng phổi?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "2",
+        "8"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q11",
+      "question_text": "Triệu chứng lâm sàng nào KHÔNG ĐÚNG ở lao màng phổi?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "3",
+        "8"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q12",
+      "question_text": "Kết quả sinh hóa DMP nào phù hợp với lao màng phổi (ADA > 30 / IFN-γ > 61,7 pg/mL / LDH > 0,5)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "4",
+        "8"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q13",
+      "question_text": "Phương pháp nào có khả năng chẩn đoán lao màng phổi cao nhất?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "4",
+        "8"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q14",
+      "question_text": "Mục tiêu điều trị lao màng phổi nào KHÔNG ĐÚNG?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "6",
+        "8"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q15",
+      "question_text": "Điều trị lao màng phổi ở người lớn nào KHÔNG ĐÚNG (2RHZE/4RHE / Đặt ODL giải áp / Tập VLTL)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "6",
+        "8"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "has_answer": true
+    }
+  ],
+  "clinical_cases": [
+    {
+      "case_id": "CASE-01",
+      "case_type": "student_case",
+      "learning_priority": 1,
+      "title": "Bệnh án mẫu — Nam 58 tuổi · Hội chứng 3 giảm 2/3 dưới phổi (P), suy hô hấp · Loại trừ Lao màng phổi (AFB/Xpert âm) & xử trí Tràn mủ màng phổi",
+      "source_ids": [
+        "S05"
+      ],
+      "deidentified": true
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "IMG-001",
+      "status": "IMAGE_PENDING",
+      "source_id": "S01",
+      "location": "PDF p.010–p.011 & S02 PDF p.376",
+      "caption": "X-quang ngực đường cong Damoiseau & CT ngực TDMP kèm nốt nhu mô đỉnh phổi"
+    },
+    {
+      "figure_id": "IMG-002",
+      "status": "IMAGE_PENDING",
+      "source_id": "S01",
+      "location": "PDF p.016, p.019–p.023",
+      "caption": "Hình nội soi màng phổi dải dính lao và sơ đồ phân nhánh chọc dò TDMP"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "TBL-01",
+      "title": "Bảng biện luận Dịch màng phổi hướng Lao (Light, tế bào, ADA, IFN-γ, vi sinh)",
+      "section_id": "4"
+    }
+  ],
+  "flowcharts": [
+    {
+      "flowchart_id": "FC-01",
+      "title": "Lưu đồ tiếp cận từng bước Tràn dịch màng phổi nghi Lao",
+      "section_id": "5"
+    }
+  ],
+  "review_items": [
+    {
+      "review_id": "REV-01",
+      "severity": "low",
+      "source_id": "S01",
+      "reason": "Một số ngưỡng so sánh (> 0,5; > 0,6; > 40 U/L; > 3,7 IU/mL) trên bản OCR slide và giáo trình được gắn cờ đối chiếu dấu > vs >=."
+    }
+  ],
+  "study_modes": {
+    "single_markdown_source": true,
+    "supported_modes": [
+      "focused",
+      "standard",
+      "verify"
+    ]
+  },
+  "audit": {
+    "audit_status": "AUDITED_WITH_WARNINGS",
+    "pass_1_structure_and_citations": "PASS",
+    "pass_2_integrity_and_deidentification": "PASS_WITH_WARNINGS",
+    "notes": "Đã đối chiếu 0 trích dẫn UNRESOLVED trên 8 nguồn (S01–S08), 2 anchor transcript khớp 100%, 15 câu hỏi đủ đáp án, 1 bệnh án mẫu đã khử định danh hoàn toàn. Giữ AUDITED_WITH_WARNINGS do nguồn slide là OCR (REV-01), 2 IMAGE_PENDING và transcript ASR bán phần."
+  }
+}
