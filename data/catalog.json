@@ -17,17 +17,75 @@
             {
               "id": "vi-khuan-lao-va-chan-doan",
               "title": "Vi khuẩn lao và các phương pháp chẩn đoán lao",
-              "file": "content/lao/bai-01-vi-khuan-lao-va-chan-doan.md"
+              "file": "content/lao/bai-01-vi-khuan-lao-va-chan-doan.md",
+              "lecturer": "TS.BS Đặng Thị Minh Hà"
             },
             {
               "id": "xet-nghiem-lao-va-lao-khang-thuoc",
               "title": "Xét nghiệm chẩn đoán lao và lao kháng thuốc",
-              "file": "content/lao/bai-02-xet-nghiem-lao-va-lao-khang-thuoc.md"
+              "file": "content/lao/xet-nghiem-lao-va-lao-khang-thuoc.md",
+              "sourceMap": "content/lao/xet-nghiem-lao-va-lao-khang-thuoc.sources.json",
+              "lecturer": "TS.BS Đặng Thị Minh Hà"
             },
             {
               "id": "chan-doan-lao-thach-thuc-va-chien-luoc-cham-dut-benh-lao",
               "title": "Chẩn đoán lao, thách thức trong chẩn đoán và chiến lược chấm dứt bệnh lao",
-              "file": "content/lao/bai-03-chan-doan-lao-thach-thuc-va-chien-luoc-cham-dut-benh-lao.md"
+              "file": "content/lao/bai-03-chan-doan-lao-thach-thuc-va-chien-luoc-cham-dut-benh-lao.md",
+              "lecturer": "TS.BS Nguyễn Hữu Lân"
+            },
+            {
+              "id": "dieu-tri-benh-lao",
+              "title": "Điều trị bệnh lao",
+              "lecturer": "ThS.BSCKII Nguyễn Đình Thắng",
+              "locked": true
+            },
+            {
+              "id": "lao-mang-nao",
+              "title": "Lao màng não",
+              "lecturer": "ThS.BS Trần Thái Thụ",
+              "locked": true
+            },
+            {
+              "id": "lao-mang-phoi",
+              "title": "Lao màng phổi",
+              "lecturer": "ThS.BSCKII Lê Thành Đạt",
+              "locked": true
+            },
+            {
+              "id": "lao-mang-ngoai-tim",
+              "title": "Lao màng ngoài tim",
+              "lecturer": "ThS.BSCKII Lê Thành Đạt",
+              "locked": true
+            },
+            {
+              "id": "lao-tiet-nieu-sinh-duc",
+              "title": "Lao tiết niệu sinh dục",
+              "lecturer": "ThS.BSCKII Lê Thành Đạt",
+              "locked": true
+            },
+            {
+              "id": "benh-lao-benh-phoi-voi-nhiem-hiv-aids",
+              "title": "Bệnh lao & bệnh phổi với nhiễm HIV/AIDS",
+              "lecturer": "ThS.BSCKII Nguyễn Đình Thắng",
+              "locked": true
+            },
+            {
+              "id": "phat-hien-va-xu-tri-tac-dung-khong-mong-muon-cua-thuoc-lao-hang-1",
+              "title": "Phát hiện và xử trí tác dụng không mong muốn của thuốc lao hàng 1",
+              "lecturer": "ThS.BSCKII Nguyễn Đình Thắng",
+              "locked": true
+            },
+            {
+              "id": "lao-hach",
+              "title": "Lao hạch",
+              "lecturer": "ThS.BS Lâm Hồ Gia Phúc",
+              "locked": true
+            },
+            {
+              "id": "giai-dap-thac-mac-lt-ttls",
+              "title": "Giải đáp thắc mắc LT & TTLS",
+              "lecturer": "ThS.BSCKII Nguyễn Đình Thắng",
+              "locked": true
             }
           ]
         },
@@ -42,37 +100,44 @@
             {
               "id": "long-ruot",
               "title": "Lồng ruột cấp ở trẻ em",
-              "file": "content/ngoai-nhi/bai-01-long-ruot.md"
+              "file": "content/ngoai-nhi/bai-01-long-ruot.md",
+              "lecturer": "TS. Vũ Trường Nhân"
             },
             {
               "id": "hirschsprung",
               "title": "Bệnh Hirschsprung",
-              "file": "content/ngoai-nhi/bai-02-hirschsprung.md"
+              "file": "content/ngoai-nhi/bai-02-hirschsprung.md",
+              "lecturer": "TS. Vũ Trường Nhân"
             },
             {
               "id": "tac-duong-tieu-hoa-so-sinh",
               "title": "Đại cương tắc đường tiêu hóa ở trẻ sơ sinh",
-              "file": "content/ngoai-nhi/bai-03-tac-duong-tieu-hoa-so-sinh.md"
+              "file": "content/ngoai-nhi/bai-03-tac-duong-tieu-hoa-so-sinh.md",
+              "lecturer": "PGS. TS. Trương Quang Định"
             },
             {
               "id": "hoi-chung-biu-cap",
               "title": "Hội chứng bìu cấp",
-              "file": "content/ngoai-nhi/bai-04-hoi-chung-biu-cap.md"
+              "file": "content/ngoai-nhi/bai-04-hoi-chung-biu-cap.md",
+              "lecturer": "TS. Phạm Ngọc Thạch"
             },
             {
               "id": "di-tat-duong-tiet-nieu",
               "title": "Đại cương về dị tật đường tiết niệu",
-              "file": "content/ngoai-nhi/bai-05-di-tat-duong-tiet-nieu.md"
+              "file": "content/ngoai-nhi/bai-05-di-tat-duong-tiet-nieu.md",
+              "lecturer": "TS. Phạm Ngọc Thạch"
             },
             {
               "id": "dau-bung-cap-tre-em",
               "title": "Đau bụng cấp ở trẻ em",
-              "file": "content/ngoai-nhi/bai-06-dau-bung-cap-tre-em.md"
+              "file": "content/ngoai-nhi/bai-06-dau-bung-cap-tre-em.md",
+              "lecturer": "TS. Trần Thanh Trí"
             },
             {
               "id": "viem-ruot-thua-tre-em",
               "title": "Viêm ruột thừa cấp ở trẻ em",
-              "file": "content/ngoai-nhi/bai-07-viem-ruot-thua-tre-em.md"
+              "file": "content/ngoai-nhi/bai-07-viem-ruot-thua-tre-em.md",
+              "lecturer": "TS. Trần Thanh Trí"
             }
           ]
         },
@@ -83,7 +148,26 @@
           "category": "Y5 · HK2",
           "description": "Học phần Da liễu — BV Da Liễu TP.HCM.",
           "notebookUrl": null,
-          "lessons": []
+          "lessons": [
+            { "id": "benh-mong-ga-sui-mao-ga", "title": "Bệnh mồng gà (Sùi mào gà)", "lecturer": "TS.BS Nguyễn Ngọc Trai", "locked": true },
+            { "id": "benh-ghe", "title": "Bệnh ghẻ", "lecturer": "TS.BS Nguyễn Ngọc Trai", "locked": true },
+            { "id": "giai-phau-sinh-ly-sinh-hoa-da", "title": "Giải phẫu, sinh lý, sinh hóa da", "lecturer": "PGS.TS.BS Ngô Minh Vinh", "locked": true },
+            { "id": "thuong-ton-co-ban-sang-thuong-co-ban", "title": "Thương tổn cơ bản (Sang thương cơ bản)", "lecturer": "PGS.TS.BS Ngô Minh Vinh", "locked": true },
+            { "id": "di-ung-da-do-thuoc", "title": "Dị ứng da do thuốc", "lecturer": "ThS.BS Nguyễn Trần Ngọc Huyền", "locked": true },
+            { "id": "benh-da-bong-nuoc-tu-mien-pemphigus", "title": "Bệnh da bóng nước tự miễn (Pemphigus)", "lecturer": "TS.BS Huỳnh Thị Xuân Tâm", "locked": true },
+            { "id": "lupus-do-ban-day-du", "title": "Lupus đỏ - Bản đầy đủ", "lecturer": "TS.BS Huỳnh Thị Xuân Tâm", "locked": true },
+            { "id": "lupus-do-ban-ghep-pemphigus", "title": "Lupus đỏ - Bản ghép Pemphigus", "lecturer": "TS.BS Huỳnh Thị Xuân Tâm", "locked": true },
+            { "id": "hoi-chung-tiet-dich-nieu-dao-am-dao-tiep-can-std", "title": "Hội chứng tiết dịch niệu đạo & âm đạo (Tiếp cận STD)", "lecturer": "ThS.BS Nguyễn Hoàng Liên", "locked": true },
+            { "id": "viem-nieu-dao-do-lau", "title": "Viêm niệu đạo do lậu", "lecturer": "ThS.BS Nguyễn Hoàng Liên", "locked": true },
+            { "id": "viem-nieu-dao-khong-do-lau", "title": "Viêm niệu đạo không do lậu", "lecturer": "ThS.BS Nguyễn Hoàng Liên", "locked": true },
+            { "id": "benh-phong", "title": "Bệnh phong", "lecturer": "ThS.BSCKII Nguyễn Việt Thanh Phúc", "locked": true },
+            { "id": "benh-vi-nam-can-nam-da", "title": "Bệnh vi nấm cạn (Nấm da)", "lecturer": "ThS.BSCKII Nguyễn Việt Thanh Phúc", "locked": true },
+            { "id": "benh-giang-mai", "title": "Bệnh giang mai", "lecturer": "TS.BS Mai Phi Long", "locked": true },
+            { "id": "viem-da-co-dia", "title": "Viêm da cơ địa", "lecturer": "TS.BS Mai Phi Long", "locked": true },
+            { "id": "benh-vay-nen", "title": "Bệnh vảy nến", "lecturer": "ThS.BSCKII Võ Nguyễn Thúy Anh", "locked": true },
+            { "id": "mun-trung-ca", "title": "Mụn trứng cá", "lecturer": "ThS.BSCKII Võ Nguyễn Thúy Anh", "locked": true },
+            { "id": "herpes-zoster-herpes-simplex", "title": "Herpes Zoster & Herpes Simplex", "locked": true }
+          ]
         },
         {
           "id": "tam-than",
@@ -92,7 +176,21 @@
           "category": "Y5 · HK2",
           "description": "Học phần Tâm thần — BV Tâm thần & BV An Bình.",
           "notebookUrl": null,
-          "lessons": []
+          "lessons": [
+            { "id": "gioi-thieu-tam-than-hoc-he-thong-phan-loai-roi-loan-tam-than", "title": "Giới thiệu Tâm thần học & hệ thống phân loại rối loạn tâm thần", "lecturer": "ThS.BS Lê Ngọc Phương Uyên", "locked": true },
+            { "id": "co-so-sinh-hoa-va-giai-phau-hanh-vi-doc-them", "title": "Cơ sở sinh hóa và giải phẫu hành vi (Đọc thêm)", "lecturer": "ThS.BS Lê Ngọc Phương Uyên", "locked": true },
+            { "id": "nhom-roi-loan-loan-than-tam-than-phan-liet", "title": "Nhóm rối loạn loạn thần – Tâm thần phân liệt", "lecturer": "ThS.BS Lê Ngọc Phương Uyên", "locked": true },
+            { "id": "trieu-chung-tam-than-hoi-benh-va-kham-benh-tam-than", "title": "Triệu chứng tâm thần – Hỏi bệnh và khám bệnh tâm thần", "lecturer": "TS.BS Trần Thị Ngọc Hà", "locked": true },
+            { "id": "nhom-roi-loan-khi-sac", "title": "Nhóm rối loạn khí sắc", "lecturer": "ThS.BS Đỗ Quốc Quỳnh Như", "locked": true },
+            { "id": "nhom-roi-loan-lo-au", "title": "Nhóm rối loạn lo âu", "lecturer": "ThS.BS Nguyễn Thị Quỳnh Giang", "locked": true },
+            { "id": "roi-loan-am-anh-cuong-che", "title": "Rối loạn ám ảnh cưỡng chế", "lecturer": "ThS.BS Nguyễn Thị Quỳnh Giang", "locked": true },
+            { "id": "roi-loan-su-dung-chat", "title": "Rối loạn sử dụng chất", "lecturer": "ThS.BS Lê Thành Tân", "locked": true },
+            { "id": "roi-loan-lien-quan-stress-va-sang-chan-doc-them", "title": "Rối loạn liên quan stress và sang chấn (Đọc thêm)", "lecturer": "ThS.BS Lê Thành Tân", "locked": true },
+            { "id": "roi-loan-phat-trien-o-tre-em", "title": "Rối loạn phát triển ở trẻ em", "lecturer": "ThS.BS Hoàng Phương Anh", "locked": true },
+            { "id": "roi-loan-trieu-chung-co-the-doc-them", "title": "Rối loạn triệu chứng cơ thể (Đọc thêm)", "lecturer": "ThS.BS Hoàng Phương Anh", "locked": true },
+            { "id": "cap-cuu-tam-than", "title": "Cấp cứu Tâm thần", "lecturer": "ThS.BS Huỳnh Đoàn Phương Trúc", "locked": true },
+            { "id": "dai-cuong-hoa-duoc-tri-lieu-doc-them", "title": "Đại cương hóa dược trị liệu (Đọc thêm)", "lecturer": "ThS.BS Huỳnh Đoàn Phương Trúc", "locked": true }
+          ]
         },
         {
           "id": "huyet-hoc",
@@ -101,7 +199,17 @@
           "category": "Y5 · HK2",
           "description": "Học phần Huyết học — BV Truyền máu Huyết học.",
           "notebookUrl": null,
-          "lessons": []
+          "lessons": [
+            { "id": "benh-ly-dong-mau-huyet-tuong", "title": "Bệnh lý đông máu huyết tương", "lecturer": "ThS.BS Phạm Đỗ Phương Anh", "locked": true },
+            { "id": "benh-ly-tieu-cau", "title": "Bệnh lý tiểu cầu", "lecturer": "ThS.BS Phạm Đỗ Phương Anh", "locked": true },
+            { "id": "cac-che-pham-mau", "title": "Các chế phẩm máu", "lecturer": "TS.BSCKII Trương Thị Kim Dung", "locked": true },
+            { "id": "tai-bien-truyen-mau", "title": "Tai biến truyền máu", "lecturer": "TS.BSCKII Trương Thị Kim Dung", "locked": true },
+            { "id": "benh-bach-cau-cap", "title": "Bệnh bạch cầu cấp", "lecturer": "TS.BS Nguyễn Thị Mỹ Hoà", "locked": true },
+            { "id": "thieu-mau", "title": "Thiếu máu", "lecturer": "ThS.BS Nguyễn Kim Sơn", "locked": true },
+            { "id": "benh-hemoglobin-thalassemia", "title": "Bệnh hemoglobin – Thalassemia", "lecturer": "TS.BS Võ Thị Kim Hoa", "locked": true },
+            { "id": "benh-suy-tuy", "title": "Bệnh suy tủy", "lecturer": "TS.BS Võ Thị Kim Hoa", "locked": true },
+            { "id": "hoi-chung-tuy-tang-sinh", "title": "Hội chứng tủy tăng sinh", "lecturer": "TS.BSCKII Phù Chí Dũng", "locked": true }
+          ]
         },
         {
           "id": "mat",
@@ -110,7 +218,19 @@
           "category": "Y5 · HK2",
           "description": "Học phần Mắt — BV Nguyễn Trãi & BV Nguyễn Tri Phương.",
           "notebookUrl": null,
-          "lessons": []
+          "lessons": [
+            { "id": "giai-phau-sinh-ly-mat-va-ung-dung-lam-sang", "title": "Giải phẫu – Sinh lý mắt và ứng dụng lâm sàng", "lecturer": "ThS.BS Lê Ngọc Vân Anh", "locked": true },
+            { "id": "viem-ket-mac", "title": "Viêm kết mạc", "lecturer": "ThS.BS Trần Công Anh", "locked": true },
+            { "id": "viem-loet-giac-mac", "title": "Viêm loét giác mạc", "lecturer": "ThS.BS Trần Công Anh", "locked": true },
+            { "id": "glaucoma", "title": "Glaucoma", "lecturer": "TS.BS Đoàn Kim Thành", "locked": true },
+            { "id": "duc-thuy-tinh-the", "title": "Đục thủy tinh thể", "lecturer": "ThS.BSCKII Hà Minh Hữu Tài", "locked": true },
+            { "id": "viem-mang-bo-dao", "title": "Viêm màng bồ đào", "lecturer": "ThS.BS Lê Quốc Tuấn", "locked": true },
+            { "id": "tat-khuc-xa", "title": "Tật khúc xạ", "lecturer": "ThS.BS Nguyễn Trịnh Bảo An", "locked": true },
+            { "id": "cham-soc-mat-ban-dau", "title": "Chăm sóc mắt ban đầu", "lecturer": "ThS.BS Nguyễn Trịnh Bảo An", "locked": true },
+            { "id": "chan-thuong-mat-bong-mat", "title": "Chấn thương mắt – Bỏng mắt", "lecturer": "ThS.BS Tôn Tường Trí Hải", "locked": true },
+            { "id": "mat-va-cac-benh-toan-than", "title": "Mắt và các bệnh toàn thân", "lecturer": "ThS.BS Lê Nhật Minh", "locked": true },
+            { "id": "cac-benh-ly-ban-phan-sau-thuong-gap", "title": "Các bệnh lý bán phần sau thường gặp", "lecturer": "TS.BS Đoàn Thị Hồng Hạnh", "locked": true }
+          ]
         },
         {
           "id": "noi-than-kinh",
@@ -119,7 +239,16 @@
           "category": "Y5 · HK2",
           "description": "Học phần Nội thần kinh — BV Nguyễn Tri Phương & BV An Bình.",
           "notebookUrl": null,
-          "lessons": []
+          "lessons": [
+            { "id": "kham-than-kinh-so", "title": "Khám thần kinh sọ", "locked": true },
+            { "id": "dot-quy", "title": "Đột quỵ", "locked": true },
+            { "id": "tiep-can-chan-doan-va-dieu-tri-benh-parkinson", "title": "Tiếp cận chẩn đoán và điều trị bệnh Parkinson", "locked": true },
+            { "id": "tiep-can-chan-doan-va-dieu-tri-dong-kinh", "title": "Tiếp cận chẩn đoán và điều trị Động kinh", "locked": true },
+            { "id": "tiep-can-chan-doan-liet-van-dong", "title": "Tiếp cận chẩn đoán Liệt vận động", "locked": true },
+            { "id": "tiep-can-chan-doan-benh-than-kinh-ngoai-bien-tknb", "title": "Tiếp cận chẩn đoán bệnh Thần kinh ngoại biên (TKNB)", "locked": true },
+            { "id": "tiep-can-chan-doan-va-dieu-tri-chong-mat", "title": "Tiếp cận chẩn đoán và điều trị Chóng mặt", "locked": true },
+            { "id": "tiep-can-chan-doan-va-dieu-tri-dau-dau", "title": "Tiếp cận chẩn đoán và điều trị Đau đầu", "locked": true }
+          ]
         },
         {
           "id": "ngoai-than-kinh",
@@ -128,7 +257,15 @@
           "category": "Y5 · HK2",
           "description": "Học phần Ngoại thần kinh — BV PHCN-ĐTBNN & BV Nhân dân 115.",
           "notebookUrl": null,
-          "lessons": []
+          "lessons": [
+            { "id": "chan-thuong-so-nao", "title": "Chấn thương sọ não", "locked": true },
+            { "id": "chan-thuong-cot-song-tuy-song-nguc-that-lung", "title": "Chấn thương cột sống - tủy sống ngực - thắt lưng", "locked": true },
+            { "id": "thoat-vi-dia-dem-cot-song-that-lung", "title": "Thoát vị đĩa đệm cột sống thắt lưng", "locked": true },
+            { "id": "xuat-huyet-duoi-nhen", "title": "Xuất huyết dưới nhện", "locked": true },
+            { "id": "di-dang-dong-tinh-mach-nao-avm", "title": "Dị dạng động tĩnh mạch não (AVM)", "locked": true },
+            { "id": "benh-dau-nuoc-gian-nao-that", "title": "Bệnh đầu nước (Giãn não thất)", "locked": true },
+            { "id": "tong-quan-u-cot-song", "title": "Tổng quan U cột sống", "locked": true }
+          ]
         },
         {
           "id": "tai-mui-hong",
@@ -137,7 +274,18 @@
           "category": "Y5 · HK2",
           "description": "Học phần Tai Mũi Họng — BV Nhân dân Gia Định & BV Nhi đồng 1.",
           "notebookUrl": null,
-          "lessons": []
+          "lessons": [
+            { "id": "chan-thuong-trong-tai-mui-hong", "title": "Chấn thương trong tai mũi họng", "lecturer": "TS.BS Phạm Ngọc Hoàng Long", "locked": true },
+            { "id": "di-vat-duong-an-duong-tho", "title": "Dị vật đường ăn, đường thở", "lecturer": "PGS.TS.BS Trần Việt Hồng", "locked": true },
+            { "id": "viem-mui-xoang-cap-man", "title": "Viêm mũi xoang cấp, mạn", "lecturer": "PGS.TS.BS Trần Viết Luân, TS.BS Ngô Hồng Ngọc", "locked": true },
+            { "id": "nghe-kem-va-sinh-ly-nghe", "title": "Nghe kém và sinh lý nghe", "lecturer": "TS.BS Lê Quang", "locked": true },
+            { "id": "nghe-kem-va-sinh-ly-nghe-2", "title": "Nghe kém và sinh lý nghe (Phần 2)", "lecturer": "TS.BS Lê Quang", "locked": true },
+            { "id": "viem-amidan-va", "title": "Viêm amidan – VA", "lecturer": "ThS.BSCKI Trần Thịnh", "locked": true },
+            { "id": "ung-thu-vom-thanh-quan", "title": "Ung thư vòm – thanh quản", "lecturer": "ThS.BSCKII Lý Phạm Hoàng Xuân", "locked": true },
+            { "id": "viem-tai-giua-cap", "title": "Viêm tai giữa cấp", "lecturer": "TS.BS Lê Trần Quang Minh, TS.BS Lê Quang", "locked": true },
+            { "id": "viem-tai-giua-mu-man", "title": "Viêm tai giữa mủ mạn", "lecturer": "TS.BS Lê Trần Quang Minh, TS.BS Lê Quang", "locked": true },
+            { "id": "giai-dap-thac-mac", "title": "Giải đáp thắc mắc", "lecturer": "ThS.BSCKI Trần Thịnh", "locked": true }
+          ]
         },
         {
           "id": "lao-khoa",

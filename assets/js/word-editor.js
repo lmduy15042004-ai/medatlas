@@ -19,12 +19,15 @@ import TableCell from 'https://esm.sh/@tiptap/extension-table-cell@2.11.5';
 import { Markdown } from 'https://esm.sh/tiptap-markdown@0.8.10';
 
 import { uploadImageToGitHub } from './github-image-upload.js';
+import { protectSpecialBlocks, restoreSpecialBlocks } from './editor-roundtrip.js';
 
 const CALLOUT_META = {
-  ls:       { tag: 'LS',       icon: '🩺', label: 'Lâm sàng',    defaultTitle: 'Câu hỏi kích hoạt tư duy' },
-  answer:   { tag: 'ANSWER',   icon: '✅', label: 'Chốt đáp án', defaultTitle: 'Chốt đáp án' },
-  lecturer: { tag: 'LECTURER', icon: '🎓', label: 'Giảng viên',  defaultTitle: 'Ghi chú giảng viên' },
-  vignette: { tag: 'VIGNETTE', icon: '📋', label: 'Bệnh án',     defaultTitle: 'Bệnh án mẫu nguyên văn' },
+  ls:            { tag: 'LS',            icon: '🩺', label: 'Lâm sàng',    defaultTitle: 'Câu hỏi kích hoạt tư duy' },
+  answer:        { tag: 'ANSWER',        icon: '✅', label: 'Chốt đáp án', defaultTitle: 'Chốt đáp án' },
+  lecturer:      { tag: 'LECTURER',      icon: '🎓', label: 'Giảng viên',  defaultTitle: 'Ghi chú giảng viên' },
+  vignette:      { tag: 'VIGNETTE',      icon: '📋', label: 'Bệnh án',     defaultTitle: 'Bệnh án mẫu nguyên văn' },
+  image_pending: { tag: 'IMAGE_PENDING', icon: '🖼', label: 'Bổ sung hình', defaultTitle: 'Hình ảnh cần bổ sung' },
+  needs_review:  { tag: 'NEEDS_REVIEW',  icon: '⚠', label: 'Cần đối chiếu', defaultTitle: 'Nội dung cần đối chiếu nguồn' },
 };
 
 function escapeAttr(str) {
@@ -45,7 +48,7 @@ function preprocessMedCalloutsForTipTap(md) {
   let i = 0;
 
   while (i < lines.length) {
-    const match = lines[i].match(/^>\s*\[!(LECTURER|VIGNETTE|LS|ANSWER)\]\s*(.*)$/i);
+    const match = lines[i].match(/^>\s*\[!(LECTURER|VIGNETTE|LS|ANSWER|IMAGE_PENDING|NEEDS_REVIEW)\]\s*(.*)$/i);
     if (match) {
       const kind = match[1].toLowerCase();
       const meta = CALLOUT_META[kind] || CALLOUT_META.ls;
@@ -53,6 +56,7 @@ function preprocessMedCalloutsForTipTap(md) {
       const bodyLines = [];
       i++;
       while (i < lines.length && /^>/.test(lines[i])) {
+        if (/^>\s*\[!(LECTURER|VIGNETTE|LS|ANSWER|IMAGE_PENDING|NEEDS_REVIEW)\]/i.test(lines[i])) break;
         bodyLines.push(lines[i].replace(/^>\s?/, ''));
         i++;
       }
@@ -344,7 +348,8 @@ class WordEditorController {
     const tableToolsEl = this.container.querySelector('.wr-table-tools');
     const fileInput = this.container.querySelector('.wr-image-input');
 
-    const preparedMd = preprocessMedCalloutsForTipTap(options.markdown || '');
+    this.protectedState = protectSpecialBlocks(options.markdown || '');
+    const preparedMd = preprocessMedCalloutsForTipTap(this.protectedState.bodyForEditor);
 
     this.editor = new Editor({
       element: this.paperEl,
@@ -491,9 +496,10 @@ class WordEditorController {
       this.rawTextarea.hidden = false;
       this.isRawMode = true;
       btn.classList.add('is-active');
-      this._setStatus('Đang xem mã Markdown thô (bấm lại nút MD để quay về giao diện Word).');
+      this._setStatus('Đang xem mã Markdown thô (bảo toàn 100% YAML frontmatter & dropdown).');
     } else {
-      const prepared = preprocessMedCalloutsForTipTap(this.rawTextarea.value);
+      this.protectedState = protectSpecialBlocks(this.rawTextarea.value);
+      const prepared = preprocessMedCalloutsForTipTap(this.protectedState.bodyForEditor);
       this.editor.commands.setContent(prepared);
       this.rawTextarea.hidden = true;
       this.paperEl.hidden = false;
@@ -570,10 +576,11 @@ class WordEditorController {
 
   getMarkdown() {
     if (this.isRawMode && this.rawTextarea) {
-      return this.rawTextarea.value;
+      return this.rawTextarea.value.normalize('NFC');
     }
     if (!this.editor) return '';
-    return this.editor.storage.markdown.getMarkdown();
+    const rawEditorMd = this.editor.storage.markdown.getMarkdown();
+    return restoreSpecialBlocks(rawEditorMd, { ...(this.protectedState || {}), fromTipTap: true });
   }
 
   close() {

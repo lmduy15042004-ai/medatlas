@@ -141,7 +141,8 @@
    * as app.js parseMarkdown() so every passage maps deterministically to data-pid="p-N".
    */
   function extractPassagesFromMarkdown(md, book, lesson) {
-    const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+    const rawStr = String(md || '').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---(?:\n|$)/, '');
+    const lines = rawStr.split('\n');
     const passages = [];
     let i = 0;
     let pid = 0;
@@ -185,12 +186,28 @@
     while (i < lines.length) {
       const line = lines[i];
 
-      const calloutMatch = line.match(/^>\s*\[!(LECTURER|VIGNETTE|LS|ANSWER)\]\s*(.*)$/i);
+      const fenceMatch = line.match(/^(\s*)(`{3,}|~{3,})/);
+      if (fenceMatch) {
+        const fChar = fenceMatch[2][0];
+        const fLen = fenceMatch[2].length;
+        const codeLines = [];
+        i++;
+        while (i < lines.length && !new RegExp(`^\\s*${fChar}{${fLen},}\\s*$`).test(lines[i])) {
+          codeLines.push(lines[i]);
+          i++;
+        }
+        i++;
+        pushPassage(codeLines.join(' '), 'code');
+        continue;
+      }
+
+      const calloutMatch = line.match(/^>\s*\[!(LECTURER|VIGNETTE|LS|ANSWER|IMAGE_PENDING|NEEDS_REVIEW)\]\s*(.*)$/i);
       if (calloutMatch) {
         const title = calloutMatch[2].trim();
         const bodyLines = [];
         i++;
         while (i < lines.length && lines[i].startsWith('>')) {
+          if (/^>\s*\[!(LECTURER|VIGNETTE|LS|ANSWER|IMAGE_PENDING|NEEDS_REVIEW)\]/i.test(lines[i])) break;
           bodyLines.push(lines[i].replace(/^>\s?/, ''));
           i++;
         }
@@ -198,7 +215,7 @@
         continue;
       }
 
-      const hMatch = line.match(/^(#{1,3})\s+(.*)$/);
+      const hMatch = line.match(/^(#{1,4})\s+(.*)$/);
       if (hMatch) {
         const depth = hMatch[1].length;
         const rawTitle = hMatch[2].trim();
@@ -298,7 +315,12 @@
       try {
         const draftKey = `med-atlas-draft:${book.id}:${lesson.id}`;
         let md = localStorage.getItem(draftKey);
+        if (md === null && typeof window !== 'undefined' && window.MedAtlasLessonRegistry?.getLesson) {
+          const localRec = window.MedAtlasLessonRegistry.getLesson(book.id, lesson.id);
+          if (localRec && typeof localRec.markdown === 'string') md = localRec.markdown;
+        }
         if (md === null) {
+          if (!lesson.file || String(lesson.file).startsWith('local://')) return;
           const res = await fetch(lesson.file);
           if (!res.ok) return;
           md = await res.text();

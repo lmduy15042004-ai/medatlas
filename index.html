@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
   <meta name="theme-color" content="#0c0e13" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -10,9 +11,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=18" />
-  <link rel="stylesheet" href="assets/css/smart-bookshelf.css?v=4" />
-  <link rel="stylesheet" href="assets/css/word-editor.css?v=2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=a03g1p1" />
+  <link rel="stylesheet" href="assets/css/smart-bookshelf.css?v=a03b12" />
+  <link rel="stylesheet" href="assets/css/word-editor.css?v=a03b12" />
+  <link rel="stylesheet" href="assets/css/medical-reader.css?v=a03b12" />
+  <link rel="stylesheet" href="assets/css/source-map.css?v=a03g1p1" />
+  <link rel="stylesheet" href="assets/css/question-bank.css?v=a03g1p1" />
+  <link rel="stylesheet" href="assets/css/apple-fluid.css?v=a03g1p1" />
+  <link rel="stylesheet" href="assets/css/lesson-import.css?v=a03g1p1" />
+  <link rel="stylesheet" href="assets/css/lesson-composer.css?v=a03g23p1" />
+  <link rel="stylesheet" href="assets/css/subject-dashboard.css?v=a03g5n1" />
+  <link rel="stylesheet" href="assets/css/bridge-sync.css?v=a03g5" />
   <script>
     (function(){
       var t = localStorage.getItem('med-atlas-theme') || 'day';
@@ -164,32 +173,71 @@
           <p id="spreadSubjectDesc" class="page-subject-desc"></p>
 
           <div class="page-notebook-area">
-            <a id="spreadNotebookBtn" class="btn-notebook" href="#" target="_blank" rel="noopener noreferrer" hidden>
-              Mở NotebookLM của môn ↗
-            </a>
-            <div id="spreadNotebookEmpty" class="notebook-empty" hidden>Chưa liên kết NotebookLM</div>
-            <button id="spreadOcrBtn" class="btn-ocr-trigger" type="button" title="Xử lý PDF scan thành Markdown và chuyển sang NotebookLM">
-              <svg class="btn-ocr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
-                <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
-                <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
-                <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
-                <path d="M7 8h8"/>
-                <path d="M7 12h10"/>
-                <path d="M7 16h6"/>
+            <button id="spreadComposeBtn" class="btn-compose-primary" type="button" title="Tạo yêu cầu soạn bài mới từ NotebookLM của môn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
               </svg>
-              <span>Xử lý tài liệu scan</span>
+              <span>Soạn bài mới</span>
             </button>
+            <div class="sidebar-secondary-row">
+              <a id="spreadNotebookBtn" class="btn-notebook" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                NotebookLM ↗
+              </a>
+              <div id="spreadNotebookEmpty" class="notebook-empty" hidden>Chưa gắn NotebookLM</div>
+              <div class="sidebar-tools-wrap">
+                <button id="spreadToolsBtn" class="btn-tools-trigger" type="button" aria-haspopup="menu" aria-expanded="false" title="Công cụ môn học">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                  <span>Công cụ ▾</span>
+                </button>
+                <div id="spreadToolsMenu" class="sidebar-tools-menu" role="menu" hidden>
+                  <button id="spreadImportBtn" class="btn-import-trigger" type="button" role="menuitem" title="Nhập bài soạn Markdown và bản đồ nguồn (.sources.json)">
+                    <svg class="btn-import-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Nhập bài soạn</span>
+                  </button>
+                  <button id="spreadOcrBtn" class="btn-ocr-trigger" type="button" role="menuitem" title="Xử lý PDF scan thành Markdown và chuyển sang NotebookLM">
+                    <svg class="btn-ocr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg>
+                    <span>Xử lý tài liệu scan</span>
+                  </button>
+                  <div class="tools-menu-sep" role="separator"></div>
+                  <button type="button" class="tools-menu-item" data-tool-act="update-current" role="menuitem">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                    <span>Cập nhật bài đang đọc</span>
+                  </button>
+                  <button type="button" class="tools-menu-item" data-tool-act="requests" role="menuitem">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+                    <span>Yêu cầu soạn bài</span>
+                  </button>
+                  <button type="button" class="tools-menu-item" data-tool-act="import-history" role="menuitem">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                    <span>Lịch sử nhập bài</span>
+                  </button>
+                  <button type="button" class="tools-menu-item" data-tool-act="prompts" role="menuitem">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    <span>Cấu hình soạn bài</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="book-mode-tabs" role="tablist" aria-label="Chế độ xem trong sách">
             <button id="tabBtnLessons" class="book-mode-tab is-active" type="button" role="tab">Bài soạn</button>
+            <button id="tabBtnQuestions" class="book-mode-tab" type="button" role="tab">
+              Vấn đáp <span id="tabQuestionsBadge" class="tab-badge">·</span>
+            </button>
             <button id="tabBtnInquiries" class="book-mode-tab" type="button" role="tab">
               Thắc mắc <span id="tabInquiriesBadge" class="tab-badge">0</span>
             </button>
           </div>
 
           <div id="lessonLeftGroup">
+            <div class="lesson-filter-wrap">
+              <input id="lessonFilterInput" class="lesson-filter-input" type="search" placeholder="Tìm bài soạn..." aria-label="Tìm bài soạn trong môn" />
+            </div>
             <div class="page-section-label">Danh sách bài soạn</div>
             <div id="spreadLessons" class="spread-lessons"></div>
 
@@ -197,6 +245,49 @@
               <div class="page-section-label" style="margin-top:18px;">Mục lục bài này</div>
               <nav id="spreadToc" class="spread-toc" aria-label="Mục lục bài học"></nav>
             </div>
+          </div>
+
+          <div id="questionBankLeftPanel" class="qb-left-panel" hidden>
+            <div class="qb-controls">
+              <div class="qb-search-row">
+                <input id="qbSearchInput" class="qb-search-input" type="search" placeholder="Tìm Q01, từ khóa, đề mục, nguồn..." aria-label="Tìm trong ngân hàng vấn đáp" />
+                <button id="btnQbNewPersonal" class="mini-btn close" type="button" style="white-space:nowrap;">+ Thêm</button>
+              </div>
+              <label class="qb-search-opt">
+                <input id="qbIncludeAnswers" type="checkbox" />
+                <span>Tìm cả trong đáp án (tắt mặc định để tự ôn)</span>
+              </label>
+              <div class="qb-filter-grid">
+                <select id="qbLessonFilter" class="qb-select" aria-label="Lọc theo bài học">
+                  <option value="all">Tất cả bài học</option>
+                </select>
+                <select id="qbOriginFilter" class="qb-select" aria-label="Lọc theo nguồn câu hỏi">
+                  <option value="all">Mọi nguồn câu hỏi</option>
+                  <option value="LECTURER">Giảng viên</option>
+                  <option value="ORAL_EXAM">Vấn đáp / Thi</option>
+                  <option value="TEXTBOOK">Giáo trình</option>
+                  <option value="CLINICAL_REVIEW">Ôn lâm sàng</option>
+                  <option value="PERSONAL">Cá nhân</option>
+                  <option value="AI_APPLICATION">Vận dụng AI</option>
+                  <option value="UNKNOWN">Chưa rõ nguồn</option>
+                </select>
+              </div>
+              <div class="qb-filter-bar">
+                <select id="qbStatusFilter" class="qb-select" style="flex:1;" aria-label="Lọc theo trạng thái học tập">
+                  <option value="all">Mọi trạng thái học</option>
+                  <option value="unreviewed">Chưa ôn</option>
+                  <option value="not_remembered">Chưa nhớ</option>
+                  <option value="needs_review">Cần ôn</option>
+                  <option value="remembered">Đã nhớ</option>
+                  <option value="mastered">Nắm vững</option>
+                </select>
+                <button id="qbPinnedFilter" class="qb-pin-toggle" type="button">Đã ghim</button>
+              </div>
+              <div class="qb-filter-bar">
+                <span id="qbResultCount">0 câu hỏi</span>
+              </div>
+            </div>
+            <div id="qbQuestionList" class="qb-list"></div>
           </div>
 
           <div id="inquiryLeftPanel" class="inquiry-left-panel" hidden>
@@ -222,9 +313,32 @@
           <div class="page-right-bar">
             <div id="spreadLessonMeta" class="page-lesson-meta">Chọn một bài bên trái để đọc</div>
             <div class="page-right-tools">
+              <button id="btnReturnReading" class="mini-btn med-return-btn" type="button" title="Quay lại vị trí đọc trước đó" hidden>← Quay lại</button>
+              <div class="med-cite-mode-wrap">
+                <button id="btnCiteMode" class="mini-btn" type="button" aria-haspopup="menu" aria-expanded="false" title="Chế độ hiển thị trích dẫn nguồn">Nguồn: Tiêu chuẩn ▾</button>
+                <div id="citeModeMenu" class="med-cite-mode-menu" role="menu" hidden>
+                  <button type="button" class="med-cite-mode-opt" data-cite-mode="focused" role="menuitem">Đọc tập trung<small>Ẩn trích dẫn thường, giữ cảnh báo</small></button>
+                  <button type="button" class="med-cite-mode-opt is-active" data-cite-mode="standard" role="menuitem">Tiêu chuẩn<small>Chỉ số nguồn [4] tương tác</small></button>
+                  <button type="button" class="med-cite-mode-opt" data-cite-mode="verify" role="menuitem">Kiểm chứng<small>Hiện chi tiết file, trang &amp; slide</small></button>
+                </div>
+              </div>
               <button id="btnFontDecrease" class="mini-btn" type="button" title="Giảm cỡ chữ">A-</button>
               <button id="btnFontIncrease" class="mini-btn" type="button" title="Tăng cỡ chữ">A+</button>
               <button id="btnEditLesson" class="mini-btn" type="button" title="Sửa bài hoặc chèn ảnh slide">Sửa / Chèn ảnh</button>
+              <div class="med-update-menu-wrap">
+                <button id="btnUpdateLessonMenu" class="mini-btn" type="button" aria-haspopup="menu" aria-expanded="false" title="Tạo yêu cầu cập nhật bài với Gemini">Cập nhật ▾</button>
+                <div id="updateLessonMenu" class="med-update-menu" role="menu" hidden>
+                  <button type="button" class="med-update-opt" data-update-mode="TRANSCRIPT_UPDATE" role="menuitem">Bổ sung lời giảng<small>Transcript mới từ ghi âm</small></button>
+                  <button type="button" class="med-update-opt" data-update-mode="SLIDE_UPDATE" role="menuitem">Bổ sung slide<small>Slide mới hoặc thay đổi</small></button>
+                  <button type="button" class="med-update-opt" data-update-mode="TEXTBOOK_UPDATE" role="menuitem">Bổ sung giáo trình<small>Kiến thức giáo trình còn thiếu</small></button>
+                  <button type="button" class="med-update-opt" data-update-mode="CLINICAL_CASE_UPDATE" role="menuitem">Bổ sung bệnh án<small>Ca lâm sàng &amp; bệnh án mẫu</small></button>
+                  <button type="button" class="med-update-opt" data-update-mode="QUESTION_BANK_UPDATE" role="menuitem">Bổ sung vấn đáp<small>Câu hỏi và đáp án mới</small></button>
+                  <button type="button" class="med-update-opt" data-update-mode="SOURCE_AUDIT" role="menuitem">Kiểm tra lại nguồn<small>Đối chiếu citation &amp; bằng chứng</small></button>
+                  <button type="button" class="med-update-opt" data-update-mode="CUSTOM_SCOPE" role="menuitem">Cập nhật theo yêu cầu riêng<small>Chỉ sửa mục cụ thể bạn chọn</small></button>
+                  <div class="tools-menu-sep" role="separator"></div>
+                  <button type="button" class="med-update-opt" data-update-mode="FULL_REGENERATION" role="menuitem">Soạn lại từ đầu<small>Tạo phiên bản thay thế xem trước diff</small></button>
+                </div>
+              </div>
               <button id="btnBookmarkLesson" class="mini-btn" type="button">Lưu bài</button>
               <button id="btnCloseBook" class="mini-btn close" type="button" aria-label="Đóng sách">Đóng ✕</button>
             </div>
@@ -232,9 +346,11 @@
           <div id="passageBreadcrumbBar" class="passage-breadcrumb-bar" hidden>
             <span id="passageBreadcrumbPath" class="passage-breadcrumb-path"></span>
             <button id="btnReturnToInquiry" class="mini-btn close" type="button" hidden>← Quay lại thắc mắc</button>
+            <button id="btnReturnToQuestionBank" class="mini-btn close" type="button" hidden>← Quay lại Vấn đáp</button>
           </div>
           <div id="spreadEditor" class="spread-editor" hidden></div>
           <div id="spreadContent" class="prose"></div>
+          <div id="questionBankRightPanel" class="qb-right-panel" hidden></div>
           <div id="inquiryRightPanel" class="inquiry-right-panel" hidden></div>
           <div class="page-right-footer">
             <button id="btnCompleteLesson" class="btn-gold" type="button" hidden>Đánh dấu hoàn thành</button>
@@ -357,11 +473,25 @@
     <div id="smartToast" class="smart-toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="assets/js/storage-sync.js?v=6"></script>
-  <script src="assets/js/search-engine.js?v=2"></script>
-  <script src="assets/js/smart-bookshelf.js?v=6"></script>
-  <script type="module" src="assets/js/word-editor.js?v=1"></script>
-  <script src="assets/js/app.js?v=21"></script>
-  <script src="assets/js/ocr-loader.js?v=1" defer></script>
+  <script src="assets/js/storage-sync.js?v=a03b12"></script>
+  <script src="assets/js/search-engine.js?v=a03g1"></script>
+  <script src="assets/js/smart-bookshelf.js?v=a03b12"></script>
+  <script type="module" src="assets/js/word-editor.js?v=a03f2"></script>
+  <script src="assets/js/medical-renderer.js?v=a03f"></script>
+  <script src="assets/js/source-map-ui.js?v=a03g1"></script>
+  <script src="assets/js/question-bank-engine.js?v=a03g1"></script>
+  <script src="assets/js/question-bank-ui.js?v=a03f"></script>
+  <script src="assets/js/lesson-registry.js?v=a03g1"></script>
+  <script src="assets/js/lesson-import-engine.js?v=a03g1"></script>
+  <script src="assets/js/lesson-import-ui.js?v=a03g1"></script>
+  <script src="assets/js/lesson-composer-engine.js?v=a03g23"></script>
+  <script src="assets/js/lesson-composer-ui.js?v=a03g4d2"></script>
+  <script src="assets/js/local-bridge-client.js?v=a03g4"></script>
+  <script src="assets/js/local-bridge-ui.js?v=a03g4"></script>
+  <script src="assets/js/github-sync-engine.js?v=a03g5"></script>
+  <script src="assets/js/github-sync-ui.js?v=a03g5"></script>
+  <script src="assets/js/subject-dashboard.js?v=a03g5n1"></script>
+  <script src="assets/js/app.js?v=a03g4d2"></script>
+  <script src="assets/js/ocr-loader.js?v=a03b12" defer></script>
 </body>
 </html>

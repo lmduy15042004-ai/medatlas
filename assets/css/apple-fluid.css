@@ -1,0 +1,408 @@
+/* ==========================================================================
+   Med Atlas Hub — Apple Fluid Design & Motion Polish Layer
+   Based on Apple WWDC Designing Fluid Interfaces + Emil Kowalski's philosophy:
+   - Composite-only properties (transform, opacity) — zero layout thrashing
+   - Trigger-anchored popovers & symmetric iOS drawer curves (--ease-drawer)
+   - Instant pointer-down response + hover gated to fine pointers
+   - Subtle translucent paper chrome (blur <= 16px for Safari 120Hz)
+   - Optical typography (size-specific tracking + tabular-nums)
+   - Full 3-signal accessibility: reduced-motion, reduced-transparency, more-contrast
+   - High-frequency actions (tabs, shortcuts) intentionally stay instant (no motion)
+   ========================================================================== */
+
+:root {
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --apple-press-scale: 0.97;
+  --apple-press-dur: 100ms;
+  --apple-pop-dur: 180ms;
+  --apple-sheet-dur: 320ms;
+}
+
+/* ---------- 1. Response: Instant Pointer-Down Feedback & Tap Latency ---------- */
+button,
+a,
+.qb-list-item,
+.qb-section-chip,
+.qb-assess-btn,
+.qb-btn-primary,
+.med-pop-btn,
+.ctx-jump-btn,
+.ctx-back-btn,
+.ctx-picker-trigger,
+.mini-btn,
+.topbar-pill,
+.enter-shelf-btn,
+.bm-item {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.qb-btn-primary,
+.qb-assess-btn,
+.qb-section-chip,
+.qb-list-item,
+.qb-pin-toggle,
+.med-pop-btn,
+.ctx-jump-btn,
+.ctx-back-btn,
+.ctx-picker-trigger,
+.bm-item {
+  transition:
+    transform var(--apple-press-dur) var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.qb-btn-primary:active,
+.qb-assess-btn:active,
+.qb-section-chip:active,
+.qb-pin-toggle:active,
+.med-pop-btn:active,
+.ctx-jump-btn:active,
+.ctx-back-btn:active,
+.ctx-picker-trigger:active,
+.mini-btn:active,
+.topbar-pill:active,
+.enter-shelf-btn:active {
+  transform: scale(var(--apple-press-scale));
+}
+
+.qb-list-item:active,
+.bm-item:active {
+  transform: scale(0.988);
+}
+
+/* Gate hover affordances strictly to fine pointer devices (prevents sticky hover on iPad/iPhone) */
+@media (hover: hover) and (pointer: fine) {
+  .bm-item:hover {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(230, 198, 132, 0.42);
+  }
+  .qb-btn-primary:hover {
+    transform: translateY(-0.5px);
+  }
+  .qb-section-chip:hover {
+    transform: translateY(-0.5px);
+  }
+}
+
+/* ---------- 2. Spatial Consistency: Trigger-Anchored Popovers & Menus ---------- */
+.med-cite-popover {
+  transform-origin: var(--pop-origin, top left);
+  transition:
+    opacity var(--apple-pop-dur) var(--ease-out),
+    transform var(--apple-pop-dur) var(--ease-out);
+}
+
+@starting-style {
+  .med-cite-popover:not([hidden]) {
+    opacity: 0;
+    transform: scale(0.95) translateY(4px);
+  }
+}
+
+/* Mobile Bottom Sheet — iOS drawer curve, symmetric bottom entrance */
+.med-cite-popover.is-mobile-sheet {
+  transform-origin: bottom center;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform var(--apple-sheet-dur) var(--ease-drawer);
+}
+
+@starting-style {
+  .med-cite-popover.is-mobile-sheet:not([hidden]) {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.med-pop-backdrop,
+.drawer-backdrop,
+.smart-modal-backdrop {
+  transition: opacity 220ms var(--ease-out);
+}
+
+@starting-style {
+  .med-pop-backdrop:not([hidden]),
+  .drawer-backdrop:not([hidden]),
+  .smart-modal-backdrop:not([hidden]) {
+    opacity: 0;
+  }
+}
+
+/* Dropdown menus anchored to their trigger */
+.med-cite-mode-menu {
+  transform-origin: top right;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+@starting-style {
+  .med-cite-mode-menu:not([hidden]) {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+
+.ctx-picker-menu {
+  transform-origin: top center;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+@starting-style {
+  .ctx-picker-menu:not([hidden]) {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+}
+
+.med-pop-menu {
+  transform-origin: bottom right;
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+@starting-style {
+  .med-pop-menu:not([hidden]) {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+}
+
+/* Right Side Drawers (Saved Lessons / Global Inquiries) — iOS drawer curve */
+.bm-drawer {
+  transition:
+    transform var(--apple-sheet-dur) var(--ease-drawer),
+    opacity 220ms var(--ease-out);
+}
+
+@starting-style {
+  .bm-drawer:not([hidden]) {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Centered Modal (Sync & Settings / Import Workspace) — subtle scale from 0.96, never scale(0) */
+.smart-modal,
+.imp-modal {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+@starting-style {
+  .smart-modal:not([hidden]),
+  .imp-modal:not([hidden]) {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+}
+
+@media (max-width: 768px) {
+  .imp-modal {
+    transition:
+      opacity 220ms var(--ease-out),
+      transform var(--apple-sheet-dur) var(--ease-drawer);
+  }
+  @starting-style {
+    .imp-modal:not([hidden]) {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+  }
+}
+
+.imp-backdrop {
+  transition: opacity 220ms var(--ease-out);
+}
+
+@starting-style {
+  .imp-backdrop:not([hidden]) {
+    opacity: 0;
+  }
+}
+
+/* Question Bank Active Recall Answer Reveal — bridges sudden layout appearance */
+.qb-answer-box {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+@starting-style {
+  .qb-answer-box:not([hidden]) {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- 3. Translucent Paper Chrome & Depth (blur <= 16px for Safari) ---------- */
+.topbar {
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+}
+
+.page-right-bar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: rgba(250, 246, 236, 0.9);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border-bottom: 1px solid rgba(95, 88, 77, 0.14);
+}
+
+.med-cite-popover {
+  background: rgba(254, 252, 247, 0.94);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    0 12px 34px rgba(38, 30, 22, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.bm-drawer {
+  background: rgba(23, 26, 34, 0.9);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+/* Smooth momentum scrolling & contained overscroll in panes */
+.book-page-left,
+.book-page-right,
+.qb-list,
+.ctx-tab-body,
+.bm-drawer,
+.inq-list {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* ---------- 4. Optical Typography (Size-Specific Tracking & Tabular Nums) ---------- */
+.hero-title,
+.page-subject-title,
+.prose h1,
+.prose h2,
+.prose h3,
+.qb-question-body {
+  font-optical-sizing: auto;
+}
+
+.hero-title {
+  letter-spacing: -0.022em;
+}
+
+.page-subject-title,
+.prose h1 {
+  letter-spacing: -0.018em;
+}
+
+.prose h2 {
+  letter-spacing: -0.012em;
+}
+
+.prose h3 {
+  letter-spacing: -0.006em;
+}
+
+.tab-badge,
+.ctx-pill,
+.ctx-count,
+.qb-qid-badge,
+#qbResultCount,
+#bookmarkCount,
+#globalInquiriesCount {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 5. Three-Signal Accessibility (WWDC Apple Design §14) ---------- */
+
+/* Signal A: Reduced Motion — gentler opacity cross-fades, drop transforms */
+@media (prefers-reduced-motion: reduce) {
+  .med-cite-popover,
+  .med-cite-popover.is-mobile-sheet,
+  .med-cite-mode-menu,
+  .ctx-picker-menu,
+  .med-pop-menu,
+  .bm-drawer,
+  .smart-modal,
+  .imp-modal,
+  .qb-answer-box {
+    transition: opacity 160ms ease !important;
+  }
+
+  @starting-style {
+    .med-cite-popover:not([hidden]),
+    .med-cite-popover.is-mobile-sheet:not([hidden]),
+    .med-cite-mode-menu:not([hidden]),
+    .ctx-picker-menu:not([hidden]),
+    .med-pop-menu:not([hidden]),
+    .bm-drawer:not([hidden]),
+    .qb-answer-box:not([hidden]) {
+      opacity: 0;
+      transform: none;
+    }
+    .smart-modal:not([hidden]),
+    .imp-modal:not([hidden]) {
+      opacity: 0;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .btn-import-trigger:active,
+  .btn-ocr-trigger:active,
+  .ctx-back-btn:active,
+  .qb-btn-primary:active,
+  .qb-assess-btn:active,
+  .qb-section-chip:active,
+  .qb-list-item:active,
+  .med-pop-btn:active,
+  .ctx-jump-btn:active,
+  .mini-btn:active,
+  .topbar-pill:active,
+  .enter-shelf-btn:active,
+  .bm-item:active {
+    transform: none !important;
+  }
+}
+
+/* Signal B: Reduced Transparency — solid opaque surfaces, drop backdrop-filter */
+@media (prefers-reduced-transparency: reduce) {
+  .topbar,
+  .page-right-bar,
+  .med-cite-popover,
+  .bm-drawer,
+  .smart-modal-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .page-right-bar {
+    background: var(--paper, #faf6ec);
+  }
+  .med-cite-popover {
+    background: var(--reader-paper, #fefcf7);
+  }
+  .bm-drawer {
+    background: #171a22;
+  }
+}
+
+/* Signal C: Increased Contrast — crisp high-contrast borders */
+@media (prefers-contrast: more) {
+  .med-cite-popover,
+  .bm-drawer,
+  .qb-list-item,
+  .qb-answer-box,
+  .qb-section-chip,
+  .qb-assess-btn,
+  .med-pop-btn {
+    border-width: 1.5px;
+    border-color: currentColor;
+  }
+}

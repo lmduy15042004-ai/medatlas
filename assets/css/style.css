@@ -2378,28 +2378,38 @@ html, body {
   }
 }
 
-/* Secondary OCR trigger right below NotebookLM button */
+/* Secondary OCR trigger right below NotebookLM button — unified full-width Apple editorial control */
 .btn-ocr-trigger {
+  width: 100%;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  margin-top: 8px;
-  padding: 7px 12px;
-  border-radius: 7px;
+  margin-top: 7px;
+  padding: 8px 12px;
+  border-radius: 8px;
   border: 1px solid rgba(95, 88, 77, 0.28);
-  background: rgba(255, 253, 248, 0.62);
-  color: var(--ink, #24221e);
-  font-family: inherit;
-  font-size: 0.81rem;
+  background: rgba(255, 253, 248, 0.78);
+  color: #24221e;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: -0.005em;
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--apple-press-dur, 100ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    border-color 150ms ease,
+    background-color 150ms ease;
 }
-.btn-ocr-trigger:hover {
-  border-color: var(--brass, #b88c44);
-  background: rgba(184, 140, 68, 0.12);
+@media (hover: hover) and (pointer: fine) {
+  .btn-ocr-trigger:hover {
+    border-color: var(--brass, #b88c44);
+    background: rgba(184, 140, 68, 0.13);
+  }
 }
-.btn-ocr-trigger:active { transform: scale(0.98); }
+.btn-ocr-trigger:active { transform: scale(var(--apple-press-scale, 0.97)); }
 .btn-ocr-icon {
   width: 15px;
   height: 15px;

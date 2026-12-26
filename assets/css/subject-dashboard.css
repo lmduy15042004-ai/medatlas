@@ -1,0 +1,867 @@
+/* ==========================================================================
+   Med Atlas Hub — Notion-Style Subject Dashboard (Layer 1)
+   - Full-width single-column workspace when in Subject Dashboard mode
+     (sidebar controls moved to top Notion header + database view tabs)
+   - Gallery View of square/rounded lesson cards with optional custom
+     background cover images per lesson & per subject
+   - Emil UI Engineering: tabular-nums, min-width:0, no transition:all,
+     prefers-reduced-motion, hover gated to fine pointers
+   ========================================================================== */
+
+/* Full-width Notion workspace when Layer 1 Dashboard is active */
+.open-book-spread.is-notion-dashboard {
+  grid-template-columns: 1fr !important;
+}
+
+.open-book-spread.is-notion-dashboard > .book-page-left,
+.open-book-spread.is-notion-dashboard > .book-gutter {
+  display: none !important;
+}
+
+.open-book-spread.is-notion-dashboard > .book-page-right,
+.book-page-right.is-dashboard-mode {
+  padding: 0 !important;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.subject-dash {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  color: var(--ink, #24221e);
+}
+
+/* ── Notion Top Cover Banner ── */
+.notion-cover {
+  position: relative;
+  height: 122px;
+  width: 100%;
+  flex-shrink: 0;
+  background:
+    radial-gradient(circle at 18% 35%, rgba(55, 108, 98, 0.22), transparent 55%),
+    radial-gradient(circle at 82% 28%, rgba(184, 140, 68, 0.2), transparent 52%),
+    linear-gradient(135deg, #e7e2d3 0%, #dcd7c5 52%, #ced6cd 100%);
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid rgba(95, 88, 77, 0.14);
+}
+
+.notion-cover.has-custom-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 18, 15, 0.22) 0%, rgba(20, 18, 15, 0.04) 55%, rgba(20, 18, 15, 0.18) 100%);
+  pointer-events: none;
+}
+
+.notion-cover-controls {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notion-cover-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 253, 248, 0.45);
+  background: rgba(36, 34, 30, 0.56);
+  color: #faf6ec;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0.85;
+  transition: opacity 140ms ease, background-color 140ms ease, transform 100ms ease;
+}
+
+.notion-cover-btn--close {
+  background: rgba(36, 34, 30, 0.74);
+  font-weight: 600;
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notion-cover-btn:hover {
+    opacity: 1;
+    background: rgba(36, 34, 30, 0.82);
+  }
+}
+
+.notion-cover-btn:active {
+  transform: scale(0.97);
+}
+
+/* ── Main Centered Notion Container ── */
+.notion-body {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 30px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+}
+
+/* ── Top Header Block (Moved from Left Sidebar) ── */
+.notion-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notion-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.notion-header-main {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.notion-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.subject-dash-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c541a;
+}
+
+.notion-stat-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(55, 108, 98, 0.1);
+  color: #24524a;
+}
+
+.notion-stat-chip--muted {
+  background: rgba(95, 88, 77, 0.1);
+  color: var(--ink-muted, #5f584d);
+}
+
+.subject-dash-title {
+  margin: 0;
+  font-family: 'Lora', serif;
+  font-size: 1.82rem;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink, #24221e);
+}
+
+/* Quote-style description bar inspired by Notion dashboard */
+.notion-quote-desc {
+  margin: 10px 0 0;
+  padding: 4px 0 4px 12px;
+  border-left: 3px solid rgba(55, 108, 98, 0.45);
+  font-size: 0.85rem;
+  color: var(--ink-muted, #5f584d);
+  line-height: 1.48;
+}
+
+/* Action buttons moved from sidebar to top-right */
+.notion-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+
+.btn-dash-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #2b5950;
+  background: #376c62;
+  color: #fefcf7;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform var(--apple-press-dur, 100ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.btn-dash-add svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-dash-add:hover {
+    background: #2c574f;
+    border-color: #21443d;
+  }
+}
+
+.btn-dash-add:active {
+  transform: scale(var(--apple-press-scale, 0.97));
+}
+
+.notion-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(95, 88, 77, 0.24);
+  background: rgba(255, 253, 248, 0.88);
+  color: var(--ink, #24221e);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.notion-action-btn--nb {
+  color: #1f4f82;
+  border-color: rgba(31, 79, 130, 0.28);
+  background: rgba(235, 244, 255, 0.6);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notion-action-btn:hover {
+    background: #ffffff;
+    border-color: rgba(55, 108, 98, 0.45);
+  }
+}
+
+.notion-action-btn:active {
+  transform: scale(0.97);
+}
+
+.notion-tools-wrap {
+  position: relative;
+}
+
+.notion-tools-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  min-width: 215px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(95, 88, 77, 0.22);
+  background: var(--paper, #faf6ec);
+  box-shadow: 0 12px 30px rgba(28, 25, 20, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notion-tools-menu[hidden] {
+  display: none !important;
+}
+
+.notion-tools-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink, #24221e);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notion-tools-item:hover {
+    background: rgba(55, 108, 98, 0.1);
+  }
+}
+
+.notion-tools-sep {
+  height: 1px;
+  background: rgba(95, 88, 77, 0.16);
+  margin: 4px 6px;
+}
+
+/* ── Notion Database View Bar (Tabs + Filters + Search) ── */
+.notion-view-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(95, 88, 77, 0.18);
+  padding-bottom: 8px;
+}
+
+.notion-view-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.notion-view-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-muted, #5f584d);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.notion-view-tab svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.78;
+}
+
+.notion-view-tab.is-active {
+  color: var(--ink, #24221e);
+}
+
+.notion-view-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -9px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink, #24221e);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notion-view-tab:hover {
+    background: rgba(36, 34, 30, 0.06);
+    color: var(--ink, #24221e);
+  }
+}
+
+.notion-tab-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(95, 88, 77, 0.12);
+  color: var(--ink-muted, #5f584d);
+}
+
+.notion-view-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dash-filter-pills {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgba(36, 34, 30, 0.06);
+  gap: 2px;
+}
+
+.dash-filter-btn {
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-muted, #5f584d);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-filter-btn.is-active {
+  background: var(--paper, #faf6ec);
+  color: var(--ink, #24221e);
+  box-shadow: 0 1px 2px rgba(36, 34, 30, 0.1);
+}
+
+.dash-search-input {
+  width: 210px;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(95, 88, 77, 0.22);
+  background: rgba(255, 253, 248, 0.85);
+  color: var(--ink, #24221e);
+  font-family: inherit;
+  font-size: 0.79rem;
+}
+
+/* ── Notion Gallery Grid (Square/Tile Cards) ── */
+.notion-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 16px;
+}
+
+.notion-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid rgba(95, 88, 77, 0.18);
+  background: rgba(255, 253, 248, 0.94);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  touch-action: manipulation;
+  box-shadow: 0 1px 3px rgba(36, 34, 30, 0.05);
+  transition:
+    transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    box-shadow 160ms ease,
+    border-color 150ms ease;
+}
+
+.notion-card.is-locked {
+  border-style: dashed;
+  background: rgba(246, 240, 226, 0.74);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notion-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(36, 34, 30, 0.1);
+    border-color: rgba(55, 108, 98, 0.45);
+  }
+  .notion-card.is-locked:hover {
+    border-color: rgba(124, 84, 26, 0.45);
+  }
+}
+
+.notion-card:active {
+  transform: scale(0.985);
+}
+
+/* Card Cover Image Area */
+.notion-card-cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid rgba(95, 88, 77, 0.12);
+  overflow: hidden;
+}
+
+/* Curated subtle warm paper/botanical fallback palettes when no custom image is set */
+.notion-card-cover.tone-0 {
+  background-image: linear-gradient(135deg, #e5ebe4 0%, #d4e0d4 100%);
+}
+.notion-card-cover.tone-1 {
+  background-image: linear-gradient(135deg, #efe7d8 0%, #e4d6be 100%);
+}
+.notion-card-cover.tone-2 {
+  background-image: linear-gradient(135deg, #e3e8ee 0%, #d2dce7 100%);
+}
+.notion-card-cover.tone-3 {
+  background-image: linear-gradient(135deg, #eee4df 0%, #e1d0c8 100%);
+}
+.notion-card-cover.tone-4 {
+  background-image: linear-gradient(135deg, #e7e5ec 0%, #d8d4e2 100%);
+}
+.notion-card-cover.tone-5 {
+  background-image: linear-gradient(135deg, #e9ece2 0%, #d8dfcc 100%);
+}
+
+.notion-card.is-locked .notion-card-cover:not(.has-custom-img) {
+  filter: saturate(0.45) opacity(0.82);
+}
+
+.notion-card-cover.has-custom-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 15, 13, 0.16) 0%, rgba(16, 15, 13, 0) 45%, rgba(16, 15, 13, 0.18) 100%);
+  pointer-events: none;
+}
+
+.notion-card-watermark {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  font-family: 'Lora', serif;
+  font-size: 2.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: rgba(36, 34, 30, 0.1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.notion-card-idx {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 253, 248, 0.86);
+  color: var(--ink, #24221e);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(4px);
+}
+
+.notion-card-cover-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 253, 248, 0.45);
+  background: rgba(36, 34, 30, 0.62);
+  color: #faf6ec;
+  font-family: inherit;
+  font-size: 0.69rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notion-card:hover .notion-card-cover-btn,
+  .notion-card:focus-within .notion-card-cover-btn {
+    opacity: 1;
+  }
+  .notion-card-cover-btn:hover {
+    background: rgba(36, 34, 30, 0.88);
+  }
+}
+
+@media (hover: none) {
+  .notion-card-cover-btn {
+    opacity: 0.88;
+  }
+}
+
+/* Card Body */
+.notion-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 13px 13px;
+  flex: 1;
+  min-width: 0;
+}
+
+.notion-card-title {
+  margin: 0;
+  font-size: 0.87rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink, #24221e);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.notion-card.is-locked .notion-card-title {
+  color: rgba(36, 34, 30, 0.72);
+}
+
+.notion-card-lecturer {
+  font-size: 0.73rem;
+  color: var(--ink-muted, #5f584d);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notion-card-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.dash-lock-ico {
+  width: 11px;
+  height: 11px;
+  vertical-align: -1px;
+  margin-right: 2px;
+}
+
+.dash-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.69rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.dash-badge--ready {
+  background: rgba(55, 108, 98, 0.12);
+  color: #1f4b43;
+}
+
+.dash-badge--done {
+  background: rgba(12, 113, 82, 0.14);
+  color: #0c7152;
+}
+
+.dash-badge--locked {
+  background: rgba(95, 88, 77, 0.11);
+  color: var(--ink-muted, #5f584d);
+}
+
+.dash-empty {
+  grid-column: 1 / -1;
+  padding: 28px 16px;
+  text-align: center;
+  border: 1px dashed rgba(95, 88, 77, 0.28);
+  border-radius: 10px;
+  color: var(--ink-muted, #5f584d);
+  font-size: 0.85rem;
+}
+
+/* Sidebar locked lesson item (when in Layer 2 Reader mode) */
+.lesson-btn.is-locked {
+  opacity: 0.56;
+  border-style: dashed;
+  background: rgba(242, 234, 215, 0.45);
+}
+
+.lesson-lock-tag {
+  font-size: 0.72rem;
+  color: var(--ink-muted, #5f584d);
+  flex-shrink: 0;
+}
+
+/* ── Cover Image Picker Modal ── */
+.notion-cover-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(18, 16, 13, 0.45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.notion-cover-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.notion-cover-modal {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 14px;
+  border: 1px solid rgba(95, 88, 77, 0.22);
+  background: var(--paper, #faf6ec);
+  color: var(--ink, #24221e);
+  padding: 18px 20px;
+  box-shadow: 0 18px 42px rgba(18, 16, 13, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.notion-cover-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notion-cover-modal-head h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.notion-cover-modal-sub {
+  margin: -6px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted, #5f584d);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notion-cover-preview {
+  height: 112px;
+  border-radius: 9px;
+  border: 1px dashed rgba(95, 88, 77, 0.28);
+  background: rgba(95, 88, 77, 0.06);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  color: var(--ink-muted, #5f584d);
+}
+
+.notion-cover-upload-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.notion-cover-url-row {
+  display: flex;
+  gap: 6px;
+}
+
+.notion-cover-url-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(95, 88, 77, 0.26);
+  background: #fffdf9;
+  color: var(--ink, #24221e);
+  font-family: inherit;
+  font-size: 0.8rem;
+}
+
+/* ── Dark Mode Support ── */
+[data-theme="night"] .notion-cover:not(.has-custom-img) {
+  background:
+    radial-gradient(circle at 18% 35%, rgba(69, 138, 125, 0.26), transparent 55%),
+    radial-gradient(circle at 82% 28%, rgba(184, 140, 68, 0.18), transparent 52%),
+    linear-gradient(135deg, #1d222b 0%, #171b22 52%, #192422 100%);
+}
+
+[data-theme="night"] .notion-card {
+  background: rgba(29, 34, 43, 0.92);
+  border-color: rgba(230, 198, 132, 0.16);
+}
+
+[data-theme="night"] .notion-card.is-locked {
+  background: rgba(24, 28, 36, 0.65);
+}
+
+[data-theme="night"] .notion-card-title,
+[data-theme="night"] .subject-dash-title {
+  color: #f4eee1;
+}
+
+[data-theme="night"] .notion-card.is-locked .notion-card-title {
+  color: rgba(244, 238, 225, 0.65);
+}
+
+[data-theme="night"] .notion-action-btn,
+[data-theme="night"] .dash-search-input,
+[data-theme="night"] .notion-tools-menu,
+[data-theme="night"] .notion-cover-modal {
+  background: #1b2029;
+  color: #f4eee1;
+  border-color: rgba(230, 198, 132, 0.2);
+}
+
+[data-theme="night"] .notion-tools-item {
+  color: #f4eee1;
+}
+
+[data-theme="night"] .notion-card-idx {
+  background: rgba(24, 28, 36, 0.82);
+  color: #f4eee1;
+}
+
+[data-theme="night"] .notion-view-tab.is-active {
+  color: #f4eee1;
+}
+
+[data-theme="night"] .notion-view-tab.is-active::after {
+  background: #e6c684;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .notion-cover {
+    height: 92px;
+  }
+  .notion-body {
+    padding: 16px 16px 26px;
+  }
+  .subject-dash-title {
+    font-size: 1.45rem;
+  }
+  .notion-gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 12px;
+  }
+  .dash-search-input {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-dash-add,
+  .notion-card,
+  .notion-action-btn,
+  .notion-cover-btn {
+    transition: opacity 160ms ease !important;
+    transform: none !important;
+  }
+}

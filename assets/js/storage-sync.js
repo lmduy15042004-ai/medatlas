@@ -265,7 +265,7 @@
       return entry;
     }
 
-    saveLessonDraft(bookId, lessonId, content) {
+    saveLessonDraft(bookId, lessonId, content, meta = {}) {
       if (!bookId || !lessonId) return null;
       const key = `${bookId}:${lessonId}`;
       if (!this.data.lessonDrafts || typeof this.data.lessonDrafts !== 'object') {
@@ -273,6 +273,7 @@
       }
       this.data.lessonDrafts[key] = {
         content: String(content || ''),
+        baseHash: meta.baseHash || this.data.lessonDrafts[key]?.baseHash || null,
         updatedAt: nowIso(),
       };
       this._save(true);

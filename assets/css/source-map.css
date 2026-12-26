@@ -1,0 +1,1068 @@
+/* ==========================================================================
+   Med Atlas Hub — Contextual Sidebar, Academic Citations & Source Map (A03-B.1)
+   Editorial paper aesthetic · thin borders · serif prose + sans navigation
+   Zero gradients · zero glassmorphism · prefers-reduced-motion compliant
+   ========================================================================== */
+
+/* ---------- 1. Contextual Sidebar State B (Lesson Reading) ---------- */
+.book-page-left.is-lesson-reading {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: 14px;
+  padding-bottom: 12px;
+}
+
+.book-page-left.is-lesson-reading > .page-top-meta,
+.book-page-left.is-lesson-reading > .page-subject-title,
+.book-page-left.is-lesson-reading > .page-subject-desc,
+.book-page-left.is-lesson-reading #lessonLeftGroup > .page-section-label,
+.book-page-left.is-lesson-reading #lessonLeftGroup > .spread-lessons,
+.book-page-left.is-lesson-reading #spreadTocWrap {
+  display: none !important;
+}
+
+.book-page-left.is-lesson-reading #lessonLeftGroup {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.ctx-lesson-header {
+  flex: 0 0 auto;
+  margin-bottom: 10px;
+}
+
+.ctx-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+.ctx-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--reader-heading, #79501F);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  line-height: 1.2;
+  padding: 4px 6px 4px 3px;
+  margin-left: -3px;
+  cursor: pointer;
+}
+.ctx-back-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ctx-back-btn:hover {
+    background: rgba(121, 80, 31, 0.09);
+    border-color: rgba(121, 80, 31, 0.16);
+    text-decoration: none;
+  }
+}
+
+.ctx-subject-compact {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--reader-muted, #716B60);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 auto;
+  text-align: right;
+}
+
+.ctx-lesson-picker {
+  position: relative;
+}
+
+.ctx-picker-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--reader-border, #DED7C9);
+  border-radius: 6px;
+  background: var(--reader-paper, #FEFCF7);
+  color: var(--reader-text, #292722);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.ctx-picker-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ctx-picker-chev {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  color: var(--reader-muted, #716B60);
+  flex: 0 0 auto;
+}
+
+.ctx-picker-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  background: var(--reader-paper, #FEFCF7);
+  border: 1px solid var(--reader-border, #DED7C9);
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(41, 39, 34, 0.14);
+  padding: 6px;
+}
+
+.ctx-picker-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid var(--reader-border, #DED7C9);
+  border-radius: 5px;
+  font-size: 0.78rem;
+  background: #fffdf8;
+  color: var(--reader-text, #292722);
+  margin-bottom: 6px;
+}
+
+.ctx-picker-options {
+  max-height: 210px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ctx-picker-opt {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--reader-text, #292722);
+  cursor: pointer;
+}
+.ctx-picker-opt:hover { background: rgba(121, 80, 31, 0.08); }
+.ctx-picker-opt.is-current {
+  background: rgba(55, 108, 98, 0.11);
+  color: var(--reader-lecturer, #376C62);
+  font-weight: 700;
+}
+
+.ctx-picker-footer {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px 8px 3px;
+  border: none;
+  border-top: 1px solid var(--reader-border, #DED7C9);
+  background: transparent;
+  color: var(--reader-muted, #716B60);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.ctx-picker-footer:hover { color: var(--reader-heading, #79501F); }
+
+/* ---------- 2. Contextual Navigation Shell & Subtabs ---------- */
+.ctx-nav-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 6px;
+}
+
+.ctx-subtabs {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--reader-border, #DED7C9);
+  border-radius: 6px;
+  background: rgba(222, 215, 201, 0.28);
+  margin-bottom: 8px;
+}
+
+.ctx-subtab {
+  border: none;
+  background: transparent;
+  color: var(--reader-muted, #716B60);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ctx-subtab.is-active {
+  background: var(--reader-paper, #FEFCF7);
+  color: var(--reader-heading, #79501F);
+  box-shadow: 0 1px 2px rgba(41, 39, 34, 0.08);
+}
+
+.ctx-count {
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+.ctx-tab-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ctx-toc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 2px 7px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(222, 215, 201, 0.7);
+}
+.ctx-mini-link {
+  border: none;
+  background: transparent;
+  color: var(--reader-muted, #716B60);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 2px 3px;
+  cursor: pointer;
+}
+.ctx-mini-link:hover { color: var(--reader-heading, #79501F); }
+
+/* TOC item with non-shifting priority icon */
+#ctxTocMount .toc-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+}
+.toc-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.toc-ind {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  display: inline-flex;
+  opacity: 0.85;
+}
+.toc-ind svg { width: 100%; height: 100%; }
+.toc-ind--warn { color: var(--reader-review, #A34F42); }
+.toc-ind--img { color: var(--reader-image, #96723D); }
+.toc-ind--tr { color: var(--reader-lecturer, #376C62); }
+
+/* Secondary collapsible tools footer (NotebookLM + OCR) */
+.ctx-aux-tools {
+  flex: 0 0 auto;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--reader-border, #DED7C9);
+}
+.ctx-aux-summary {
+  list-style: none;
+  cursor: pointer;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--reader-muted, #716B60);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 2px;
+}
+.ctx-aux-summary::-webkit-details-marker { display: none; }
+.ctx-aux-summary::after {
+  content: '▸';
+  font-size: 0.72rem;
+}
+.ctx-aux-tools[open] > .ctx-aux-summary::after { content: '▾'; }
+.ctx-aux-body { padding-top: 6px; }
+.ctx-aux-body .page-notebook-area { margin: 0; }
+
+/* ---------- 3. Bidirectional Source Map & Quick Reference ---------- */
+.ctx-src-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.ctx-seg-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.ctx-seg-btn {
+  border: 1px solid var(--reader-border, #DED7C9);
+  background: transparent;
+  color: var(--reader-muted, #716B60);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.ctx-seg-btn.is-active {
+  background: rgba(55, 108, 98, 0.11);
+  border-color: rgba(55, 108, 98, 0.45);
+  color: var(--reader-lecturer, #376C62);
+}
+
+.ctx-src-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid var(--reader-border, #DED7C9);
+  border-radius: 5px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.76rem;
+  background: var(--reader-paper, #FEFCF7);
+  color: var(--reader-text, #292722);
+}
+
+.ctx-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ctx-filter-chip {
+  border: 1px solid var(--reader-border, #DED7C9);
+  background: transparent;
+  color: var(--reader-muted, #716B60);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.69rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ctx-filter-chip.is-active {
+  background: var(--reader-heading, #79501F);
+  border-color: var(--reader-heading, #79501F);
+  color: #fffdf8;
+}
+
+.ctx-src-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.72rem;
+  color: var(--reader-muted, #716B60);
+  padding: 4px 2px 7px;
+  border-bottom: 1px solid rgba(222, 215, 201, 0.7);
+  margin-bottom: 6px;
+}
+
+.ctx-src-group,
+.ctx-ref-group {
+  margin-bottom: 6px;
+}
+.ctx-src-group-head {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--reader-heading, #79501F);
+  padding: 4px 2px;
+}
+.ctx-src-group-head::-webkit-details-marker { display: none; }
+
+.ctx-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(121, 80, 31, 0.1);
+  color: var(--reader-heading, #79501F);
+}
+
+.ctx-doc-card {
+  border: 1px solid rgba(222, 215, 201, 0.85);
+  border-radius: 5px;
+  background: var(--reader-paper, #FEFCF7);
+  margin-bottom: 5px;
+}
+.ctx-doc-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 6px 8px;
+}
+.ctx-doc-summary::-webkit-details-marker { display: none; }
+.ctx-doc-icon {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: var(--reader-muted, #716B60);
+  flex: 0 0 auto;
+}
+.ctx-doc-info { min-width: 0; flex: 1; }
+.ctx-doc-title {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--reader-text, #292722);
+  line-height: 1.32;
+}
+.ctx-doc-meta {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.69rem;
+  color: var(--reader-muted, #716B60);
+  margin-top: 2px;
+}
+.ctx-warn-txt { color: var(--reader-review, #A34F42); font-weight: 600; }
+
+.ctx-sid-tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(55, 108, 98, 0.12);
+  color: var(--reader-lecturer, #376C62);
+}
+
+.ctx-doc-body {
+  padding: 6px 8px 8px;
+  border-top: 1px solid rgba(222, 215, 201, 0.7);
+}
+.ctx-doc-file {
+  font-size: 0.7rem;
+  color: var(--reader-muted, #716B60);
+  margin-bottom: 6px;
+  word-break: break-all;
+}
+
+.ctx-sec-branch { margin-bottom: 4px; }
+.ctx-sec-branch-head {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--reader-text, #292722);
+  padding: 3px 0;
+}
+.ctx-sec-branch-head::-webkit-details-marker { display: none; }
+
+.ctx-occ-item {
+  border-left: 2px solid var(--reader-border, #DED7C9);
+  padding: 4px 0 4px 8px;
+  margin: 4px 0;
+}
+.ctx-occ-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.ctx-occ-loc {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--reader-lecturer, #376C62);
+}
+.ctx-occ-excerpt {
+  font-size: 0.71rem;
+  color: var(--reader-muted, #716B60);
+  line-height: 1.38;
+  margin-top: 2px;
+}
+
+.ctx-jump-btn {
+  border: 1px solid rgba(121, 80, 31, 0.3);
+  background: transparent;
+  color: var(--reader-heading, #79501F);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ctx-jump-btn:hover { background: rgba(121, 80, 31, 0.1); }
+
+.ctx-sec-src-row,
+.ctx-ref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 2px;
+  border-bottom: 1px solid rgba(222, 215, 201, 0.45);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.74rem;
+}
+.ctx-ref-row:last-child { border-bottom: none; }
+.ctx-ref-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 2px 0;
+  color: var(--reader-text, #292722);
+  font: inherit;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.ctx-ref-main small {
+  display: block;
+  color: var(--reader-muted, #716B60);
+  font-size: 0.68rem;
+}
+.ctx-ref-main:hover { color: var(--reader-heading, #79501F); }
+
+.ctx-empty,
+.ctx-empty-sm {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: var(--reader-muted, #716B60);
+  padding: 8px 4px;
+}
+
+/* ---------- 4. Toolbar Compact Return Button & 3 Citation Modes ---------- */
+.med-return-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(55, 108, 98, 0.12) !important;
+  border-color: rgba(55, 108, 98, 0.4) !important;
+  color: var(--reader-lecturer, #376C62) !important;
+}
+.med-return-btn[hidden] { display: none !important; }
+
+.med-cite-mode-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.med-cite-mode-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px);
+  z-index: 40;
+  min-width: 196px;
+  background: var(--reader-paper, #FEFCF7);
+  border: 1px solid var(--reader-border, #DED7C9);
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(41, 39, 34, 0.14);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.med-cite-mode-menu[hidden] { display: none; }
+.med-cite-mode-opt {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 6px 9px;
+  border-radius: 4px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--reader-text, #292722);
+  cursor: pointer;
+}
+.med-cite-mode-opt small {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--reader-muted, #716B60);
+}
+.med-cite-mode-opt:hover { background: rgba(121, 80, 31, 0.08); }
+.med-cite-mode-opt.is-active {
+  background: rgba(55, 108, 98, 0.11);
+  color: var(--reader-lecturer, #376C62);
+  font-weight: 700;
+}
+
+/* ---------- 5. Academic Inline Citations (Instant CSS Mode Toggle) ---------- */
+.med-cite-occ {
+  display: inline;
+  white-space: nowrap;
+  margin-left: 1px;
+}
+
+/* Mode 2 — Standard (default): academic superscript [2,4] distinct from 10⁴ */
+.med-cite-std {
+  display: inline;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+  color: var(--reader-lecturer, #376C62);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.med-cite-br,
+.med-cite-sep {
+  opacity: 0.65;
+  pointer-events: none;
+}
+.med-cite-sup-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0 1px;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--reader-lecturer, #376C62);
+  cursor: pointer;
+  border-radius: 2px;
+}
+.med-cite-sup-btn:hover {
+  background: rgba(55, 108, 98, 0.14);
+  text-decoration: underline;
+}
+.med-cite-sup-btn:focus-visible {
+  outline: 2px solid var(--reader-lecturer, #376C62);
+  outline-offset: 1px;
+  background: rgba(55, 108, 98, 0.14);
+}
+
+/* Group ONLY truly adjacent standard citations inside .med-cite-group into tight academic [2,4] */
+.med-cite-group {
+  display: inline;
+  white-space: nowrap;
+}
+#spreadContent[data-cite-mode="verify"] .med-cite-group {
+  white-space: normal;
+}
+#spreadContent:not([data-cite-mode="verify"]) .med-cite-group > .med-cite-occ + .med-cite-occ {
+  margin-left: 0;
+}
+#spreadContent:not([data-cite-mode="verify"]) .med-cite-group > .med-cite-occ:has(+ .med-cite-occ) .med-cite-br-close {
+  display: none;
+}
+#spreadContent:not([data-cite-mode="verify"]) .med-cite-group > .med-cite-occ + .med-cite-occ .med-cite-br-open {
+  display: none;
+}
+#spreadContent:not([data-cite-mode="verify"]) .med-cite-group > .med-cite-occ + .med-cite-occ .med-cite-std::before {
+  content: ',';
+  opacity: 0.65;
+  margin-right: 1px;
+}
+
+.med-cite-verify-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: none;
+  border: 1px solid rgba(55, 108, 98, 0.24);
+  background: rgba(55, 108, 98, 0.07);
+  box-shadow: none;
+  color: var(--reader-lecturer, #376C62);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.72em;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 1px 5px;
+  border-radius: 3px;
+  cursor: pointer;
+  margin-left: 3px;
+  white-space: normal;
+}
+.med-cite-verify-btn:hover {
+  background: rgba(55, 108, 98, 0.15);
+}
+.med-cite-verify-btn:focus-visible {
+  outline: 2px solid var(--reader-lecturer, #376C62);
+  outline-offset: 1px;
+}
+
+/* Mode 1 — Focused Reading: hide regular citations, NEVER hide citations inside NEEDS_REVIEW */
+#spreadContent[data-cite-mode="focused"] .med-cite-occ:not([data-in-review="true"]) {
+  display: none !important;
+}
+
+/* Mode 3 — Verification: show ONLY detailed locator button, never superscript */
+#spreadContent[data-cite-mode="verify"] .med-cite-occ {
+  white-space: normal;
+}
+#spreadContent[data-cite-mode="verify"] .med-cite-std {
+  display: none !important;
+}
+#spreadContent[data-cite-mode="verify"] .med-cite-verify-btn {
+  display: inline;
+}
+
+/* Phase 1.4: Question ID links & editorial medical terms (non-monospace) */
+.book-page-right .prose .med-qid-link {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--reader-ls, #A67528);
+  text-decoration: none;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(166, 117, 40, 0.35);
+  background: rgba(166, 117, 40, 0.06);
+}
+.book-page-right .prose .med-qid-link:hover {
+  background: rgba(166, 117, 40, 0.15);
+}
+
+.book-page-right .prose .med-term {
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--reader-text, #292722);
+  border-bottom: 1px dotted rgba(121, 80, 31, 0.35);
+}
+
+/* ---------- 6. Singleton Citation Popover / Mobile Bottom Sheet ---------- */
+.med-pop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: rgba(25, 22, 18, 0.38);
+}
+.med-pop-backdrop[hidden] { display: none; }
+
+.med-cite-popover {
+  position: fixed;
+  z-index: 999;
+  max-width: 420px;
+  min-width: 300px;
+  max-height: 78vh;
+  overflow-y: auto;
+  background: var(--reader-paper, #FEFCF7);
+  color: var(--reader-text, #292722);
+  border: 1px solid var(--reader-border, #DED7C9);
+  border-top: 3px solid var(--reader-lecturer, #376C62);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(41, 39, 34, 0.18);
+  padding: 12px 14px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+.med-cite-popover[hidden] { display: none; }
+
+.med-cite-popover.is-mobile-sheet {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  border-radius: 12px 12px 0 0;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.med-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.med-pop-head-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.med-pop-type {
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--reader-muted, #716B60);
+}
+.med-pop-status {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.med-pop-status--EXACT_MATCH,
+.med-pop-status--MULTI_EVIDENCE { background: rgba(73, 106, 69, 0.13); color: #365232; }
+.med-pop-status--DECLARED_LOCATOR { background: rgba(55, 108, 98, 0.11); color: #2d5950; }
+.med-pop-status--SOURCE_ONLY { background: rgba(166, 117, 40, 0.12); color: #79501F; }
+.med-pop-status--AMBIGUOUS,
+.med-pop-status--UNRESOLVED { background: rgba(163, 79, 66, 0.13); color: #842d22; }
+
+.med-pop-ver {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(121, 80, 31, 0.22);
+  color: var(--reader-muted, #716B60);
+  background: transparent;
+}
+.med-pop-ver--SUPPORTED { border-color: rgba(73, 106, 69, 0.35); color: #365232; }
+.med-pop-ver--CONTRADICTED { border-color: rgba(163, 79, 66, 0.45); color: #842d22; }
+
+.med-pop-loc-row {
+  font-size: 0.77rem;
+  color: var(--reader-text, #292722);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.med-pop-note {
+  font-size: 0.72rem;
+  color: var(--reader-muted, #716B60);
+  margin: 4px 0 8px;
+  line-height: 1.4;
+}
+.med-pop-cand-list {
+  margin: 4px 0 8px;
+  padding-left: 16px;
+  font-size: 0.74rem;
+  color: var(--reader-text, #292722);
+}
+.med-pop-cand-list li { margin-bottom: 4px; }
+
+.med-pop-excerpt-toggle {
+  border: none;
+  background: transparent;
+  color: var(--reader-lecturer, #376C62);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 0;
+  cursor: pointer;
+}
+.med-pop-excerpt-toggle:hover { text-decoration: underline; }
+
+.med-pop-more-details {
+  margin: 6px 0 8px;
+  border-top: 1px solid rgba(222, 215, 201, 0.6);
+  padding-top: 5px;
+}
+.med-pop-more-details > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--reader-muted, #716B60);
+  padding: 2px 0;
+}
+.med-pop-more-details > summary::-webkit-details-marker { display: none; }
+.med-pop-more-details > summary::before { content: '▸ '; }
+.med-pop-more-details[open] > summary::before { content: '▾ '; }
+
+.med-pop-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.med-pop-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  z-index: 1005;
+  min-width: 190px;
+  background: var(--reader-paper, #FEFCF7);
+  border: 1px solid var(--reader-border, #DED7C9);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(41, 39, 34, 0.16);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.med-pop-menu[hidden] { display: none; }
+.med-pop-menu-item {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.73rem;
+  color: var(--reader-text, #292722);
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+.med-pop-menu-item:hover { background: rgba(121, 80, 31, 0.08); }
+
+.ctx-src-filter-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--reader-lecturer, #376C62);
+  background: rgba(55, 108, 98, 0.07);
+  border: 1px solid rgba(55, 108, 98, 0.18);
+  border-radius: 4px;
+  padding: 4px 7px;
+  margin-bottom: 6px;
+}
+.ctx-doc-file-trunc {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.med-pop-close {
+  border: 1px solid var(--reader-border, #DED7C9);
+  background: transparent;
+  color: var(--reader-muted, #716B60);
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.med-pop-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.med-pop-tab {
+  border: 1px solid var(--reader-border, #DED7C9);
+  background: transparent;
+  color: var(--reader-muted, #716B60);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.med-pop-tab.is-active {
+  background: var(--reader-lecturer, #376C62);
+  border-color: var(--reader-lecturer, #376C62);
+  color: #fffdf8;
+}
+
+.med-pop-title {
+  font-family: 'Lora', 'Noto Serif', Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--reader-text, #292722);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.med-pop-dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+}
+.med-pop-dl dt {
+  color: var(--reader-muted, #716B60);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.med-pop-dl dd {
+  margin: 0;
+  color: var(--reader-text, #292722);
+  word-break: break-word;
+}
+
+.med-pop-excerpt {
+  margin: 8px 0;
+  padding: 7px 10px;
+  border-left: 2.5px solid var(--reader-lecturer, #376C62);
+  background: rgba(55, 108, 98, 0.05);
+  font-family: 'Lora', 'Noto Serif', Georgia, serif;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--reader-text, #292722);
+}
+
+.med-pop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(222, 215, 201, 0.7);
+}
+.med-pop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--reader-border, #DED7C9);
+  background: #FAF6EC;
+  color: var(--reader-text, #292722);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.med-pop-btn svg { width: 12px; height: 12px; }
+.med-pop-btn:hover {
+  border-color: var(--reader-heading, #79501F);
+  color: var(--reader-heading, #79501F);
+}
+
+/* ---------- 7. Responsive Adjustments ---------- */
+@media (max-width: 900px) {
+  .book-page-left.is-lesson-reading {
+    max-height: 46vh;
+  }
+  .ctx-subtab,
+  .med-pop-btn,
+  .ctx-jump-btn {
+    min-height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .med-cite-popover { transition: none !important; }
+}

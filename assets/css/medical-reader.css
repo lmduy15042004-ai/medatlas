@@ -1,0 +1,604 @@
+/* ==========================================================================
+   Med Atlas Hub — Medical Lesson Reader Editorial Design System (A03-A)
+   Scoped strictly to lesson reader (.prose, .spread-toc, .book-page-right)
+   Zero gradients, zero glassmorphism, zero neon, warm academic paper aesthetic.
+   ========================================================================== */
+
+:root {
+  --reader-background: #F3EFE6;
+  --reader-paper: #FEFCF7;
+  --reader-text: #292722;
+  --reader-muted: #716B60;
+  --reader-heading: #79501F;
+  --reader-border: #DED7C9;
+
+  --reader-ls: #A67528;
+  --reader-lecturer: #376C62;
+  --reader-vignette: #78628A;
+  --reader-answer: #496A45;
+  --reader-image: #96723D;
+  --reader-review: #A34F42;
+}
+
+/* ---------- 1. Editorial Typography & Measure (Proportional with --reader-size) ---------- */
+.book-page-right .prose {
+  font-family: 'Lora', 'Noto Serif', Georgia, serif;
+  font-size: var(--reader-size, 18px);
+  line-height: 1.74;
+  color: var(--reader-text);
+  max-width: 74ch;
+  margin: 0 auto;
+  overflow-wrap: break-word;
+}
+
+.book-page-right .prose h1 {
+  font-family: 'Lora', 'Noto Serif', Georgia, serif;
+  font-size: calc(var(--reader-size, 18px) * 1.52);
+  line-height: 1.28;
+  color: var(--reader-heading);
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--reader-border);
+  scroll-margin-top: 24px;
+}
+
+.book-page-right .prose h2 {
+  font-family: 'Lora', 'Noto Serif', Georgia, serif;
+  font-size: calc(var(--reader-size, 18px) * 1.24);
+  line-height: 1.35;
+  color: var(--reader-heading);
+  margin: 28px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--reader-border);
+  scroll-margin-top: 76px;
+}
+
+.book-page-right .prose h3 {
+  font-family: 'Lora', 'Noto Serif', Georgia, serif;
+  font-size: calc(var(--reader-size, 18px) * 1.08);
+  line-height: 1.4;
+  color: var(--reader-text);
+  font-weight: 700;
+  margin: 22px 0 8px;
+  scroll-margin-top: 76px;
+}
+
+.book-page-right .prose h4 {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: calc(var(--reader-size, 18px) * 0.94);
+  line-height: 1.45;
+  color: var(--reader-heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 16px 0 6px;
+  scroll-margin-top: 76px;
+}
+
+.book-page-right .prose p {
+  margin: 0 0 0.85em;
+}
+
+.book-page-right .prose ul,
+.book-page-right .prose ol {
+  margin: 0 0 0.95em;
+  padding-left: 1.45em;
+}
+
+.book-page-right .prose li {
+  margin-bottom: 0.35em;
+}
+
+.book-page-right .prose li > ul,
+.book-page-right .prose li > ol {
+  margin-top: 0.3em;
+  margin-bottom: 0.35em;
+}
+
+.book-page-right .prose .med-checklist {
+  list-style: none;
+  padding-left: 0;
+}
+
+.book-page-right .prose .med-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.book-page-right .prose .med-check-item input[type="checkbox"] {
+  margin-top: 0.35em;
+  accent-color: var(--reader-lecturer);
+  flex: 0 0 auto;
+}
+
+.book-page-right .prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: rgba(121, 80, 31, 0.08);
+  color: #5b3b14;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.book-page-right .prose .med-blockquote {
+  margin: 14px 0;
+  padding: 8px 14px;
+  border-left: 2.5px solid var(--reader-border);
+  color: var(--reader-muted);
+  background: rgba(222, 215, 201, 0.22);
+  border-radius: 0 4px 4px 0;
+}
+
+.book-page-right .prose .med-inline-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 12px 0;
+  border: 1px solid var(--reader-border);
+}
+
+/* Inline section links & source citations */
+.book-page-right .prose .med-sec-link,
+.book-page-right .prose .med-internal-link {
+  color: var(--reader-heading);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(121, 80, 31, 0.45);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+.book-page-right .prose .med-sec-link:hover,
+.book-page-right .prose .med-internal-link:hover {
+  border-bottom-style: solid;
+}
+
+.book-page-right .prose .med-cite {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.74em;
+  color: var(--reader-muted);
+  white-space: nowrap;
+}
+
+/* ---------- 2. Six Medical Callouts (2.5px left border, subtle wash, crisp SVG) ---------- */
+.med-callout {
+  margin: 18px 0;
+  padding: 13px 16px;
+  border-left: 3px solid var(--reader-border);
+  border-top: 1px solid rgba(222, 215, 201, 0.65);
+  border-right: 1px solid rgba(222, 215, 201, 0.65);
+  border-bottom: 1px solid rgba(222, 215, 201, 0.65);
+  border-radius: 0 6px 6px 0;
+  background: rgba(254, 252, 247, 0.72);
+}
+
+.med-callout-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 6px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.med-callout-icon {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+.med-callout-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.med-callout-title {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--reader-text);
+  margin-bottom: 8px;
+}
+
+.med-callout-body > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Color accents */
+.med-callout--ls {
+  border-left-color: var(--reader-ls);
+  background: rgba(166, 117, 40, 0.045);
+}
+.med-callout--ls .med-callout-header { color: var(--reader-ls); }
+
+.med-callout--lecturer {
+  border-left-color: var(--reader-lecturer);
+  background: rgba(55, 108, 98, 0.045);
+}
+.med-callout--lecturer .med-callout-header { color: var(--reader-lecturer); }
+
+.med-callout--vignette {
+  border-left-color: var(--reader-vignette);
+  background: rgba(120, 98, 138, 0.045);
+}
+.med-callout--vignette .med-callout-header { color: var(--reader-vignette); }
+
+.med-callout--answer {
+  border-left-color: var(--reader-answer);
+  background: rgba(73, 106, 69, 0.045);
+}
+.med-callout--answer .med-callout-header { color: var(--reader-answer); }
+
+.med-callout--image-pending {
+  border-left-color: var(--reader-image);
+  background: rgba(150, 114, 61, 0.05);
+}
+.med-callout--image-pending .med-callout-header { color: var(--reader-image); }
+
+.med-callout--needs-review {
+  border-left-color: var(--reader-review);
+  background: rgba(163, 79, 66, 0.055);
+}
+.med-callout--needs-review .med-callout-header { color: var(--reader-review); }
+
+/* Asset ID, Severity badge & Image Pending layout */
+.med-asset-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--reader-border);
+  color: var(--reader-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.med-severity {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 4px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.med-severity--high {
+  background: rgba(163, 79, 66, 0.14);
+  color: #842d22;
+}
+.med-severity--medium {
+  background: rgba(166, 117, 40, 0.14);
+  color: #7c5214;
+}
+.med-severity--low {
+  background: rgba(113, 107, 96, 0.14);
+  color: var(--reader-muted);
+}
+
+.med-insert-img-btn {
+  margin-left: auto;
+  border: 1px solid rgba(150, 114, 61, 0.45);
+  background: var(--reader-paper);
+  color: #79501F;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.med-insert-img-btn:hover {
+  background: rgba(150, 114, 61, 0.12);
+}
+
+.med-image-pending-title {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--reader-text);
+}
+.med-image-pending-loc {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--reader-muted);
+  margin-top: 2px;
+}
+
+.med-meta-list {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.82rem;
+  color: var(--reader-muted);
+}
+
+/* ---------- 3. Native <details>/<summary> Dropdowns ---------- */
+.med-details {
+  margin: 10px 0 4px;
+  border: 1px solid rgba(222, 215, 201, 0.85);
+  border-radius: 6px;
+  background: rgba(254, 252, 247, 0.82);
+}
+
+.med-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--reader-text);
+  user-select: none;
+}
+.med-summary::-webkit-details-marker {
+  display: none;
+}
+.med-summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid var(--reader-muted);
+  border-bottom: 1.8px solid var(--reader-muted);
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+  flex: 0 0 auto;
+  margin-right: 3px;
+}
+.med-details[open] > .med-summary::after {
+  transform: rotate(225deg);
+}
+.med-summary:focus-visible {
+  outline: 2px solid var(--reader-heading);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+.med-details-body {
+  padding: 10px 14px 12px;
+  border-top: 1px solid rgba(222, 215, 201, 0.7);
+}
+.med-details-body > *:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 4. Contained Tables & Fenced Code Flowcharts ---------- */
+.med-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0 18px;
+  border: 1px solid var(--reader-border);
+  border-radius: 6px;
+  background: var(--reader-paper);
+}
+
+.book-page-right .prose .med-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  margin: 0;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.52;
+}
+
+.book-page-right .prose .med-table th,
+.book-page-right .prose .med-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--reader-border);
+  border-right: 1px solid rgba(222, 215, 201, 0.65);
+  vertical-align: top;
+}
+.book-page-right .prose .med-table th:last-child,
+.book-page-right .prose .med-table td:last-child {
+  border-right: none;
+}
+.book-page-right .prose .med-table thead th {
+  background: #EFE9DC;
+  color: var(--reader-text);
+  font-weight: 700;
+}
+.book-page-right .prose .med-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.med-code-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0 18px;
+  border: 1px solid var(--reader-border);
+  border-radius: 6px;
+  background: #FAF6EC;
+}
+
+.med-code-block {
+  margin: 0;
+  padding: 13px 15px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.58;
+  color: var(--reader-text);
+  white-space: pre;
+}
+.book-page-right .prose .med-code-block code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* ---------- 5. TOC H4 Hierarchy, Active Heading, Jump Highlight & Return Pill ---------- */
+.toc-link.is-h4 {
+  padding-left: 22px;
+  font-size: 0.75rem;
+  opacity: 0.82;
+}
+.toc-link.is-active {
+  color: var(--reader-heading);
+  font-weight: 700;
+  background: rgba(121, 80, 31, 0.1);
+}
+
+.toc-group-toggle {
+  border: none;
+  background: transparent;
+  color: var(--reader-muted);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  margin-left: 12px;
+  text-align: left;
+}
+.toc-group-toggle:hover {
+  color: var(--reader-heading);
+}
+
+.med-jump-highlight {
+  background: rgba(166, 117, 40, 0.2);
+  border-radius: 4px;
+  transition: background-color 600ms ease;
+}
+
+.med-return-pos-btn {
+  position: sticky;
+  bottom: 14px;
+  float: right;
+  z-index: 20;
+  border: 1px solid var(--reader-border);
+  background: var(--reader-paper);
+  color: var(--reader-heading);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(41, 39, 34, 0.14);
+  cursor: pointer;
+}
+.med-return-pos-btn[hidden] { display: none; }
+
+.med-sources-notice {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: #842d22;
+  background: rgba(163, 79, 66, 0.08);
+  border: 1px solid rgba(163, 79, 66, 0.3);
+  border-radius: 6px;
+  padding: 7px 11px;
+  margin-bottom: 14px;
+}
+
+.med-version-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.79rem;
+  color: var(--reader-text);
+  background: rgba(166, 117, 40, 0.08);
+  border: 1px solid rgba(166, 117, 40, 0.35);
+  border-left: 3px solid var(--reader-ls);
+  border-radius: 0 6px 6px 0;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
+.med-version-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.med-version-actions button {
+  border: 1px solid rgba(121, 80, 31, 0.35);
+  background: var(--reader-paper);
+  color: var(--reader-heading);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.med-version-actions button.is-primary {
+  background: var(--reader-heading);
+  color: #fffdf8;
+  border-color: var(--reader-heading);
+}
+
+.med-broken-img-card {
+  margin: 14px 0;
+  padding: 11px 14px;
+  border: 1px dashed rgba(150, 114, 61, 0.5);
+  border-left: 3px solid var(--reader-image);
+  border-radius: 0 6px 6px 0;
+  background: rgba(150, 114, 61, 0.05);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+.med-broken-img-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--reader-image);
+  margin-bottom: 4px;
+}
+.med-broken-img-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--reader-text);
+}
+.med-broken-img-src {
+  font-size: 0.75rem;
+  color: var(--reader-muted);
+  margin-top: 3px;
+  word-break: break-all;
+}
+
+/* ---------- 6. Responsive (Tablet & Mobile with iOS Safe Area) ---------- */
+@media (max-width: 900px) {
+  .book-page-right .prose {
+    font-size: clamp(16px, var(--reader-size, 17px), 20px);
+    max-width: 100%;
+  }
+  .med-callout {
+    padding: 11px 12px;
+  }
+  .med-summary {
+    min-height: 40px;
+    padding: 9px 11px;
+  }
+  .book-page-right {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 480px) {
+  .book-page-right .prose .med-table {
+    min-width: 440px;
+    font-size: 0.8rem;
+  }
+  .med-code-block {
+    font-size: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .med-summary::after,
+  .med-jump-highlight {
+    transition: none !important;
+  }
+}

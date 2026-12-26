@@ -777,19 +777,26 @@
     const summary = global.MedAtlasStore.getBookRibbonSummary(bookId);
     badge.textContent = String(summary.total);
     badge.classList.toggle('has-unread', summary.unread > 0);
+    const subjObj = global.MedAtlasApp?.getAllSubjects?.().find((s) => s.id === bookId);
+    if (subjObj) global.MedAtlasQuestionBankUI?.refreshBadgeForSubject(subjObj);
   }
 
-  function switchBookTab(tab, inquiryId = null) {
-    ui.activeBookTab = tab === 'inquiries' ? 'inquiries' : 'lessons';
+  function switchBookTab(tab, targetId = null) {
+    ui.activeBookTab = (tab === 'inquiries' || tab === 'questions') ? tab : 'lessons';
     const isInq = ui.activeBookTab === 'inquiries';
+    const isQb = ui.activeBookTab === 'questions';
+    const isLesson = ui.activeBookTab === 'lessons';
 
-    $('tabBtnLessons')?.classList.toggle('is-active', !isInq);
+    $('tabBtnLessons')?.classList.toggle('is-active', isLesson);
+    $('tabBtnQuestions')?.classList.toggle('is-active', isQb);
     $('tabBtnInquiries')?.classList.toggle('is-active', isInq);
 
     // Left page panels
     const lessonLeftGroup = $('lessonLeftGroup');
+    const qbLeft = $('questionBankLeftPanel');
     const inqLeft = $('inquiryLeftPanel');
-    if (lessonLeftGroup) lessonLeftGroup.hidden = isInq;
+    if (lessonLeftGroup) lessonLeftGroup.hidden = !isLesson;
+    if (qbLeft) qbLeft.hidden = !isQb;
     if (inqLeft) inqLeft.hidden = !isInq;
 
     // Right page panels
@@ -797,33 +804,41 @@
     const spreadEditor = $('spreadEditor');
     const bcBar = $('passageBreadcrumbBar');
     const rightFooter = document.querySelector('.page-right-footer');
+    const qbRight = $('questionBankRightPanel');
     const inqRight = $('inquiryRightPanel');
 
-    if (spreadContent) spreadContent.hidden = isInq;
-    if (spreadEditor && isInq) spreadEditor.hidden = true;
-    if (bcBar && isInq) bcBar.hidden = true;
-    if (rightFooter) rightFooter.hidden = isInq;
+    if (spreadContent) spreadContent.hidden = !isLesson;
+    if (spreadEditor && !isLesson) spreadEditor.hidden = true;
+    if (bcBar && !isLesson) bcBar.hidden = true;
+    if (rightFooter) rightFooter.hidden = !isLesson;
+    if (qbRight) qbRight.hidden = !isQb;
     if (inqRight) inqRight.hidden = !isInq;
 
-    // Context-aware right topbar: hide lesson-only tools in Inquiry mode
+    // Context-aware right topbar: hide lesson-only tools outside Lesson mode
     const editBtn = $('btnEditLesson');
     const bmBtn = $('btnBookmarkLesson');
-    if (editBtn) editBtn.hidden = isInq;
-    if (bmBtn) bmBtn.hidden = isInq;
+    const citeModeWrap = document.querySelector('.med-cite-mode-wrap');
+    if (editBtn) editBtn.hidden = !isLesson;
+    if (bmBtn) bmBtn.hidden = !isLesson;
+    if (citeModeWrap) citeModeWrap.hidden = !isLesson;
 
     const pageRight = document.querySelector('.book-page-right');
     if (pageRight) {
       pageRight.classList.toggle('is-inquiry-mode', isInq);
+      pageRight.classList.toggle('is-question-bank-mode', isQb);
       pageRight.scrollTop = 0;
     }
 
     const curSubj = global.MedAtlasApp?.getState()?.currentSubject;
     const metaEl = $('spreadLessonMeta');
-    if (isInq && curSubj) {
+    if (isQb && curSubj) {
+      if (metaEl) metaEl.textContent = `${curSubj.title} · Ngân hàng Vấn đáp`;
+      global.MedAtlasQuestionBankUI?.openForSubject(curSubj, targetId);
+    } else if (isInq && curSubj) {
       if (metaEl) metaEl.textContent = `${curSubj.title} · Sổ thắc mắc`;
       const list = global.MedAtlasStore.getInquiries(curSubj.id);
-      if (inquiryId) {
-        ui.selectedInquiryId = inquiryId;
+      if (targetId) {
+        ui.selectedInquiryId = targetId;
       } else if (!ui.selectedInquiryId || !list.some(q => q.id === ui.selectedInquiryId)) {
         ui.selectedInquiryId = list[0]?.id || null;
       }
@@ -969,6 +984,7 @@
               <option value="understood" ${selected.understanding === 'understood' ? 'selected' : ''}>Đã hiểu</option>
               <option value="review" ${selected.understanding === 'review' ? 'selected' : ''}>Cần ôn lại</option>
             </select>
+            <button id="btnInqToQuestionBank" class="mini-btn inq-compact-btn" type="button" title="Chuyển thành câu hỏi ôn tập trong Vấn đáp">→ Vấn đáp</button>
             <button id="btnInqCopyLink" class="mini-btn inq-compact-btn" type="button" title="Sao chép liên kết thắc mắc">Link</button>
             <button id="btnInqDelete" class="mini-btn inq-compact-btn is-danger" type="button" title="Xóa thắc mắc">Xóa</button>
           </div>
@@ -1068,6 +1084,9 @@
       try { await navigator.clipboard.writeText(url); showToast('Đã sao chép liên kết thắc mắc.'); } catch (_) {}
     });
 
+    $('btnInqToQuestionBank')?.addEventListener('click', () => {
+      global.MedAtlasQuestionBankUI?.convertInquiryToQuestion(selected, subject);
+    });
     $('btnInqDelete')?.addEventListener('click', () => {
       if (!confirm('Xóa thắc mắc này khỏi quyển sách?')) return;
       store.deleteInquiry(selected.id);
@@ -1428,6 +1447,7 @@
 
     // Book Mode Tabs
     $('tabBtnLessons')?.addEventListener('click', () => switchBookTab('lessons'));
+    $('tabBtnQuestions')?.addEventListener('click', () => switchBookTab('questions'));
     $('tabBtnInquiries')?.addEventListener('click', () => switchBookTab('inquiries'));
 
     // Inquiry Left Panel controls

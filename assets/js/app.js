@@ -6,6 +6,7 @@ const state = {
   currentSubject: null,
   currentLesson: null,
   currentMd: '',
+  currentSourcesData: null,
   searchQuery: '',
 };
 
@@ -580,7 +581,13 @@ function inlineMd(text) {
     .replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
-function parseMarkdown(md, isNested = false) {
+function parseMarkdown(md, isNested = false, options = {}) {
+  if (window.MedAtlasRenderer && typeof window.MedAtlasRenderer.parseMedicalMarkdown === 'function') {
+    return window.MedAtlasRenderer.parseMedicalMarkdown(md, {
+      isNested,
+      sourcesData: options.sourcesData ?? null,
+    }).html;
+  }
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   let html = '';
   let i = 0;
@@ -694,6 +701,7 @@ function parseMarkdown(md, isNested = false) {
 
 function openBook(subject, num = '01', theme = null, sourceBook = null, options = {}) {
   state.currentSubject = subject;
+  state.currentSubjectNum = num;
   state.currentLesson = null;
 
   el('spreadCode').textContent = num;
@@ -721,36 +729,35 @@ function openBook(subject, num = '01', theme = null, sourceBook = null, options 
 
   const lessons = subject.lessons || [];
   const lessonsWrap = el('spreadLessons');
+  if (options.lessonId || options.paragraphId || options.initialTab === 'inquiries') {
+    window.MedAtlasSubjectDashboard?.exitReaderMode?.();
+  } else {
+    window.MedAtlasSubjectDashboard?.open?.(subject, { num });
+  }
   if (!lessons.length) {
+    window.MedAtlasSourceUI?.setBookOverviewMode?.();
     lessonsWrap.innerHTML = '<div class="notebook-empty">Chưa có bài soạn nào trong môn này.</div>';
     el('spreadLessonMeta').textContent = subject.title;
     el('spreadContent').innerHTML = `<p style="color:#5f584d;">Môn <strong>${subject.title}</strong> hiện chưa có bài học Markdown.</p>`;
     el('btnCompleteLesson').hidden = true;
   } else {
-    lessonsWrap.innerHTML = lessons.map(l => {
-      const done = state.completed.includes(`${subject.id}:${l.id}`);
-      return `
-        <button class="lesson-btn" type="button" data-lid="${l.id}">
-          <span>${l.title}</span>
-          ${done ? '<span class="lesson-done">✓</span>' : ''}
-        </button>
-      `;
-    }).join('');
-    lessonsWrap.querySelectorAll('[data-lid]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const lesson = lessons.find(x => x.id === btn.dataset.lid);
-        if (lesson) loadLessonIntoSpread(subject, lesson);
-      });
-    });
+    renderSubjectLessonList(subject);
     const savedPos = window.MedAtlasStore?.getReadingPosition(subject.id);
+    const requestedMissing = Boolean(options.lessonId && !lessons.find(l => l.id === options.lessonId));
     const targetLesson = (options.lessonId && lessons.find(l => l.id === options.lessonId))
       || (savedPos?.lessonId && lessons.find(l => l.id === savedPos.lessonId))
       || lessons[0];
-    loadLessonIntoSpread(subject, targetLesson, {
-      paragraphId: options.paragraphId || null,
-      headingPath: options.headingPath || '',
-      restoreScroll: !options.lessonId && !options.paragraphId ? (savedPos?.scrollTop || 0) : 0,
-    });
+    if (requestedMissing) {
+      window.MedAtlasSubjectDashboard?.exitReaderMode?.();
+      el('spreadLessonMeta').textContent = `${subject.title} · Không tìm thấy bài`;
+      el('spreadContent').innerHTML = `<div class="med-sources-notice" role="status">Không tìm thấy bài học <code>${options.lessonId}</code> trên thiết bị này. Nếu đây là bài nhập cục bộ trên thiết bị khác, hãy nhập lại gói bài soạn trên thiết bị hiện tại.</div>`;
+    } else if (options.lessonId || options.paragraphId || options.initialTab === 'inquiries') {
+      loadLessonIntoSpread(subject, targetLesson, {
+        paragraphId: options.paragraphId || null,
+        headingPath: options.headingPath || '',
+        restoreScroll: !options.lessonId && !options.paragraphId ? (savedPos?.scrollTop || 0) : 0,
+      });
+    }
   }
 
   // Switch tab (lessons vs inquiries)
@@ -883,22 +890,59 @@ function bindVignetteAccordions() {
 function renderToc() {
   const wrap = el('spreadTocWrap');
   const nav = el('spreadToc');
-  const headings = Array.from(el('spreadContent').querySelectorAll('h2, h3'))
-    .filter(h => !h.closest('.vignette-accordion'));
+  const headings = Array.from(el('spreadContent').querySelectorAll('h2, h3, h4'))
+    .filter(h => !h.closest('.vignette-accordion') && !h.closest('details') && !h.closest('.med-code-wrap'));
   if (!headings.length) {
     wrap.hidden = true;
     nav.innerHTML = '';
     return;
   }
   wrap.hidden = false;
-  nav.innerHTML = headings.map(h => {
+  let html = '';
+  let h4Buf = [];
+  let h4GroupIdx = 0;
+
+  const flushH4 = () => {
+    if (!h4Buf.length) return;
+    const gid = `toc-h4-grp-${++h4GroupIdx}`;
+    html += `<button class="toc-group-toggle" type="button" data-toc-toggle="${gid}" aria-expanded="false">▸ ${h4Buf.length} mục con</button>`;
+    html += `<div class="toc-h4-group" id="${gid}" hidden>`;
+    html += h4Buf.map(h => `<button class="toc-link is-sub is-h4" type="button" data-target="${h.id}">${h.textContent}</button>`).join('');
+    html += `</div>`;
+    h4Buf = [];
+  };
+
+  for (const h of headings) {
+    if (h.tagName === 'H4') {
+      h4Buf.push(h);
+      continue;
+    }
+    flushH4();
     const cls = h.tagName === 'H3' ? 'toc-link is-sub' : 'toc-link';
-    return `<button class="${cls}" type="button" data-target="${h.id}">${h.textContent}</button>`;
-  }).join('');
+    html += `<button class="${cls}" type="button" data-target="${h.id}">${h.textContent}</button>`;
+  }
+  flushH4();
+
+  nav.innerHTML = html;
+  nav.querySelectorAll('[data-toc-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const grp = el(btn.dataset.tocToggle);
+      if (!grp) return;
+      const opening = grp.hidden;
+      grp.hidden = !opening;
+      btn.setAttribute('aria-expanded', String(opening));
+      btn.textContent = btn.textContent.replace(/^[▸▾]/, opening ? '▾' : '▸');
+    });
+  });
   nav.querySelectorAll('[data-target]').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = el(btn.dataset.target);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const scroller = document.querySelector('.book-page-right');
+      if (target && window.MedAtlasRenderer?.revealAndScrollTo) {
+        window.MedAtlasRenderer.revealAndScrollTo(target, scroller);
+      } else if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
 }
@@ -927,6 +971,7 @@ function downloadLessonMd(content) {
 }
 
 function setEditMode(isEditing) {
+  if (isEditing) window.MedAtlasSourceUI?.closePopover?.();
   const editorHost = el('spreadEditor');
   const contentEl = el('spreadContent');
   const btn = el('btnEditLesson');
@@ -966,11 +1011,30 @@ function setEditMode(isEditing) {
       window.MedAtlasStore?.saveLessonDraft(
         state.currentSubject.id,
         state.currentLesson.id,
-        state.currentMd
+        state.currentMd,
+        { baseHash: state.currentBaseHash || null }
       );
-      contentEl.innerHTML = parseMarkdown(state.currentMd);
+      const parsedAfterSave = window.MedAtlasRenderer?.parseMedicalMarkdown
+        ? window.MedAtlasRenderer.parseMedicalMarkdown(state.currentMd, { sourcesData: state.currentSourcesData })
+        : { html: parseMarkdown(state.currentMd), metadata: {}, headings: [], stats: {} };
+      contentEl.innerHTML = parsedAfterSave.html;
       bindVignetteAccordions();
-      renderToc();
+      if (window.MedAtlasSourceUI) {
+        window.MedAtlasSourceUI.enterLessonMode({
+          subject: state.currentSubject,
+          lesson: state.currentLesson,
+          parsed: parsedAfterSave,
+          sourcesData: state.currentSourcesData,
+        });
+      } else {
+        renderToc();
+      }
+      window.MedAtlasRenderer?.enhanceLessonDom(contentEl, {
+        scrollContainer: document.querySelector('.book-page-right'),
+        tocNav: el('spreadToc'),
+        onEditImage: () => setEditMode(true),
+        onCitationClick: (occId, sid, trigger) => window.MedAtlasSourceUI?.openCitationPopover(occId, sid, trigger),
+      });
       window.MedAtlasSearch?.reindexLesson(state.currentSubject, state.currentLesson, state.currentMd);
       setEditMode(false);
       const hasGist = Boolean(window.MedAtlasStore?.getGistConfig?.().token);
@@ -986,6 +1050,7 @@ function setEditMode(isEditing) {
 }
 
 async function loadLessonIntoSpread(subject, lesson, options = {}) {
+  window.MedAtlasSubjectDashboard?.exitReaderMode?.();
   state.currentLesson = lesson;
   setEditMode(false);
   el('spreadLessons').querySelectorAll('.lesson-btn').forEach(b => {
@@ -993,7 +1058,18 @@ async function loadLessonIntoSpread(subject, lesson, options = {}) {
   });
 
   const key = `${subject.id}:${lesson.id}`;
-  el('spreadLessonMeta').textContent = `${subject.title} · ${lesson.title}`;
+  const localRegRec = window.MedAtlasLessonRegistry?.getLesson?.(subject.id, lesson.id) || null;
+  if (localRegRec) {
+    el('spreadLessonMeta').innerHTML = `<span>${subject.title} · ${lesson.title}</span> <span class="imp-local-badge" title="Bài soạn đang được lưu cục bộ trong IndexedDB của trình duyệt này">Đã lưu trên thiết bị này · v${localRegRec.revision || 1}</span> <button type="button" class="imp-ver-inline-btn" data-open-ver-history="${subject.id}::${lesson.id}">Lịch sử phiên bản</button>`;
+    const verBtn = el('spreadLessonMeta').querySelector('[data-open-ver-history]');
+    if (verBtn) {
+      verBtn.addEventListener('click', () => {
+        window.MedAtlasLessonImportUI?.openVersionHistory?.(subject.id, lesson.id);
+      });
+    }
+  } else {
+    el('spreadLessonMeta').textContent = `${subject.title} · ${lesson.title}`;
+  }
   el('btnBookmarkLesson').textContent = state.bookmarks.includes(key) ? 'Đã lưu ★' : 'Lưu bài';
   el('btnCompleteLesson').hidden = false;
   el('btnCompleteLesson').textContent = state.completed.includes(key) ? 'Đã hoàn thành ✓' : 'Đánh dấu hoàn thành';
@@ -1007,20 +1083,172 @@ async function loadLessonIntoSpread(subject, lesson, options = {}) {
   });
 
   try {
+    // Phase 4 (A03-A.1) + A03-G.1: Check Local Lesson Registry first, otherwise fetch repository BASE (no-store)
+    let baseMd = null;
+    if (localRegRec && typeof localRegRec.markdown === 'string') {
+      baseMd = localRegRec.markdown;
+    } else if (lesson.file && !String(lesson.file).startsWith('local://')) {
+      try {
+        const res = await fetch(lesson.file + '?v=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) baseMd = await res.text();
+      } catch (_) {}
+    }
+
     const syncedDraft = window.MedAtlasStore?.getLessonDraft?.(subject.id, lesson.id);
     const localDraft = localStorage.getItem(getDraftKey(subject, lesson));
-    if (syncedDraft && typeof syncedDraft.content === 'string') {
-      state.currentMd = syncedDraft.content;
-    } else if (localDraft !== null) {
-      state.currentMd = localDraft;
+    const hasSynced = Boolean(syncedDraft && typeof syncedDraft.content === 'string');
+    const hasLocal = localDraft !== null;
+    const userContent = hasSynced ? syncedDraft.content : (hasLocal ? localDraft : null);
+    const hashFn = window.MedAtlasRenderer?.computeContentHash || ((s) => String(s?.length || 0));
+    const baseHash = baseMd !== null ? hashFn(baseMd) : null;
+    const userHash = userContent !== null ? hashFn(userContent) : null;
+    state.currentBaseMd = baseMd;
+    state.currentBaseHash = baseHash;
+
+    // Determine sourceType without destroying user edits
+    let sourceType = 'BASE';
+    let showVersionBanner = false;
+    const preferBase = options.preferVersion === 'BASE';
+    const preferUser = options.preferVersion === 'USER';
+
+    if (baseMd === null && userContent === null) {
+      throw new Error('Không tìm thấy file bài học.');
+    } else if (baseMd === null) {
+      state.currentMd = userContent;
+      sourceType = hasSynced ? 'USER_EDIT' : 'DRAFT';
+    } else if (userContent === null || userHash === baseHash) {
+      state.currentMd = baseMd;
+      sourceType = 'BASE';
+    } else if (preferBase) {
+      state.currentMd = baseMd;
+      sourceType = 'BASE';
+      showVersionBanner = true;
+    } else if (preferUser) {
+      state.currentMd = userContent;
+      sourceType = hasSynced ? 'USER_EDIT' : 'DRAFT';
+      showVersionBanner = true;
+    } else if (syncedDraft?.baseHash && syncedDraft.baseHash === baseHash) {
+      // User edited directly on top of the current BASE version
+      state.currentMd = userContent;
+      sourceType = 'USER_EDIT';
     } else {
-      const res = await fetch(lesson.file + '?v=' + Date.now());
-      if (!res.ok) throw new Error('Không tìm thấy file bài học.');
-      state.currentMd = await res.text();
+      // BASE was updated (or legacy draft without baseHash exists): show updated BASE by default
+      // AND keep user's personal edit intact with 1-click switch/compare banner (zero data loss)
+      state.currentMd = baseMd;
+      sourceType = 'BASE';
+      showVersionBanner = true;
     }
-    el('spreadContent').innerHTML = parseMarkdown(state.currentMd);
+
+    let sourcesResult = { data: null, path: null, status: 'missing', error: null };
+    if (localRegRec && localRegRec.sources) {
+      sourcesResult = { data: localRegRec.sources, path: `local://${subject.id}/${lesson.id}.sources.json`, status: 'ok', error: null };
+    } else if (window.MedAtlasRenderer?.loadSourcesJsonForLesson && lesson.file && !String(lesson.file).startsWith('local://')) {
+      sourcesResult = await window.MedAtlasRenderer.loadSourcesJsonForLesson(lesson.file, lesson.sourceMap || null);
+    }
+    state.currentSourcesData = sourcesResult?.data || null;
+
+    const noticeHtml =
+      sourcesResult?.status === 'invalid' && sourcesResult.error
+        ? `<div class="med-sources-notice" role="status">${sourcesResult.error}</div>`
+        : '';
+
+    const versionBannerHtml = showVersionBanner
+      ? `<div class="med-version-banner" id="medVersionBanner" role="status">
+           <span>${
+             sourceType === 'BASE'
+               ? 'Đang hiển thị <strong>bản bài soạn chuẩn mới nhất</strong> (bản chỉnh sửa cá nhân trước đó vẫn được giữ nguyên).'
+               : 'Đang hiển thị <strong>bản chỉnh sửa cá nhân</strong> (đã có bản bài soạn chuẩn mới hơn).'
+           }</span>
+           <div class="med-version-actions">
+             <button type="button" class="${sourceType === 'BASE' ? 'is-primary' : ''}" data-ver-pick="BASE">Xem bản chuẩn mới</button>
+             <button type="button" class="${sourceType !== 'BASE' ? 'is-primary' : ''}" data-ver-pick="USER">Xem bản cá nhân</button>
+           </div>
+         </div>`
+      : '';
+
+    // Auto-repair legacy TipTap HTML <table> or escaped \[Nguồn ...\] artifacts in saved user drafts (never mutates BASE)
+    if (sourceType !== 'BASE' && state.currentMd && (/<table\b[^>]*>/i.test(state.currentMd) || /\\\[(Nguồn|!LS|!ANSWER)\b/i.test(state.currentMd))) {
+      let repaired = state.currentMd;
+      repaired = repaired.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (tbl) => {
+        const dec = (s) => String(s || '').replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&quot;/gi, '"').replace(/&#39;/gi, "'");
+        const cellMd = (inner) => dec(String(inner || '').trim()
+          .replace(/<\/p>\s*<p[^>]*>/gi, '<br>')
+          .replace(/<\/?p[^>]*>/gi, '')
+          .replace(/<br\s*\/?>/gi, '<br>')
+          .replace(/<(?:strong|b)\b[^>]*>([\s\S]*?)<\/(?:strong|b)>/gi, '**$1**')
+          .replace(/<(?:em|i)\b[^>]*>([\s\S]*?)<\/(?:em|i)>/gi, '*$1*')
+          .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, '`$1`')
+          .replace(/<(?!br\s*\/?>)[^>]+>/gi, ''))
+          .replace(/\n+/g, ' ').replace(/\|/g, '\\|').replace(/\s{2,}/g, ' ').trim();
+        const rows = Array.from(tbl.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi))
+          .map((rm) => Array.from(rm[1].matchAll(/<(?:th|td)\b[^>]*>([\s\S]*?)<\/(?:th|td)>/gi)).map((cm) => cellMd(cm[1])))
+          .filter((r) => r.length > 0);
+        if (!rows.length) return tbl;
+        const cols = Math.max(...rows.map((r) => r.length));
+        const pad = (r) => { const c = r.slice(); while (c.length < cols) c.push(''); return `| ${c.join(' | ')} |`; };
+        return `\n${[pad(rows[0]), `| ${Array(cols).fill('---').join(' | ')} |`, ...rows.slice(1).map(pad)].join('\n')}\n`;
+      });
+      repaired = repaired
+        .replace(/\\\[(Nguồn\b[^\]\n]*)\\\]/gi, '[$1]')
+        .replace(/\\\[(Nguồn\b[^\]\n]*)\]/gi, '[$1]')
+        .replace(/\[(Nguồn\b[^\]\n]*)\\\]/gi, '[$1]')
+        .replace(/^(\s*>\s*)\\\[!(LS|ANSWER|LECTURER|VIGNETTE|IMAGE_PENDING|NEEDS_REVIEW)\\\]/gim, '$1[!$2]');
+      state.currentMd = repaired;
+    }
+
+    const parsedObj = window.MedAtlasRenderer?.parseMedicalMarkdown
+      ? window.MedAtlasRenderer.parseMedicalMarkdown(state.currentMd, { sourcesData: state.currentSourcesData })
+      : { html: parseMarkdown(state.currentMd), metadata: {}, headings: [], stats: {} };
+
+    el('spreadContent').innerHTML = noticeHtml + versionBannerHtml + parsedObj.html;
+
+    const verBanner = el('medVersionBanner');
+    if (verBanner) {
+      verBanner.querySelectorAll('[data-ver-pick]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          loadLessonIntoSpread(subject, lesson, { ...options, preferVersion: btn.dataset.verPick });
+        });
+      });
+    }
+
     bindVignetteAccordions();
-    renderToc();
+    if (window.MedAtlasSourceUI) {
+      window.MedAtlasSourceUI.enterLessonMode({
+        subject,
+        lesson,
+        parsed: parsedObj,
+        sourcesData: state.currentSourcesData,
+      });
+    } else {
+      renderToc();
+    }
+    window.MedAtlasRenderer?.enhanceLessonDom(el('spreadContent'), {
+      scrollContainer: document.querySelector('.book-page-right'),
+      tocNav: el('spreadToc'),
+      onEditImage: () => setEditMode(true),
+      onCitationClick: (occId, sid, trigger) => window.MedAtlasSourceUI?.openCitationPopover(occId, sid, trigger),
+    });
+
+    // Phase 7: Development debug metadata (never logged to console, never renders PII)
+    const contentEl = el('spreadContent');
+    state.lessonDebugInfo = {
+      lessonId: lesson.id,
+      sourceType,
+      markdownPath: lesson.file || null,
+      sourceMapPath: sourcesResult?.path || lesson.sourceMap || null,
+      schemaVersion: parsedObj.metadata?.schema_version || state.currentSourcesData?.schema_version || null,
+      contentVersion: hashFn(state.currentMd),
+      hasUserOverride: hasSynced,
+      hasDraft: hasLocal,
+      loadedFromCache: false,
+      headingCount: (parsedObj.headings || []).filter((h) => h.depth >= 2 && h.depth <= 4).length,
+      citationCount: parsedObj.citationIndex?.summary?.totalOccurrences ?? contentEl.querySelectorAll('.med-cite-occ').length,
+      citationSummary: parsedObj.citationIndex?.summary || null,
+      transcriptCount: (state.currentMd.match(/\*\*GHI ÂM LAO P[12]\s*·\s*P[12]-T\d{2}\*\*/g) || []).length,
+      reviewCount: parsedObj.stats?.needsReview ?? contentEl.querySelectorAll('[data-callout="needs_review"]').length,
+      imagePendingCount: parsedObj.stats?.imagePending ?? contentEl.querySelectorAll('[data-callout="image_pending"]').length,
+    };
+    window.MedAtlasLessonDebug = state.lessonDebugInfo;
     window.MedAtlasSmart?.focusPassageInSpread(options.paragraphId || null, {
       subject,
       lesson,
@@ -1047,6 +1275,7 @@ function closeBook() {
   const backdrop = el('bookBackdrop');
   const stage = el('openBookStage');
   if (stage.hidden) return;
+  window.MedAtlasSourceUI?.closePopover?.();
   setEditMode(false);
 
   if (state.currentSubject && state.currentLesson) {
@@ -1144,12 +1373,100 @@ function renderBookmarksDrawer() {
   });
 }
 
+function renderSubjectLessonList(subject) {
+  const lessons = subject?.lessons || [];
+  const lessonsWrap = el('spreadLessons');
+  if (!lessonsWrap) return;
+  if (!lessons.length) {
+    lessonsWrap.innerHTML = '<div class="notebook-empty">Chưa có bài soạn nào trong môn này.</div>';
+    return;
+  }
+  lessonsWrap.innerHTML = lessons.map(l => {
+    const available = window.MedAtlasSubjectDashboard
+      ? window.MedAtlasSubjectDashboard.isLessonAvailable(subject, l)
+      : !l.locked;
+    const done = state.completed.includes(`${subject.id}:${l.id}`);
+    const isActive = state.currentLesson && state.currentLesson.id === l.id;
+    const localTag = l.isLocalLesson || l.isLocalOverride
+      ? '<span class="lesson-local-dot" title="Đã lưu trên thiết bị này">●</span>'
+      : '';
+    const statusTag = !available
+      ? '<span class="lesson-lock-tag" title="Chưa có bài soạn — bấm để soạn bài">🔒</span>'
+      : `${localTag}${done ? '<span class="lesson-done">✓</span>' : ''}`;
+    return `
+      <button class="lesson-btn${isActive ? ' is-active' : ''}${available ? '' : ' is-locked'}" type="button" data-lid="${l.id}" aria-disabled="${available ? 'false' : 'true'}">
+        <span>${l.title}</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;">${statusTag}</span>
+      </button>
+    `;
+  }).join('');
+  lessonsWrap.querySelectorAll('[data-lid]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lesson = lessons.find(x => x.id === btn.dataset.lid);
+      if (!lesson) return;
+      const available = window.MedAtlasSubjectDashboard
+        ? window.MedAtlasSubjectDashboard.isLessonAvailable(subject, lesson)
+        : !lesson.locked;
+      if (!available) {
+        window.MedAtlasComposerUI?.open?.({
+          tab: 'new',
+          triggerEl: btn,
+          prefillTitle: lesson.title,
+        });
+        return;
+      }
+      loadLessonIntoSpread(subject, lesson);
+    });
+  });
+}
+
+function refreshCatalogFromRegistry(affectedSubjectId = null, affectedLessonId = null) {
+  if (!state.staticCatalog) return;
+  state.catalog = window.MedAtlasLessonRegistry
+    ? window.MedAtlasLessonRegistry.mergeCatalog(state.staticCatalog)
+    : state.staticCatalog;
+  renderShelf();
+
+  if (state.currentSubject) {
+    const updatedSubj = getAllSubjects().find(s => s.id === state.currentSubject.id);
+    if (updatedSubj) {
+      state.currentSubject = updatedSubj;
+      renderSubjectLessonList(updatedSubj);
+      if (window.MedAtlasSubjectDashboard?.isActive) {
+        window.MedAtlasSubjectDashboard.activeSubject = updatedSubj;
+        window.MedAtlasSubjectDashboard.render(state.currentSubjectNum || '01');
+      }
+      if (window.MedAtlasSourceUI && typeof window.MedAtlasSourceUI._renderLessonPickerOptions === 'function') {
+        window.MedAtlasSourceUI.subject = updatedSubj;
+        window.MedAtlasSourceUI._renderLessonPickerOptions('');
+      }
+      if (
+        affectedSubjectId === updatedSubj.id &&
+        affectedLessonId &&
+        state.currentLesson &&
+        state.currentLesson.id === affectedLessonId
+      ) {
+        const updatedLesson = (updatedSubj.lessons || []).find(l => l.id === affectedLessonId);
+        if (updatedLesson) {
+          state.currentLesson = updatedLesson;
+        }
+      }
+    }
+  }
+}
+
 async function init() {
   applyTheme(localStorage.getItem('med-atlas-theme') || 'day');
   applyReaderFont();
   setOverviewMode(false);
   const res = await fetch('data/catalog.json?v=' + Date.now());
-  state.catalog = await res.json();
+  state.staticCatalog = await res.json();
+  if (window.MedAtlasLessonRegistry?.hydrate) {
+    await window.MedAtlasLessonRegistry.hydrate();
+    state.catalog = window.MedAtlasLessonRegistry.mergeCatalog(state.staticCatalog);
+  } else {
+    state.catalog = state.staticCatalog;
+  }
   renderShelf();
 
   const themeBtn = el('btnThemeToggle');
@@ -1184,6 +1501,8 @@ async function init() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (window.MedAtlasWordEditor?.isOpen?.()) return;
+      if (el('lessonImportModal') && !el('lessonImportModal').hidden) return;
+      if (el('lessonComposerModal') && !el('lessonComposerModal').hidden) return;
       if (el('ocrModal') && !el('ocrModal').hidden) return;
       closeBook();
       el('bmBackdrop').hidden = true;
@@ -1199,11 +1518,13 @@ async function init() {
     state.readerFontSize = Math.max(14, state.readerFontSize - 1);
     localStorage.setItem('med-atlas-font-size', state.readerFontSize);
     applyReaderFont();
+    el('spreadContent')?._medRecalcToc?.();
   };
   el('btnFontIncrease').onclick = () => {
     state.readerFontSize = Math.min(21, state.readerFontSize + 1);
     localStorage.setItem('med-atlas-font-size', state.readerFontSize);
     applyReaderFont();
+    el('spreadContent')?._medRecalcToc?.();
   };
   el('btnEditLesson').onclick = () => {
     if (!state.currentSubject || !state.currentLesson) return;
@@ -1237,14 +1558,19 @@ async function init() {
   window.MedAtlasApp = {
     getAllSubjects,
     getState: () => state,
+    getLessonDebugInfo: () => state.lessonDebugInfo || null,
     openBook,
     loadLessonIntoSpread,
     closeBook,
     setOverviewMode,
     parseMarkdown,
+    refreshCatalogFromRegistry,
+    renderSubjectLessonList,
     SPINE_THEMES,
   };
   window.MedAtlasSmart?.init();
+  window.MedAtlasLessonImportUI?.init?.();
+  window.MedAtlasComposerUI?.init?.();
 }
 
 init();
