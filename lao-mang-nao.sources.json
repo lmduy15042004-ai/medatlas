@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "lao-mang-nao",
+  "subject_id": "lao",
+  "title": "Lao màng não",
+  "source_mode": "NOTEBOOKLM_STRICT",
+  "notebook_id": "8f19956b-927a-48e0-83bd-c236d21ee31a",
+  "request_id": "req_20261225_ppb7_s4jsq",
+  "workflow_version": "a02-v2.0",
+  "generation_mode": "NEW_LESSON",
+  "parent_revision": null,
+  "generated_at": "2026-12-25T18:35:00+07:00",
+  "sources": [
+    {
+      "source_id": "S01",
+      "display_name": "Giáo trình Bệnh Học Lao PNT 2024 (OCR)",
+      "original_filename": "Bệnh Học Lao",
+      "source_type": "textbook_ocr",
+      "access_status": "READABLE_OCR",
+      "notes": "Chương Lao màng não PDF p.091–p.110 (Trang in 81–100), ARV/HIV PDF p.242, MDR-TBM PDF p.286–p.290."
+    },
+    {
+      "source_id": "S02",
+      "display_name": "Slide bài giảng Lao màng não (OCR)",
+      "original_filename": "LAO MÀNG NÃO - OCR.md",
+      "source_type": "lecture_slide",
+      "access_status": "READABLE_OCR",
+      "notes": "PDF p.003–p.047: Giải phẫu, lâm sàng, chọc dò DNT, Donald 2010, Thwaites NEJM 2004, ca lâm sàng 2."
+    },
+    {
+      "source_id": "S03",
+      "display_name": "Hướng dẫn chẩn đoán, điều trị, dự phòng bệnh lao — Bộ Y Tế 2024 (QĐ 162/QĐ-BYT)",
+      "original_filename": "Hướng dẫn chẩn đoán, điều trị, dự phòng _ Bộ Y Tế 2024_ Mới nhất.pdf",
+      "source_type": "national_guideline",
+      "access_status": "READABLE",
+      "notes": "Phác đồ B1, B2, B2a (6HRZEto), liều trẻ em, MDR-TBM, Corticosteroid."
+    },
+    {
+      "source_id": "S04",
+      "display_name": "Slide Điều trị Lao phác đồ nhạy cảm theo BYT 2024 (PNT)",
+      "original_filename": "Điều trị Lao PĐ nhạy cảm theo BYT - 2024.pptx",
+      "source_type": "lecture_slide",
+      "access_status": "READABLE",
+      "notes": "Slide 10–14: Đối chiếu BYT 2024 vs WHO 2025, B1, B2, B2a, Corticosteroid."
+    },
+    {
+      "source_id": "S05",
+      "display_name": "Slide Phản ứng thuốc lao và hướng xử trí 2025 (PNT)",
+      "original_filename": "PHẢN ỨNG THUỐC LAO VÀ HƯỚNG XỬ TRÍ - 2025pptx_1.pdf",
+      "source_type": "lecture_slide",
+      "access_status": "READABLE",
+      "notes": "Có điểm lệch cũ về chỉ định lao hạch và Streptomycin trong B1 — đã gắn REV-05 đối chiếu QĐ 162."
+    },
+    {
+      "source_id": "S06",
+      "display_name": "Ghi âm bài giảng Lao — Phần 1 (Transcript)",
+      "original_filename": "GHI ÂM LAO P1",
+      "source_type": "lecturer_transcript",
+      "access_status": "FOUND_BUT_PARTIAL",
+      "notes": "Transcript ASR nguyên văn — chứa điểm nhấn thi Y5, Marais, BMRC, tính thấm thuốc, Corticoid trên HIV (+), ca VMNM trồng LMN, trì hoãn ARV."
+    },
+    {
+      "source_id": "S07",
+      "display_name": "Ghi âm bài giảng Lao — Phần 2 (Transcript)",
+      "original_filename": "GHI ÂM LAO P2",
+      "source_type": "lecturer_transcript",
+      "access_status": "FOUND_BUT_PARTIAL",
+      "notes": "Transcript ASR nguyên văn — đính chính lao hạch chuyển từ B1/B2 sang A1/A2."
+    },
+    {
+      "source_id": "S08",
+      "display_name": "Bệnh án mẫu Lao màng não (Đã khử định danh)",
+      "original_filename": "Bệnh án Lao màng não.pdf",
+      "source_type": "student_case",
+      "access_status": "READABLE",
+      "notes": "Bệnh án mẫu sinh viên thực tế tại BV Phạm Ngọc Thạch (BN nữ 46 tuổi, BMRC II, Xpert DNT dương tính); đã khử toàn bộ thông tin định danh."
+    },
+    {
+      "source_id": "S09",
+      "display_name": "Tài liệu Soạn Lâm Sàng Lao (1.-SOẠN-LS-LAO)",
+      "original_filename": "1.-SOẠN-LS-LAO.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Biện luận DNT hướng lao, ngưỡng ADA 9–10 U/L, phân độ BMRC."
+    },
+    {
+      "source_id": "S10",
+      "display_name": "Ghi chú Lâm sàng & Vấn đáp Lao (Anh Thụ / Anh Phúc)",
+      "original_filename": "LAO-ANH-THỤ Anh Phúc.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Chỉ định/chống chỉ định chọc dò DNT, chỉ định CT trước chọc dò, xử trí hạ Na+ máu, Mannitol, phân biệt VMNM cụt đầu, trì hoãn ARV."
+    },
+    {
+      "source_id": "S11",
+      "display_name": "Ghi chú Bệnh án học Lao cấp cứu",
+      "original_filename": "BA học lao cấp cứu huhu.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Phân biệt LMN giai đoạn cấp vs VMNM bằng chọc lại DNT sau 48h Ceftriaxone."
+    }
+  ],
+  "sections": [
+    { "section_id": "1", "title": "1. Mục tiêu học tập", "anchor": "1-muc-tieu-hoc-tap" },
+    { "section_id": "2", "title": "2. Đại cương, Dịch tễ & Sinh bệnh học", "anchor": "2-dai-cuong-dich-te-sinh-benh-hoc" },
+    { "section_id": "3", "title": "3. Lâm sàng & Biến chứng thần kinh", "anchor": "3-lam-sang-bien-chung-than-kinh" },
+    { "section_id": "4", "title": "4. Cận lâm sàng, Tiêu chuẩn Chẩn đoán & Phân độ BMRC", "anchor": "4-can-lam-sang-tieu-chuan-chan-doan-phan-do-bmrc" },
+    { "section_id": "5", "title": "5. Chẩn đoán phân biệt", "anchor": "5-chan-doan-phan-biet" },
+    { "section_id": "6", "title": "6. Điều trị, Xử trí Biến chứng, Theo dõi & Tiên lượng", "anchor": "6-dieu-tri-xu-tri-bien-chung-theo-doi-tien-luong" },
+    { "section_id": "7", "title": "7. Ca lâm sàng giảng viên & Bệnh án mẫu sinh viên (Đã khử định danh)", "anchor": "7-ca-lam-sang-giang-vien-benh-an-mau-sinh-vien-da-khu-dinh-danh" },
+    { "section_id": "8", "title": "8. Tổng kết, Checklist lâm sàng & Ngân hàng Câu hỏi Vấn đáp", "anchor": "8-tong-ket-checklist-lam-sang-ngan-hang-cau-hoi-van-dap" }
+  ],
+  "evidence": [
+    { "evidence_id": "EV-01", "source_id": "S01", "pdf_page": 91, "printed_page": 81, "verification_status": "SUPPORTED", "excerpt": "Mục tiêu học tập, 3 thể lao hệ thần kinh trung ương, tỷ lệ tử vong 100% nếu không điều trị, dịch tễ 100.000 ca/năm." },
+    { "evidence_id": "EV-02", "source_id": "S01", "pdf_page": 92, "printed_page": 82, "verification_status": "SUPPORTED", "excerpt": "Yếu tố nguy cơ, giải phẫu 3 lớp màng não, men pknD và hình thành ổ Rich Foci." },
+    { "evidence_id": "EV-03", "source_id": "S01", "pdf_page": 93, "printed_page": 83, "verification_status": "SUPPORTED", "excerpt": "Vỡ hạt Rich Foci vào khoang dưới nhện, dịch tiết đặc keo nền sọ gây não úng thủy, viêm mạch máu tắc nghẽn, liệt dây TK sọ." },
+    { "evidence_id": "EV-04", "source_id": "S01", "pdf_page": 94, "printed_page": 84, "verification_status": "SUPPORTED", "excerpt": "Triệu chứng cơ năng, thực thể, 3 giai đoạn lâm sàng điển hình (tiền triệu 2–3 tuần, màng não, yếu liệt)." },
+    { "evidence_id": "EV-05", "source_id": "S01", "pdf_page": 95, "printed_page": 85, "verification_status": "SUPPORTED", "excerpt": "Lâm sàng không điển hình, biến chứng não úng thủy (~80%), hạ natri máu (~45%), mất thị lực (~1/4)." },
+    { "evidence_id": "EV-06", "source_id": "S01", "pdf_page": 97, "printed_page": 87, "verification_status": "SUPPORTED", "excerpt": "ADA ngưỡng 9–10 U/L (nhạy 79%, đặc hiệu 91%), độ nhạy AFB 10–50%, cấy <50%, Xpert 20–60%, Xpert Ultra 44–77%, X-quang ngực bất thường 33–72%, lao kê 8,3–24,7%." },
+    { "evidence_id": "EV-07", "source_id": "S01", "pdf_page": 98, "printed_page": 88, "verification_status": "SUPPORTED", "excerpt": "Hình ảnh CT/MRI: tăng bắt thuốc màng não vùng nền, não úng thủy, nhồi máu não, u lao nội sọ." },
+    { "evidence_id": "EV-08", "source_id": "S01", "pdf_page": 101, "printed_page": 91, "verification_status": "SUPPORTED", "excerpt": "Nhồi máu não cấp tăng DWI/giảm ADC tại hạch nền; chẩn đoán theo BYT 2024 và Suzaan Marais." },
+    { "evidence_id": "EV-09", "source_id": "S01", "pdf_page": 104, "printed_page": 94, "verification_status": "PARTIALLY_SUPPORTED", "excerpt": "Bảng 7.1 BMRC hiệu chỉnh và Bảng 8.1 so sánh DNT (có điểm nghi lỗi OCR REV-03, REV-04)." },
+    { "evidence_id": "EV-10", "source_id": "S01", "pdf_page": 106, "printed_page": 96, "verification_status": "SUPPORTED", "excerpt": "Liều B2a trẻ em, phác đồ giảm liều Dexamethasone độ I và độ II–III, Mannitol 20% 1–2 g/kg, dẫn lưu não thất ngoại khoa." },
+    { "evidence_id": "EV-11", "source_id": "S01", "pdf_page": 108, "printed_page": 98, "verification_status": "SUPPORTED", "excerpt": "Theo dõi điều trị (lâm sàng hàng tháng, DNT mỗi 2 tháng), tiên lượng tử vong 55–75% và yếu tố tiên lượng nặng." },
+    { "evidence_id": "EV-12", "source_id": "S01", "pdf_page": 109, "printed_page": 99, "verification_status": "SUPPORTED", "excerpt": "Dự phòng BCG/ARV và bộ 7 câu hỏi lượng giá cuối bài." },
+    { "evidence_id": "EV-13", "source_id": "S01", "pdf_page": 242, "printed_page": 232, "verification_status": "SUPPORTED", "excerpt": "Thời điểm khởi động ARV cho LMN mới phát hiện HIV: có thể trì hoãn sau 4–8 tuần điều trị lao." },
+    { "evidence_id": "EV-14", "source_id": "S02", "pdf_page": 26, "verification_status": "SUPPORTED", "excerpt": "Donald (2010): Tính thấm DNT của H và Z tốt nhất, R thấp, E và S kém." },
+    { "evidence_id": "EV-15", "source_id": "S03", "verification_status": "SUPPORTED", "excerpt": "QĐ 162/QĐ-BYT 2024: Phác đồ B1 (2HRZE/10RHE), B2 (2HRZE/10RH), B2a (6HRZEto không chỉ định HIV), phác đồ MDR-TBM Lfx Lzd Cs + nhóm C." },
+    { "evidence_id": "EV-16", "source_id": "S08", "verification_status": "SUPPORTED", "excerpt": "Bệnh án mẫu BN nữ 46 tuổi, BMRC II, DNT BC 6/µL (Lympho 83%), Protein 1,9785 g/L, Glucose 1,03 mmol/L, Xpert DNT (+)." }
+  ],
+  "transcripts": [
+    { "transcript_id": "P1-T01", "source_id": "S06", "anchor": "med-tr-P1-T01", "topic": "Trọng tâm ôn thi Y5 và 3 thể lao hệ TKTW" },
+    { "transcript_id": "P1-T02", "source_id": "S06", "anchor": "med-tr-P1-T02", "topic": "Lý do dùng thuật ngữ Lao não – màng não" },
+    { "transcript_id": "P1-T03", "source_id": "S06", "anchor": "med-tr-P1-T03", "topic": "Chọc dò DNT là bắt buộc & chống chỉ định tương đối" },
+    { "transcript_id": "P1-T04", "source_id": "S06", "anchor": "med-tr-P1-T04", "topic": "Cơ chế 4 hình ảnh đặc trưng trên MRI sọ não" },
+    { "transcript_id": "P1-T05", "source_id": "S06", "anchor": "med-tr-P1-T05", "topic": "Lưu ý sống còn khi chấm thang điểm Marais 2010" },
+    { "transcript_id": "P1-T06", "source_id": "S06", "anchor": "med-tr-P1-T06", "topic": "Mẹo phân biệt sinh hóa – tế bào DNT giữa Lao, Vi trùng, Nấm, Virus" },
+    { "transcript_id": "P1-T07", "source_id": "S06", "anchor": "med-tr-P1-T07", "topic": "Thứ tự thấm DNT của H, Z, R, E và thay đổi QĐ 162 vs QĐ 1314" },
+    { "transcript_id": "P1-T09", "source_id": "S06", "anchor": "med-tr-P1-T09", "topic": "Chọc lại DNT sau 48h & ca thực tế VMNM trồng lên LMN tại BV PNT" },
+    { "transcript_id": "P1-T10", "source_id": "S06", "anchor": "med-tr-P1-T10", "topic": "Nghiên cứu 05TB và cập nhật NEJM về Corticoid ở BN HIV dương" },
+    { "transcript_id": "P1-T11", "source_id": "S06", "anchor": "med-tr-P1-T11", "topic": "Phác đồ B2a (6HRZEto) và bẫy thi trắc nghiệm HIV dương" },
+    { "transcript_id": "P1-T12", "source_id": "S06", "anchor": "med-tr-P1-T12", "topic": "Trì hoãn ARV 4–8 tuần để phòng tránh IRIS thần kinh" },
+    { "transcript_id": "P1-T13", "source_id": "S06", "anchor": "med-tr-P1-T13", "topic": "Phân tích từng bước Tình huống lâm sàng 1 (393 tế bào, LYM 18,8% → chuyển Lympho sau 48h)" },
+    { "transcript_id": "P2-T01", "source_id": "S07", "anchor": "med-tr-P2-T01", "topic": "Đính chính Lao hạch không còn dùng phác đồ B1/B2 mà dùng A1/A2" }
+  ],
+  "questions": [
+    { "question_id": "Q01", "question_text": "Lao hệ thần kinh trung ương gồm những thể lâm sàng nào? Vì sao hướng dẫn Bộ Y tế thường dùng cụm từ 'lao não – màng não'?", "origin": "LECTURER", "section_ids": ["2"], "source_ids": ["S01", "S06"], "has_answer": true },
+    { "question_id": "Q02", "question_text": "Giải thích cơ chế hình thành 3 biến chứng kinh điển của lao màng não (não úng thủy, nhồi máu não, hạ natri máu) xuất phát từ ổ Rich Foci và dịch tiết vùng nền sọ?", "origin": "ORAL_EXAM", "section_ids": ["2"], "source_ids": ["S01", "S10"], "has_answer": true },
+    { "question_id": "Q03", "question_text": "Lao màng não điển hình diễn tiến qua mấy giai đoạn? Những thể lâm sàng không điển hình nào dễ gây chẩn đoán nhầm?", "origin": "TEXTBOOK", "section_ids": ["3"], "source_ids": ["S01"], "has_answer": true },
+    { "question_id": "Q04", "question_text": "Tại sao bệnh nhân lao màng não đang điều trị ổn định lại đột ngột co giật hoặc tri giác xấu đi? Cần loại trừ những biến chứng cấp cứu nào?", "origin": "CLINICAL_REVIEW", "section_ids": ["3", "6"], "source_ids": ["S01", "S06", "S10"], "has_answer": true },
+    { "question_id": "Q05", "question_text": "Chọc dò dịch não tủy có bắt buộc để chẩn đoán lao màng não không? Khi nào bắt buộc phải chụp CT sọ não trước khi chọc dò DNT?", "origin": "ORAL_EXAM", "section_ids": ["4"], "source_ids": ["S02", "S06", "S10"], "has_answer": true },
+    { "question_id": "Q06", "question_text": "Trình bày đặc điểm dịch não tủy điển hình của lao màng não. Tại sao xét nghiệm vi sinh âm tính vẫn không loại trừ được lao màng não?", "origin": "ORAL_EXAM", "section_ids": ["4"], "source_ids": ["S01", "S09"], "has_answer": true },
+    { "question_id": "Q07", "question_text": "Bệnh nhân nam 32 tuổi đau đầu 2 tuần, yếu tay phải 2/5, GCS 15 điểm, Xpert DNT (+): xếp giai đoạn BMRC mấy và liều Dexamethasone khởi đầu là bao nhiêu?", "origin": "TEXTBOOK", "section_ids": ["4", "6"], "source_ids": ["S01"], "has_answer": true },
+    { "question_id": "Q08", "question_text": "Khi đứng trước một ca dịch não tủy giai đoạn sớm ưu thế Neutrophil, làm thế nào để phân biệt Lao màng não giai đoạn sớm với Viêm màng não mủ cụt đầu?", "origin": "ORAL_EXAM", "section_ids": ["5"], "source_ids": ["S06", "S10", "S11"], "has_answer": true },
+    { "question_id": "Q09", "question_text": "Xếp thứ tự khả năng thấm qua hàng rào máu não của 4 thuốc lao hàng một (H, R, Z, E). Điểm khác biệt giữa QĐ 162/QĐ-BYT 2024 và QĐ 1314 cũ về Streptomycin và lao hạch trong B1 là gì?", "origin": "LECTURER", "section_ids": ["6"], "source_ids": ["S02", "S03", "S06", "S07"], "has_answer": true },
+    { "question_id": "Q10", "question_text": "Phác đồ B2a (6HRZEto) có điểm gì mới và chống chỉ định quan trọng nhất nào hay ra thi trắc nghiệm?", "origin": "LECTURER", "section_ids": ["6"], "source_ids": ["S03", "S04", "S06"], "has_answer": true },
+    { "question_id": "Q11", "question_text": "Trình bày phác đồ giảm liều Dexamethasone theo giai đoạn BMRC và cập nhật nghiên cứu mới về hiệu quả corticoid trên bệnh nhân đồng nhiễm HIV?", "origin": "LECTURER", "section_ids": ["6"], "source_ids": ["S01", "S06"], "has_answer": true },
+    { "question_id": "Q12", "question_text": "Bệnh nhân lao màng não mới phát hiện nhiễm HIV (chưa dùng ARV) thì khởi động ARV ở thời điểm nào và vì sao?", "origin": "ORAL_EXAM", "section_ids": ["6"], "source_ids": ["S01", "S06", "S10"], "has_answer": true },
+    { "question_id": "Q13", "question_text": "Dấu hiệu tổn thương thường gặp trên MRI sọ não ở người bệnh lao màng não, TRỪ MỘT (Não úng thủy / Nhồi máu não / Tăng bắt thuốc màng não / Áp-xe não)?", "origin": "TEXTBOOK", "section_ids": ["4", "8"], "source_ids": ["S01"], "has_answer": true },
+    { "question_id": "Q14", "question_text": "Vị trí nhồi máu não thường gặp nhất trong lao màng não là ở đâu?", "origin": "TEXTBOOK", "section_ids": ["3", "8"], "source_ids": ["S01"], "has_answer": true },
+    { "question_id": "Q15", "question_text": "Mannitol trong điều trị lao màng não không được chỉ định trong trường hợp nào?", "origin": "TEXTBOOK", "section_ids": ["6", "8"], "source_ids": ["S01", "S10"], "has_answer": true },
+    { "question_id": "Q16", "question_text": "Trong Tình huống lâm sàng 1, bệnh nhân đang điều trị lao phổi xuất hiện đau đầu – sốt bán cấp 10 ngày, DNT lần 1 có 393 tế bào/µL nhưng Lympho chỉ 18,8% (Neutrophil ~81,2%). Biện luận từng bước thế nào để không bỏ sót Lao màng não giai đoạn sớm?", "origin": "LECTURER", "section_ids": ["4", "7"], "source_ids": ["S02", "S06"], "has_answer": true }
+  ],
+  "clinical_cases": [
+    {
+      "case_id": "CASE-01",
+      "case_type": "lecturer_case",
+      "learning_priority": 1,
+      "title": "Tình huống lâm sàng 1 — Lao màng não giai đoạn sớm ưu thế Neutrophil (393 tế bào, LYM 18,8% → chuyển Lympho sau 48h, BVND 115)",
+      "source_ids": ["S02", "S06"]
+    },
+    {
+      "case_id": "CASE-02",
+      "case_type": "lecturer_case",
+      "learning_priority": 1,
+      "title": "Tình huống lâm sàng 2 — Nam 45 tuổi · Sốt 4 tháng, chẩn đoán nhầm viêm xoang/gout cấp · VMNM bội nhiễm trồng lên LMN (BV Chợ Rẫy → BV PNT)",
+      "source_ids": ["S02", "S06"],
+      "deidentified": true
+    },
+    {
+      "case_id": "CASE-03",
+      "case_type": "student_case",
+      "learning_priority": 2,
+      "title": "Bệnh án mẫu — Nữ 46 tuổi · Đau đầu 20 ngày · Liệt VII (T), tổn thương VIII (T), Babinski (+) P · DNT 6 BC/µL · Xpert DNT (+)",
+      "source_ids": ["S08"],
+      "deidentified": true
+    }
+  ],
+  "figures": [
+    { "figure_id": "IMG-001", "status": "IMAGE_PENDING", "source_id": "S01", "location": "PDF p.093 / Trang in 83", "caption": "Hình 3.1 Sơ đồ sinh bệnh học lao màng não (ổ Rich Foci)" },
+    { "figure_id": "IMG-002", "status": "IMAGE_PENDING", "source_id": "S01", "location": "PDF p.098", "caption": "Hình 5.1 CT sọ não có cản quang: tăng quang bể đáy và não úng thủy" },
+    { "figure_id": "IMG-003", "status": "IMAGE_PENDING", "source_id": "S01", "location": "PDF p.099–p.100", "caption": "Hình 5.3 & 5.4 MRI não úng thủy và tắc cống não" },
+    { "figure_id": "IMG-004", "status": "IMAGE_PENDING", "source_id": "S01", "location": "PDF p.100–p.101", "caption": "Hình 5.5 & 5.6 MRI u lao nội sọ vòng nhẫn và nhồi máu não cấp hạch nền (DWI/ADC)" },
+    { "figure_id": "IMG-005", "status": "IMAGE_PENDING", "source_id": "S04", "location": "Slide 10–14", "caption": "Bảng tổng hợp phác đồ B1, B2, B2a và đối chiếu BYT 2024 vs WHO 2025" }
+  ],
+  "tables": [
+    { "table_id": "TBL-01", "title": "Triệu chứng cơ năng & thực thể Lao màng não", "section_id": "3" },
+    { "table_id": "TBL-02", "title": "Bảng biện luận Dịch não tủy toàn diện & các bẫy lâm sàng", "section_id": "4" },
+    { "table_id": "TBL-03", "title": "Đánh giá giai đoạn lao màng não theo BMRC hiệu chỉnh", "section_id": "4" },
+    { "table_id": "TBL-04", "title": "So sánh Dịch não tủy trong các nhiễm trùng hệ TKTW", "section_id": "5" },
+    { "table_id": "TBL-05", "title": "Phác đồ kháng lao nhạy cảm B1, B2, B2a theo QĐ 162/QĐ-BYT 2024", "section_id": "6" },
+    { "table_id": "TBL-06", "title": "Phác đồ giảm liều Dexamethasone theo giai đoạn BMRC", "section_id": "6" },
+    { "table_id": "TBL-07", "title": "Diễn tiến DNT qua 3 lần chọc trong Tình huống lâm sàng 2 (VMNM trồng lên LMN)", "section_id": "7" }
+  ],
+  "flowcharts": [
+    { "flowchart_id": "FC-01", "title": "Lưu đồ sinh bệnh học từ ổ Rich Foci đến các biến chứng nền sọ", "section_id": "2" }
+  ],
+  "review_items": [
+    { "review_id": "REV-01", "severity": "medium", "source_id": "S02", "reason": "Bản OCR slide PDF p.006 ghi 'Liệt dây thần kinh sọ III, VI, VI' (nghi lặp VI thay cho VII)." },
+    { "review_id": "REV-02", "severity": "high", "source_id": "S01", "reason": "Bảng điểm chi tiết Marais 2010 tại PDF p.102–p.103 bị nhiễu OCR cục bộ — cần đối chiếu PDF gốc để tra đủ điểm từng dòng." },
+    { "review_id": "REV-03", "severity": "medium", "source_id": "S01", "reason": "BMRC PDF p.104 ghi Độ II là GCS 11–14 và Độ III là GCS < 10 (nghi lỗi OCR dấu < thay cho ≤; tài liệu S09/S10 ghi Độ II là 10–14)." },
+    { "review_id": "REV-04", "severity": "low", "source_id": "S01", "reason": "Bảng 8.1 OCR PDF p.104 ghi đơn vị áp lực DNT là 'mmHg' thay vì 'mmH₂O'." },
+    { "review_id": "REV-05", "severity": "high", "source_id": "S03", "reason": "Khác biệt giữa tài liệu cũ (S01 p.105, S05) và QĐ 162/QĐ-BYT 2024 (S03, S06, S07) về lao hạch (chuyển sang A1/A2) và Streptomycin (thêm thành 5 thuốc chứ không thay E)." },
+    { "review_id": "REV-06", "severity": "medium", "source_id": "S02", "reason": "Tình huống lâm sàng 1 (PDF p.042, p.044) bị nhiễu OCR ở một số ô số liệu (Glucose DNT 2.07 vs 2.87, Protein DNT, VAS 4/10 vs 5/10)." },
+    { "review_id": "REV-07", "severity": "medium", "source_id": "S02", "reason": "Tình huống lâm sàng 2 (PDF p.047, p.049) bị nhiễu OCR tại các ô TC-BF#, WBC-BF, LYM% ngày 25/05 và LACTATE ngày 15/06." }
+  ],
+  "study_modes": {
+    "single_markdown_source": true,
+    "supported_modes": ["focused", "standard", "verify"]
+  },
+  "audit": {
+    "audit_status": "AUDITED_WITH_WARNINGS",
+    "pass_1_structure_and_citations": "PASS",
+    "pass_2_integrity_and_deidentification": "PASS_WITH_WARNINGS",
+    "notes": "Còn 5 mục NEEDS_REVIEW (lỗi OCR bảng nguồn gốc và điểm mâu thuẫn tài liệu cũ–mới) và 5 vị trí IMAGE_PENDING chờ sinh viên chèn hình gốc; 2 transcript là ASR bán phần."
+  }
+}

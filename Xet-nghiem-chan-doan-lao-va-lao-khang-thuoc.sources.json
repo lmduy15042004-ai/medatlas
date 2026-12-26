@@ -1,0 +1,2176 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "xet-nghiem-lao-va-lao-khang-thuoc",
+  "subject_id": "lao",
+  "title": "Xét nghiệm chẩn đoán lao và lao kháng thuốc",
+  "source_mode": "NOTEBOOKLM_STRICT",
+  "notebook_id": "8f19956b-927a-48e0-83bd-c236d21ee31a",
+  "sources": [
+    {
+      "source_id": "S01",
+      "original_filename": "BỆNH HỌC LAO PNT 2024.pdf",
+      "display_name": "Bệnh Học Lao",
+      "source_type": "textbook_ocr",
+      "original_source_id": "BỆNH HỌC LAO PNT 2024.pdf",
+      "notebook_source_id": "56517aee-2906-43ce-b370-bb1633713e13",
+      "author": "Đặng Thị Minh Hà; Phan Thượng Đạt; Nguyễn Đình Thắng (Chủ biên: Nguyễn Hữu Lân, Nguyễn Đình Thắng)",
+      "year": 2024,
+      "access_status": "READABLE_OCR",
+      "extraction_method": "client_side_tesseract_ocr_md"
+    },
+    {
+      "source_id": "S02",
+      "original_filename": "Hướng dẫn chẩn đoán, điều trị, dự phòng _ Bộ Y Tế 2024_ Mới nhất.pdf",
+      "display_name": "Hướng dẫn chẩn đoán, điều trị, dự phòng _ Bộ Y Tế 2024_ Mới nhất.pdf",
+      "source_type": "national_guideline",
+      "original_source_id": null,
+      "notebook_source_id": "e0f4bdb5-fc9f-4c86-be5e-c44800772af4",
+      "author": "Bộ Y tế (QĐ 162/QĐ-BYT)",
+      "year": 2024,
+      "access_status": "READABLE",
+      "extraction_method": "native_pdf_text"
+    },
+    {
+      "source_id": "S03",
+      "original_filename": "XÉT NGHIỆM VI CHẨN ĐOÁN LAO.pptx",
+      "display_name": "XÉT NGHIỆM VI CHẨN ĐOÁN LAO.pptx",
+      "source_type": "lecture_slide",
+      "original_source_id": null,
+      "notebook_source_id": "b0357177-2f51-4e09-aabc-b0e5cd8dde43",
+      "author": "Bộ môn Lao và Bệnh phổi — ĐHYK Phạm Ngọc Thạch",
+      "year": null,
+      "access_status": "READABLE",
+      "extraction_method": "pptx_text"
+    },
+    {
+      "source_id": "S04",
+      "original_filename": "Chẩn đoán Lao phổi - 2026.pptx",
+      "display_name": "Chẩn đoán Lao phổi - 2026.pptx",
+      "source_type": "lecture_slide",
+      "original_source_id": null,
+      "notebook_source_id": "a985af53-fb25-455f-8918-5e146abbcc3d",
+      "author": "ThS. BS. CKII Nguyễn Đình Thắng",
+      "year": 2026,
+      "access_status": "READABLE",
+      "extraction_method": "pptx_text"
+    },
+    {
+      "source_id": "S05",
+      "original_filename": "Điều trị Lao PĐ nhạy cảm theo BYT - 2024.pptx",
+      "display_name": "Điều trị Lao PĐ nhạy cảm theo BYT - 2024.pptx",
+      "source_type": "lecture_slide",
+      "original_source_id": null,
+      "notebook_source_id": "9aab4546-5b66-4047-bc9b-93d01aae2ca5",
+      "author": "ThS. BS. CKII Nguyễn Đình Thắng",
+      "year": 2024,
+      "access_status": "READABLE",
+      "extraction_method": "pptx_text"
+    },
+    {
+      "source_id": "S06",
+      "original_filename": "GHI ÂM LAO P1",
+      "display_name": "GHI ÂM LAO P1",
+      "source_type": "lecturer_transcript",
+      "original_source_id": null,
+      "notebook_source_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "author": "Giảng viên Bộ môn Lao và Bệnh phổi",
+      "year": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "extraction_method": "notebooklm_rag_chunks"
+    },
+    {
+      "source_id": "S07",
+      "original_filename": "GHI ÂM LAO P2",
+      "display_name": "GHI ÂM LAO P2",
+      "source_type": "lecturer_transcript",
+      "original_source_id": null,
+      "notebook_source_id": "ef9c182f-51ee-428d-a267-ad1ebaa735f5",
+      "author": "Giảng viên Bộ môn Lao và Bệnh phổi",
+      "year": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "extraction_method": "notebooklm_rag_chunks"
+    },
+    {
+      "source_id": "S08",
+      "original_filename": "5.-CỐ-GẮNG-QUA-LAO.pdf",
+      "display_name": "5.-CỐ-GẮNG-QUA-LAO.pdf",
+      "source_type": "question_bank",
+      "original_source_id": null,
+      "notebook_source_id": "85de4f72-b9e5-424c-b308-7d726238cda6",
+      "author": null,
+      "year": null,
+      "access_status": "READABLE",
+      "extraction_method": "native_pdf_text"
+    },
+    {
+      "source_id": "S09",
+      "original_filename": "NOTE_20LS_20LAO.pdf",
+      "display_name": "NOTE_20LS_20LAO.pdf",
+      "source_type": "question_bank",
+      "original_source_id": null,
+      "notebook_source_id": "57d0d14a-0ae1-4e96-8843-2c171a7a84cf",
+      "author": null,
+      "year": null,
+      "access_status": "READABLE",
+      "extraction_method": "native_pdf_text"
+    },
+    {
+      "source_id": "S10",
+      "original_filename": "4.-CÂU-HỎI-VẤN-ĐÁP-anh-THỤ.pdf",
+      "display_name": "4.-CÂU-HỎI-VẤN-ĐÁP-anh-THỤ.pdf",
+      "source_type": "question_bank",
+      "original_source_id": null,
+      "notebook_source_id": "2da91c5e-7d63-439d-a3b8-0fb6382c4b4a",
+      "author": null,
+      "year": null,
+      "access_status": "READABLE",
+      "extraction_method": "native_pdf_text"
+    },
+    {
+      "source_id": "S11",
+      "original_filename": "TỔNG HỢP LAO.pdf",
+      "display_name": "TỔNG HỢP LAO.pdf",
+      "source_type": "question_bank",
+      "original_source_id": null,
+      "notebook_source_id": "eafeb231-d443-449d-9c9f-e4c343628f3a",
+      "author": null,
+      "year": null,
+      "access_status": "READABLE",
+      "extraction_method": "native_pdf_text"
+    },
+    {
+      "source_id": "S12",
+      "original_filename": "BA học lao cấp cứu huhu.pdf",
+      "display_name": "BA học lao cấp cứu huhu.pdf",
+      "source_type": "question_bank",
+      "original_source_id": null,
+      "notebook_source_id": "cd226c1a-ebc3-4f59-8a97-e66a9c821a99",
+      "author": null,
+      "year": null,
+      "access_status": "READABLE",
+      "extraction_method": "native_pdf_text"
+    },
+    {
+      "source_id": "S13",
+      "original_filename": "LS_20LAO_SV_CO_CC_81_20NOTE.pdf",
+      "display_name": "LS_20LAO_SV_CO_CC_81_20NOTE.pdf",
+      "source_type": "question_bank",
+      "original_source_id": null,
+      "notebook_source_id": "307bbefa-c69c-429b-8685-34ebeb36c2e5",
+      "author": null,
+      "year": null,
+      "access_status": "READABLE",
+      "extraction_method": "native_pdf_text"
+    },
+    {
+      "source_id": "S14",
+      "original_filename": "Nhóm 8 - BA Lao Phổi AFB+.docx",
+      "display_name": "Nhóm 8 - BA Lao Phổi AFB+.docx",
+      "source_type": "student_case",
+      "original_source_id": null,
+      "notebook_source_id": "6cd323b0-727f-4841-8844-26e13e2e1d2a",
+      "author": null,
+      "year": 2026,
+      "access_status": "READABLE",
+      "extraction_method": "docx_text"
+    },
+    {
+      "source_id": "S15",
+      "original_filename": "BỆNH ÁN LAO PHỔI _ HIV - NHÓM 7 - ĐỢT 5.pdf",
+      "display_name": "BỆNH ÁN LAO PHỔI _ HIV - NHÓM 7 - ĐỢT 5.pdf",
+      "source_type": "student_case",
+      "original_source_id": null,
+      "notebook_source_id": "9252dde8-aed9-4439-9460-f46c9ea05c50",
+      "author": null,
+      "year": 2026,
+      "access_status": "READABLE",
+      "extraction_method": "native_pdf_text"
+    },
+    {
+      "source_id": "S16",
+      "original_filename": "BỆNH ÁN LAO - ĐTĐ - Đợt 5.pdf",
+      "display_name": "BỆNH ÁN LAO - ĐTĐ - Đợt 5.pdf",
+      "source_type": "student_case",
+      "original_source_id": null,
+      "notebook_source_id": "75e14855-b89f-4040-9d5f-5c88807a9c3f",
+      "author": null,
+      "year": 2026,
+      "access_status": "READABLE",
+      "extraction_method": "native_pdf_text"
+    },
+    {
+      "source_id": "S17",
+      "original_filename": "Bệnh án Lao màng não.pdf",
+      "display_name": "Bệnh án Lao màng não.pdf",
+      "source_type": "student_case",
+      "original_source_id": null,
+      "notebook_source_id": "7741de7d-f557-414f-ad15-fb727f7a63b8",
+      "author": null,
+      "year": 2026,
+      "access_status": "READABLE",
+      "extraction_method": "native_pdf_text"
+    },
+    {
+      "source_id": "S18",
+      "original_filename": "BA THI CUỐI ĐỢT.pdf",
+      "display_name": "BA THI CUỐI ĐỢT.pdf",
+      "source_type": "student_case",
+      "original_source_id": null,
+      "notebook_source_id": "380a84cb-0934-41f1-87a0-9450aa2adf9a",
+      "author": null,
+      "year": 2026,
+      "access_status": "READABLE",
+      "extraction_method": "native_pdf_text"
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "S-1",
+      "parent_id": null,
+      "heading": "1. Mục tiêu học tập",
+      "anchor": "1-muc-tieu-hoc-tap",
+      "evidence_ids": [
+        "EV-01"
+      ],
+      "transcript_ids": [],
+      "question_ids": [],
+      "case_ids": [],
+      "figure_ids": [],
+      "review_ids": []
+    },
+    {
+      "section_id": "S-2",
+      "parent_id": null,
+      "heading": "2. Tổng quan xét nghiệm vi sinh & Nguyên tắc lấy bệnh phẩm lâm sàng",
+      "anchor": "2-tong-quan-xet-nghiem-vi-sinh-nguyen-tac-lay-benh-pham-lam-sang",
+      "evidence_ids": [
+        "EV-02",
+        "EV-03"
+      ],
+      "transcript_ids": [
+        "P1-T01",
+        "P1-T02",
+        "P1-T03",
+        "P1-T12"
+      ],
+      "question_ids": [
+        "Q01",
+        "Q05"
+      ],
+      "case_ids": [],
+      "figure_ids": [],
+      "review_ids": [
+        "REV-01"
+      ]
+    },
+    {
+      "section_id": "S-3",
+      "parent_id": null,
+      "heading": "3. Các xét nghiệm vi sinh chẩn đoán bệnh lao ban đầu",
+      "anchor": "3-cac-xet-nghiem-vi-sinh-chan-doan-benh-lao-ban-dau",
+      "evidence_ids": [
+        "EV-04",
+        "EV-05",
+        "EV-06",
+        "EV-07",
+        "EV-08"
+      ],
+      "transcript_ids": [
+        "P1-T04",
+        "P1-T06",
+        "P1-T08",
+        "P1-T09",
+        "P1-T11",
+        "P1-T17",
+        "P2-T03",
+        "P2-T05"
+      ],
+      "question_ids": [
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q14",
+        "Q21"
+      ],
+      "case_ids": [
+        "BA-01",
+        "BA-06"
+      ],
+      "figure_ids": [
+        "IMG-001",
+        "IMG-002",
+        "IMG-003",
+        "IMG-004"
+      ],
+      "review_ids": [
+        "REV-02",
+        "REV-03",
+        "REV-04"
+      ]
+    },
+    {
+      "section_id": "S-4",
+      "parent_id": null,
+      "heading": "4. Xét nghiệm chẩn đoán lao kháng thuốc",
+      "anchor": "4-xet-nghiem-chan-doan-lao-khang-thuoc",
+      "evidence_ids": [
+        "EV-09",
+        "EV-10",
+        "EV-11",
+        "EV-12"
+      ],
+      "transcript_ids": [
+        "P1-T07",
+        "P1-T10",
+        "P1-T13",
+        "P2-T01",
+        "P2-T02"
+      ],
+      "question_ids": [
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11"
+      ],
+      "case_ids": [
+        "CL-00"
+      ],
+      "figure_ids": [
+        "IMG-005"
+      ],
+      "review_ids": [
+        "REV-05",
+        "REV-06"
+      ]
+    },
+    {
+      "section_id": "S-5",
+      "parent_id": null,
+      "heading": "5. Xét nghiệm chẩn đoán nhiễm lao (Lao tiềm ẩn — LTBI)",
+      "anchor": "5-xet-nghiem-chan-doan-nhiem-lao-lao-tiem-an-ltbi",
+      "evidence_ids": [
+        "EV-13",
+        "EV-14"
+      ],
+      "transcript_ids": [
+        "P1-T14"
+      ],
+      "question_ids": [
+        "Q15"
+      ],
+      "case_ids": [],
+      "figure_ids": [],
+      "review_ids": []
+    },
+    {
+      "section_id": "S-6",
+      "parent_id": null,
+      "heading": "6. Ứng dụng lâm sàng: Diễn giải tình huống khó & Theo dõi đáp ứng điều trị",
+      "anchor": "6-ung-dung-lam-sang-dien-giai-tinh-huong-kho-theo-doi-dap-ung-dieu-tri",
+      "evidence_ids": [
+        "EV-15",
+        "EV-16",
+        "EV-17",
+        "EV-18"
+      ],
+      "transcript_ids": [
+        "P1-T05",
+        "P1-T15",
+        "P1-T16",
+        "P2-T04",
+        "P2-T06"
+      ],
+      "question_ids": [
+        "Q07",
+        "Q12",
+        "Q13",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q22"
+      ],
+      "case_ids": [
+        "CL-01",
+        "BA-04",
+        "BA-03",
+        "BA-07"
+      ],
+      "figure_ids": [],
+      "review_ids": [
+        "REV-07"
+      ]
+    },
+    {
+      "section_id": "S-7",
+      "parent_id": null,
+      "heading": "7. Tổng kết các điểm cốt lõi cần nhớ",
+      "anchor": "7-tong-ket-cac-diem-cot-loi-can-nho",
+      "evidence_ids": [
+        "EV-02",
+        "EV-04",
+        "EV-11",
+        "EV-15",
+        "EV-18"
+      ],
+      "transcript_ids": [
+        "P1-T04",
+        "P1-T08",
+        "P1-T12",
+        "P1-T13",
+        "P1-T14",
+        "P1-T15",
+        "P2-T01",
+        "P2-T04"
+      ],
+      "question_ids": [],
+      "case_ids": [],
+      "figure_ids": [],
+      "review_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-01",
+      "source_id": "S01",
+      "section_ids": [
+        "S-1"
+      ],
+      "pdf_page": 31,
+      "printed_page": 21,
+      "slide_number": null,
+      "paragraph": "01",
+      "line_start": null,
+      "line_end": null,
+      "heading": "Mục tiêu học tập",
+      "locator_excerpt": "Liệt kê các xét nghiệm vi sinh trong chẩn đoán bệnh lao, lao kháng thuốc và lao tiềm ẩn",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "ocr_text_check"
+    },
+    {
+      "evidence_id": "EV-02",
+      "source_id": "S02",
+      "section_ids": [
+        "S-2",
+        "S-7"
+      ],
+      "pdf_page": null,
+      "printed_page": null,
+      "slide_number": null,
+      "paragraph": null,
+      "line_start": null,
+      "line_end": null,
+      "heading": "Mục 3.2.2 Chẩn đoán xác định lao phổi",
+      "locator_excerpt": "Có bằng chứng vi khuẩn: tìm thấy bằng chứng vi khuẩn lao khi thực hiện một trong các kỹ thuật vi sinh sau",
+      "locator_grade": "B",
+      "verification_status": "SUPPORTED",
+      "verification_method": "native_pdf_check"
+    },
+    {
+      "evidence_id": "EV-03",
+      "source_id": "S04",
+      "section_ids": [
+        "S-2"
+      ],
+      "pdf_page": null,
+      "printed_page": null,
+      "slide_number": 39,
+      "paragraph": null,
+      "line_start": null,
+      "line_end": null,
+      "heading": "Chẩn đoán xác định lao phổi",
+      "locator_excerpt": "1. Lao có bằng chứng vi khuẩn học ... 2. Lao không có bằng chứng vi khuẩn",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "slide_text_check"
+    },
+    {
+      "evidence_id": "EV-04",
+      "source_id": "S01",
+      "section_ids": [
+        "S-3",
+        "S-7"
+      ],
+      "pdf_page": 35,
+      "printed_page": 25,
+      "slide_number": null,
+      "paragraph": "01",
+      "line_start": null,
+      "line_end": null,
+      "heading": "Bảng 2.3 Ưu điểm và khuyết điểm soi tìm AFB",
+      "locator_excerpt": "Đơn giản, có kết quả nhanh, rẻ tiền ... Không thể phân biệt vi khuẩn sống hay chết",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "ocr_and_slide_cross_check"
+    },
+    {
+      "evidence_id": "EV-05",
+      "source_id": "S04",
+      "section_ids": [
+        "S-3"
+      ],
+      "pdf_page": null,
+      "printed_page": null,
+      "slide_number": 35,
+      "paragraph": null,
+      "line_start": null,
+      "line_end": null,
+      "heading": "Kết quả xét nghiệm AFB nhuộm huỳnh quang",
+      "locator_excerpt": "0 AFB/ 1 dòng ... >100 AFB/ 1 VT (soi ít nhất 4 VT) 3+",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "slide_text_check"
+    },
+    {
+      "evidence_id": "EV-06",
+      "source_id": "S01",
+      "section_ids": [
+        "S-3"
+      ],
+      "pdf_page": 37,
+      "printed_page": 27,
+      "slide_number": null,
+      "paragraph": "01",
+      "line_start": null,
+      "line_end": null,
+      "heading": "Bảng 2.4 Ưu và khuyết điểm của các phương pháp cấy",
+      "locator_excerpt": "Phân biệt vi khuẩn sống hay xác vi khuẩn ... cấy lỏng có độ nhạy cao hơn cấy đặc khoảng 10%",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "ocr_and_slide_cross_check"
+    },
+    {
+      "evidence_id": "EV-07",
+      "source_id": "S01",
+      "section_ids": [
+        "S-3"
+      ],
+      "pdf_page": 49,
+      "printed_page": 39,
+      "slide_number": null,
+      "paragraph": "02",
+      "line_start": null,
+      "line_end": null,
+      "heading": "Bảng 5.6 Giá trị chẩn đoán của Xpert MTB/RIF",
+      "locator_excerpt": "độ nhạy 88 (84-92) ... soi âm 68 (61-74) ... Ultra cao hơn Xpert MTB/RIF 5%",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "ocr_and_transcript_cross_check"
+    },
+    {
+      "evidence_id": "EV-08",
+      "source_id": "S01",
+      "section_ids": [
+        "S-3"
+      ],
+      "pdf_page": 40,
+      "printed_page": 30,
+      "slide_number": null,
+      "paragraph": "01",
+      "line_start": null,
+      "line_end": null,
+      "heading": "Khuyến cáo của WHO về LF-LAM",
+      "locator_excerpt": "CD4 < 200 tế bào/mm3 (nội trú) hoặc < 100 tế bào/mm3 (ngoại trú)",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "ocr_and_byt_cross_check"
+    },
+    {
+      "evidence_id": "EV-09",
+      "source_id": "S04",
+      "section_ids": [
+        "S-4"
+      ],
+      "pdf_page": null,
+      "printed_page": null,
+      "slide_number": 52,
+      "paragraph": null,
+      "line_start": null,
+      "line_end": null,
+      "heading": "Phân loại lao kháng thuốc",
+      "locator_excerpt": "Lao kháng đơn thuốc ... Lao tiền siêu kháng – pre-XDR-TB",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "slide_text_check"
+    },
+    {
+      "evidence_id": "EV-10",
+      "source_id": "S01",
+      "section_ids": [
+        "S-4"
+      ],
+      "pdf_page": 43,
+      "printed_page": 33,
+      "slide_number": null,
+      "paragraph": "01",
+      "line_start": null,
+      "line_end": null,
+      "heading": "5.2 Xét nghiệm Line probe assay (LPA)",
+      "locator_excerpt": "Đột biến trên gien inhA thường liên quan đến kháng INH nồng độ thấp",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "ocr_and_slide_cross_check"
+    },
+    {
+      "evidence_id": "EV-11",
+      "source_id": "S02",
+      "section_ids": [
+        "S-4",
+        "S-7"
+      ],
+      "pdf_page": null,
+      "printed_page": null,
+      "slide_number": null,
+      "paragraph": null,
+      "line_start": null,
+      "line_end": null,
+      "heading": "Sơ đồ 4: Chẩn đoán và điều trị lao kháng thuốc",
+      "locator_excerpt": "Lao mới (Nhóm 6, 8) ... Người nghi lao đa kháng (Nhóm 1, 2, 3, 4, 5, 7)",
+      "locator_grade": "B",
+      "verification_status": "SUPPORTED",
+      "verification_method": "native_pdf_check"
+    },
+    {
+      "evidence_id": "EV-12",
+      "source_id": "S03",
+      "section_ids": [
+        "S-4"
+      ],
+      "pdf_page": null,
+      "printed_page": null,
+      "slide_number": null,
+      "paragraph": null,
+      "line_start": null,
+      "line_end": null,
+      "heading": "BACTEC MGIT SIRE, thuốc lao hàng 2, PZA",
+      "locator_excerpt": "Tube có thuốc GU <100: Nhạy cảm; GU ≥100: Kháng thuốc; 4-13 ngày / 4-21 ngày",
+      "locator_grade": "B",
+      "verification_status": "SUPPORTED",
+      "verification_method": "slide_and_transcript_cross_check"
+    },
+    {
+      "evidence_id": "EV-13",
+      "source_id": "S01",
+      "section_ids": [
+        "S-5"
+      ],
+      "pdf_page": 52,
+      "printed_page": 42,
+      "slide_number": null,
+      "paragraph": "04",
+      "line_start": null,
+      "line_end": null,
+      "heading": "Phần II. Xét nghiệm chẩn đoán nhiễm lao (Lao tiềm ẩn)",
+      "locator_excerpt": "không có xét nghiệm nào là tiêu chuẩn vàng trong chẩn đoán lao tiềm ẩn",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "ocr_and_slide_cross_check"
+    },
+    {
+      "evidence_id": "EV-14",
+      "source_id": "S01",
+      "section_ids": [
+        "S-5"
+      ],
+      "pdf_page": 197,
+      "printed_page": null,
+      "slide_number": null,
+      "paragraph": "01",
+      "line_start": null,
+      "line_end": null,
+      "heading": "Bảng 9.1 So sánh lao tiềm ẩn và bệnh lao",
+      "locator_excerpt": "Không có các triệu chứng lâm sàng của bệnh lao ... Không lây truyền vi khuẩn lao",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "ocr_and_slide_cross_check"
+    },
+    {
+      "evidence_id": "EV-15",
+      "source_id": "S02",
+      "section_ids": [
+        "S-6",
+        "S-7"
+      ],
+      "pdf_page": 79,
+      "printed_page": 78,
+      "slide_number": null,
+      "paragraph": null,
+      "line_start": null,
+      "line_end": null,
+      "heading": "Bảng 4 & Bảng 5: Theo dõi điều trị lao phổi nhạy cảm 6 tháng và 4 tháng",
+      "locator_excerpt": "Nếu sau 02 tháng xét nghiệm còn dương tính thì xét nghiệm lại cuối tháng thứ 3",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "native_pdf_check"
+    },
+    {
+      "evidence_id": "EV-16",
+      "source_id": "S02",
+      "section_ids": [
+        "S-6"
+      ],
+      "pdf_page": null,
+      "printed_page": 41,
+      "slide_number": null,
+      "heading": "Giải thích Sơ đồ 5 (Xpert Ultra vết)",
+      "paragraph": null,
+      "line_start": null,
+      "line_end": null,
+      "locator_excerpt": "MTB (+) (vết), không cung cấp thông tin về nhạy hay kháng R ... đã điều trị lao trong 5 năm gần đây",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "native_pdf_check"
+    },
+    {
+      "evidence_id": "EV-17",
+      "source_id": "S02",
+      "section_ids": [
+        "S-6"
+      ],
+      "pdf_page": null,
+      "printed_page": 142,
+      "slide_number": null,
+      "heading": "Sơ đồ 9: Sơ đồ chẩn đoán bệnh phổi do NTM",
+      "paragraph": null,
+      "line_start": null,
+      "line_end": null,
+      "locator_excerpt": "AFB(+), XPERT MTB(-) ... có thể nuôi cấy 2 mẫu (thay vì 3 mẫu)",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "native_pdf_check"
+    },
+    {
+      "evidence_id": "EV-18",
+      "source_id": "S02",
+      "section_ids": [
+        "S-6",
+        "S-7"
+      ],
+      "pdf_page": null,
+      "printed_page": 84,
+      "slide_number": null,
+      "heading": "Bảng 8: Theo dõi điều trị lao kháng thuốc dài ngày",
+      "paragraph": null,
+      "line_start": null,
+      "line_end": null,
+      "locator_excerpt": "Soi đờm, Nuôi cấy hàng tháng; Kháng sinh đồ nếu cấy đờm còn dương tính từ T4",
+      "locator_grade": "A",
+      "verification_status": "SUPPORTED",
+      "verification_method": "native_pdf_check"
+    }
+  ],
+  "transcripts": [
+    {
+      "transcript_id": "P1-T01",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-2"
+      ],
+      "opening_phrase": "Thì ví dụ mình có thấy là phản ứng Mantoux nè...",
+      "closing_phrase": "...những phương pháp mà xét nghiệm các gen đích.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [],
+      "markdown_anchor": "2-tong-quan-xet-nghiem-vi-sinh-nguyen-tac-lay-benh-pham-lam-sang"
+    },
+    {
+      "transcript_id": "P1-T02",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-2"
+      ],
+      "opening_phrase": "Thì sau khi mình phát hiện được X-quang có tổn thương nghi lao...",
+      "closing_phrase": "...cũng có giá trị trong chẩn đoán.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [],
+      "markdown_anchor": "2-tong-quan-xet-nghiem-vi-sinh-nguyen-tac-lay-benh-pham-lam-sang"
+    },
+    {
+      "transcript_id": "P1-T03",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-2",
+        "S-4"
+      ],
+      "opening_phrase": "Và Tổ chức Y tế Thế giới khuyến nghị...",
+      "closing_phrase": "...khuyến nghị của Tổ chức Y tế Thế giới.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [],
+      "markdown_anchor": "2-tong-quan-xet-nghiem-vi-sinh-nguyen-tac-lay-benh-pham-lam-sang"
+    },
+    {
+      "transcript_id": "P1-T04",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-3",
+        "S-7"
+      ],
+      "opening_phrase": "Đầu tiên là nói về phương pháp thông dụng nhất...",
+      "closing_phrase": "...vi khuẩn kháng axit cồn.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": true,
+      "related_blocks": [
+        "P1-T15",
+        "P2-T04"
+      ],
+      "markdown_anchor": "3-cac-xet-nghiem-vi-sinh-chan-doan-benh-lao-ban-dau"
+    },
+    {
+      "transcript_id": "P1-T05",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-6"
+      ],
+      "opening_phrase": "là thì khi mà soi B ra nó cũng dương...",
+      "closing_phrase": "...Có thì ok là mình chẩn đoán luôn nhưng mà không có mình",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [
+        "P1-T04"
+      ],
+      "markdown_anchor": "6-ung-dung-lam-sang-dien-giai-tinh-huong-kho-theo-doi-dap-ung-dieu-tri"
+    },
+    {
+      "transcript_id": "P1-T06",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-3"
+      ],
+      "opening_phrase": "Và dĩ nhiên luôn luôn là đi hai step cùng một lúc...",
+      "closing_phrase": "...sau sáu tuần thì chúng ta có thể kết luận nó là âm tính cái mẫu đó ha.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": true,
+      "related_blocks": [
+        "P1-T10",
+        "P1-T13"
+      ],
+      "markdown_anchor": "3-cac-xet-nghiem-vi-sinh-chan-doan-benh-lao-ban-dau"
+    },
+    {
+      "transcript_id": "P1-T07",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-4"
+      ],
+      "opening_phrase": "Thì một trong những xét nghiệm sinh học phân tử đang được sử dụng...",
+      "closing_phrase": "...khuyết điểm của hàng một.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [
+        "P2-T01"
+      ],
+      "markdown_anchor": "4-xet-nghiem-chan-doan-lao-khang-thuoc"
+    },
+    {
+      "transcript_id": "P1-T08",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-3",
+        "S-7"
+      ],
+      "opening_phrase": "Thì có một cái xét nghiệm nữa cũng là xét nghiệm sinh học phân tử...",
+      "closing_phrase": "...nghi ngờ kháng thì sẽ làm LPA.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": true,
+      "related_blocks": [
+        "P1-T15",
+        "P2-T01"
+      ],
+      "markdown_anchor": "3-cac-xet-nghiem-vi-sinh-chan-doan-benh-lao-ban-dau"
+    },
+    {
+      "transcript_id": "P1-T09",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-3"
+      ],
+      "opening_phrase": "Dĩ nhiên có những phương pháp sinh học phân tử tiếp theo...",
+      "closing_phrase": "...Hình mà em thấy độ nhạy nó sẽ cao hơn tới 7%.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [],
+      "markdown_anchor": "3-cac-xet-nghiem-vi-sinh-chan-doan-benh-lao-ban-dau"
+    },
+    {
+      "transcript_id": "P1-T10",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-4"
+      ],
+      "opening_phrase": "Bây giờ mình sẽ nói về cái phát hiện kháng...",
+      "closing_phrase": "...tiêu chuẩn vàng trong chẩn đoán xác định lao.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": true,
+      "related_blocks": [
+        "P1-T06",
+        "P1-T13"
+      ],
+      "markdown_anchor": "4-xet-nghiem-chan-doan-lao-khang-thuoc"
+    },
+    {
+      "transcript_id": "P1-T11",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-3"
+      ],
+      "opening_phrase": "LF LAM có nghĩa là để phát hiện các kháng nguyên...",
+      "closing_phrase": "...đây là phương pháp bệnh viện Phổi Thạch có làm.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [],
+      "markdown_anchor": "3-cac-xet-nghiem-vi-sinh-chan-doan-benh-lao-ban-dau"
+    },
+    {
+      "transcript_id": "P1-T12",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-2",
+        "S-7"
+      ],
+      "opening_phrase": "Chẩn đoán lao phổi dựa trên triệu chứng lâm sàng...",
+      "closing_phrase": "...nó khác biệt so với trước 2021.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [],
+      "markdown_anchor": "2-tong-quan-xet-nghiem-vi-sinh-nguyen-tac-lay-benh-pham-lam-sang"
+    },
+    {
+      "transcript_id": "P1-T13",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-4",
+        "S-7"
+      ],
+      "opening_phrase": "Nếu chúng ta thấy cái...",
+      "closing_phrase": "...không có tùy thuộc vào những cái đó nữa.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": true,
+      "related_blocks": [
+        "P1-T06",
+        "P1-T10"
+      ],
+      "markdown_anchor": "4-xet-nghiem-chan-doan-lao-khang-thuoc"
+    },
+    {
+      "transcript_id": "P1-T14",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-5",
+        "S-7"
+      ],
+      "opening_phrase": "Rồi bây giờ nói về cái lao tiềm ẩn...",
+      "closing_phrase": "...không có dùng để theo dõi điều trị hay là như thế nào cả ha",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [],
+      "markdown_anchor": "5-xet-nghiem-chan-doan-nhiem-lao-lao-tiem-an-ltbi"
+    },
+    {
+      "transcript_id": "P1-T15",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-6",
+        "S-7"
+      ],
+      "opening_phrase": "Nếu chúng ta gặp trường hợp sau soi AFB dương tính mà âm tính...",
+      "closing_phrase": "...rút lại từ 7 tới 14 ngày xuống còn có 3 tới 5 ngày thôi.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": true,
+      "related_blocks": [
+        "P1-T04",
+        "P2-T04"
+      ],
+      "markdown_anchor": "6-ung-dung-lam-sang-dien-giai-tinh-huong-kho-theo-doi-dap-ung-dieu-tri"
+    },
+    {
+      "transcript_id": "P1-T16",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-6"
+      ],
+      "opening_phrase": "Thì đơn giản là vậy thôi các xét nghiệm để phục vụ việc chẩn đoán...",
+      "closing_phrase": "...Trước điều trị, cuối tháng thứ hai và cuối tháng thứ sáu ha.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [],
+      "markdown_anchor": "6-ung-dung-lam-sang-dien-giai-tinh-huong-kho-theo-doi-dap-ung-dieu-tri"
+    },
+    {
+      "transcript_id": "P1-T17",
+      "note_name": "GHI ÂM LAO P1",
+      "note_id": "80244c02-be59-4327-9bbe-29e5a7b253a9",
+      "section_ids": [
+        "S-3"
+      ],
+      "opening_phrase": "Thứ nhất là soi tìm vi khuẩn lao AFP trong dịch màn phổi...",
+      "closing_phrase": "...độ nhạy nó đều giảm hết.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": true,
+      "related_blocks": [
+        "P1-T04",
+        "P2-T03"
+      ],
+      "markdown_anchor": "3-cac-xet-nghiem-vi-sinh-chan-doan-benh-lao-ban-dau"
+    },
+    {
+      "transcript_id": "P2-T01",
+      "note_name": "GHI ÂM LAO P2",
+      "note_id": "ef9c182f-51ee-428d-a267-ad1ebaa735f5",
+      "section_ids": [
+        "S-4",
+        "S-7"
+      ],
+      "opening_phrase": "Rồi, chỉ có một cái là mấy bạn cần phải để ý một xíu...",
+      "closing_phrase": "...không có xài H luôn. Được chưa ạ?",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": true,
+      "related_blocks": [
+        "P1-T07",
+        "P1-T08"
+      ],
+      "markdown_anchor": "4-xet-nghiem-chan-doan-lao-khang-thuoc"
+    },
+    {
+      "transcript_id": "P2-T02",
+      "note_name": "GHI ÂM LAO P2",
+      "note_id": "ef9c182f-51ee-428d-a267-ad1ebaa735f5",
+      "section_ids": [
+        "S-4"
+      ],
+      "opening_phrase": "Một, trường hợp thứ nhất là đang muốn cho rớt...",
+      "closing_phrase": "...phác đồ hoàn chỉnh như vậy. Rồi.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [],
+      "markdown_anchor": "4-xet-nghiem-chan-doan-lao-khang-thuoc"
+    },
+    {
+      "transcript_id": "P2-T03",
+      "note_name": "GHI ÂM LAO P2",
+      "note_id": "ef9c182f-51ee-428d-a267-ad1ebaa735f5",
+      "section_ids": [
+        "S-3"
+      ],
+      "opening_phrase": "Vậy thì xét nghiệm của một cái trong một ca lao hạch về mặt vi sinh á...",
+      "closing_phrase": "...ưu tiên cái sinh thiết trọn cái hạch hơn là FNA ha.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": true,
+      "related_blocks": [
+        "P1-T17",
+        "P2-T05"
+      ],
+      "markdown_anchor": "3-cac-xet-nghiem-vi-sinh-chan-doan-benh-lao-ban-dau"
+    },
+    {
+      "transcript_id": "P2-T04",
+      "note_name": "GHI ÂM LAO P2",
+      "note_id": "ef9c182f-51ee-428d-a267-ad1ebaa735f5",
+      "section_ids": [
+        "S-6",
+        "S-7"
+      ],
+      "opening_phrase": "Thì cái hạch đó nó có hoàn toàn có thể tan biến đi...",
+      "closing_phrase": "...không phải là lao hạch mà nó là gì? Nó là NTM ha.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": true,
+      "related_blocks": [
+        "P1-T04",
+        "P1-T15"
+      ],
+      "markdown_anchor": "6-ung-dung-lam-sang-dien-giai-tinh-huong-kho-theo-doi-dap-ung-dieu-tri"
+    },
+    {
+      "transcript_id": "P2-T05",
+      "note_name": "GHI ÂM LAO P2",
+      "note_id": "ef9c182f-51ee-428d-a267-ad1ebaa735f5",
+      "section_ids": [
+        "S-3"
+      ],
+      "opening_phrase": "Có thắc mắc gì về cái bài này không? ... Rồi, em hỏi đi. À. Từng bước như thế nào?",
+      "closing_phrase": "...Thì thường con đường đi là như vậy.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": true,
+      "related_blocks": [
+        "P2-T03"
+      ],
+      "markdown_anchor": "3-cac-xet-nghiem-vi-sinh-chan-doan-benh-lao-ban-dau"
+    },
+    {
+      "transcript_id": "P2-T06",
+      "note_name": "GHI ÂM LAO P2",
+      "note_id": "ef9c182f-51ee-428d-a267-ad1ebaa735f5",
+      "section_ids": [
+        "S-6"
+      ],
+      "opening_phrase": "Và một trong những mình hay nói nó có một cái chẩn đoán là à điều trị lao phổi sau bỏ trị đó...",
+      "closing_phrase": "...không bắt buộc phải điều trị lại từ đầu ha.",
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "access_status": "FOUND_BUT_PARTIAL",
+      "is_repeated": false,
+      "related_blocks": [],
+      "markdown_anchor": "6-ung-dung-lam-sang-dien-giai-tinh-huong-kho-theo-doi-dap-ung-dieu-tri"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q01",
+      "question_text": "Các loại bệnh phẩm nào có thể thực hiện các xét nghiệm vi sinh chẩn đoán bệnh lao?",
+      "origin": "textbook_quiz",
+      "section_ids": [
+        "S-2"
+      ],
+      "source_ids": [
+        "S01",
+        "S03",
+        "S06"
+      ],
+      "evidence_ids": [
+        "EV-02"
+      ],
+      "answer_anchor": "S-2",
+      "related_question_ids": [
+        "Q05"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "question_text": "Ngưỡng phát hiện AFB trong đàm của phương pháp soi trực tiếp là bao nhiêu vi khuẩn/ml đàm?",
+      "origin": "textbook_quiz",
+      "section_ids": [
+        "S-3"
+      ],
+      "source_ids": [
+        "S01",
+        "S03",
+        "S06"
+      ],
+      "evidence_ids": [
+        "EV-04"
+      ],
+      "answer_anchor": "S-3",
+      "related_question_ids": [
+        "Q03"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "question_text": "Nêu các ưu điểm và 4 hạn chế cốt lõi của xét nghiệm soi trực tiếp tìm AFB. Phương pháp này có phân biệt được vi khuẩn sống hay chết không?",
+      "origin": "textbook_quiz",
+      "section_ids": [
+        "S-3"
+      ],
+      "source_ids": [
+        "S01",
+        "S06"
+      ],
+      "evidence_ids": [
+        "EV-04"
+      ],
+      "answer_anchor": "S-3",
+      "related_question_ids": [
+        "Q02",
+        "Q12"
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "question_text": "So sánh ngắn gọn câu trả lời lâm sàng của 3 nhóm xét nghiệm: Soi AFB, Xpert/LPA và Cấy MGIT?",
+      "origin": "student_question_bank",
+      "section_ids": [
+        "S-3"
+      ],
+      "source_ids": [
+        "S08",
+        "S09",
+        "S06"
+      ],
+      "evidence_ids": [
+        "EV-04",
+        "EV-06",
+        "EV-07"
+      ],
+      "answer_anchor": "S-3",
+      "related_question_ids": [
+        "Q06"
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "question_text": "Giữa sinh thiết mô bệnh học và soi/cấy vi sinh, phương pháp nào thường có độ nhạy cao hơn trong chẩn đoán lao? Vì sao giải phẫu bệnh vẫn không được xem là tiêu chuẩn vàng tuyệt đối?",
+      "origin": "student_question_bank",
+      "section_ids": [
+        "S-2"
+      ],
+      "source_ids": [
+        "S10",
+        "S06",
+        "S07"
+      ],
+      "evidence_ids": [
+        "EV-02"
+      ],
+      "answer_anchor": "S-2",
+      "related_question_ids": [
+        "Q01"
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "question_text": "Tại sao Xpert/LPA dương tính giúp khẳng định chắc chắn là M. tuberculosis nhưng không cho biết bệnh có đang hoạt động hay không?",
+      "origin": "student_question_bank",
+      "section_ids": [
+        "S-3"
+      ],
+      "source_ids": [
+        "S08",
+        "S09",
+        "S06"
+      ],
+      "evidence_ids": [
+        "EV-07"
+      ],
+      "answer_anchor": "S-3",
+      "related_question_ids": [
+        "Q04",
+        "Q12"
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "question_text": "Xử trí thế nào khi kết quả Xpert Ultra trả về MTB (+) (vết / Trace) ở trẻ em/HIV/lao ngoài phổi so với người lớn đã điều trị lao trong 5 năm gần đây?",
+      "origin": "student_question_bank",
+      "section_ids": [
+        "S-6"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S08"
+      ],
+      "evidence_ids": [
+        "EV-16"
+      ],
+      "answer_anchor": "S-6",
+      "related_question_ids": [
+        "Q13"
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "question_text": "Gen nào quy định tính kháng thuốc Rifampicin của vi khuẩn lao (rpoB, ropB, katG hay rpsL)?",
+      "origin": "textbook_quiz",
+      "section_ids": [
+        "S-4"
+      ],
+      "source_ids": [
+        "S01",
+        "S03"
+      ],
+      "evidence_ids": [
+        "EV-10"
+      ],
+      "answer_anchor": "S-4",
+      "related_question_ids": [
+        "Q09"
+      ]
+    },
+    {
+      "question_id": "Q09",
+      "question_text": "Trong các xét nghiệm Xpert MTB/RIF, LPA hàng 1, TBSTs và Cấy, xét nghiệm nào có khả năng phát hiện nhanh vi khuẩn lao đa kháng thuốc?",
+      "origin": "textbook_quiz",
+      "section_ids": [
+        "S-4"
+      ],
+      "source_ids": [
+        "S01",
+        "S03"
+      ],
+      "evidence_ids": [
+        "EV-10"
+      ],
+      "answer_anchor": "S-4",
+      "related_question_ids": [
+        "Q08"
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "question_text": "Một người bệnh lao phổi có kết quả kháng sinh đồ kháng với S, H, E, Z được phân loại là thể lao kháng thuốc nào? Tiêu chuẩn làm Xpert kháng R 2 lần áp dụng cho đối tượng nào?",
+      "origin": "textbook_quiz",
+      "section_ids": [
+        "S-4"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S06"
+      ],
+      "evidence_ids": [
+        "EV-09",
+        "EV-11"
+      ],
+      "answer_anchor": "S-4",
+      "related_question_ids": [
+        "Q11"
+      ]
+    },
+    {
+      "question_id": "Q11",
+      "question_text": "Xử trí thế nào khi Xpert lần 1 báo kháng Rifampicin ở người lao mới so với người có tiền căn lao cũ; và khi Xpert lần 1 kháng R nhưng LPA lại không kháng?",
+      "origin": "student_question_bank",
+      "section_ids": [
+        "S-4"
+      ],
+      "source_ids": [
+        "S02",
+        "S08",
+        "S09",
+        "S01"
+      ],
+      "evidence_ids": [
+        "EV-11"
+      ],
+      "answer_anchor": "S-4",
+      "related_question_ids": [
+        "Q10"
+      ]
+    },
+    {
+      "question_id": "Q12",
+      "question_text": "Những xét nghiệm nào được chỉ định để theo dõi đáp ứng điều trị lao? Vì sao không dùng Xpert MTB/RIF hay LPA để theo dõi điều trị?",
+      "origin": "textbook_quiz",
+      "section_ids": [
+        "S-6"
+      ],
+      "source_ids": [
+        "S01",
+        "S06"
+      ],
+      "evidence_ids": [
+        "EV-15"
+      ],
+      "answer_anchor": "S-6",
+      "related_question_ids": [
+        "Q03",
+        "Q06",
+        "Q22"
+      ]
+    },
+    {
+      "question_id": "Q13",
+      "question_text": "Một bệnh nhân có tiền căn lao cũ, nay nhập viện có 2 mẫu AFB đờm âm tính nhưng Xpert (+) không kháng R: quyết định xử trí lâm sàng ra sao?",
+      "origin": "student_question_bank",
+      "section_ids": [
+        "S-6"
+      ],
+      "source_ids": [
+        "S11",
+        "S13",
+        "S02"
+      ],
+      "evidence_ids": [
+        "EV-16"
+      ],
+      "answer_anchor": "S-6",
+      "related_question_ids": [
+        "Q07"
+      ]
+    },
+    {
+      "question_id": "Q14",
+      "question_text": "Độ nhạy và độ đặc hiệu là gì? Khi nào cần ưu tiên độ nhạy, khi nào ưu tiên độ đặc hiệu, và tiêu chuẩn vàng cần đặc tính nào?",
+      "origin": "student_question_bank",
+      "section_ids": [
+        "S-3"
+      ],
+      "source_ids": [
+        "S08"
+      ],
+      "evidence_ids": [
+        "EV-04"
+      ],
+      "answer_anchor": "S-3",
+      "related_question_ids": []
+    },
+    {
+      "question_id": "Q15",
+      "question_text": "Nhận định nào sau đây là KHÔNG ĐÚNG về lao tiềm ẩn (vai trò bắt buộc của TST/IGRA trước dự phòng ở HIV và trẻ < 5 tuổi)?",
+      "origin": "textbook_quiz",
+      "section_ids": [
+        "S-5"
+      ],
+      "source_ids": [
+        "S01",
+        "S03",
+        "S06"
+      ],
+      "evidence_ids": [
+        "EV-13"
+      ],
+      "answer_anchor": "S-5",
+      "related_question_ids": []
+    },
+    {
+      "question_id": "Q16",
+      "question_text": "Diễn giải và xử trí thế nào khi Xpert đờm trả về Có MTB, không xác định kháng R?",
+      "origin": "lecturer_case_note",
+      "section_ids": [
+        "S-6"
+      ],
+      "source_ids": [
+        "S01",
+        "S08"
+      ],
+      "evidence_ids": [
+        "EV-11"
+      ],
+      "answer_anchor": "S-6",
+      "related_question_ids": [
+        "Q07"
+      ]
+    },
+    {
+      "question_id": "Q17",
+      "question_text": "Gặp cặp kết quả AFB (+) / Xpert (-) thì nghĩ đến căn nguyên nào và cần làm gì tiếp theo?",
+      "origin": "student_question_bank",
+      "section_ids": [
+        "S-6"
+      ],
+      "source_ids": [
+        "S02",
+        "S06",
+        "S08",
+        "S09"
+      ],
+      "evidence_ids": [
+        "EV-17"
+      ],
+      "answer_anchor": "S-6",
+      "related_question_ids": [
+        "Q18"
+      ]
+    },
+    {
+      "question_id": "Q18",
+      "question_text": "Trình bày hướng tiếp cận bệnh nhân nghi lao phổi có 2 mẫu đờm AFB (-)?",
+      "origin": "student_question_bank",
+      "section_ids": [
+        "S-6"
+      ],
+      "source_ids": [
+        "S02",
+        "S04",
+        "S06"
+      ],
+      "evidence_ids": [
+        "EV-02"
+      ],
+      "answer_anchor": "S-6",
+      "related_question_ids": [
+        "Q17"
+      ]
+    },
+    {
+      "question_id": "Q19",
+      "question_text": "Xử trí thế nào khi đờm còn AFB (+) ở cuối tháng thứ 2, cuối tháng thứ 3 và cuối tháng thứ 5 của phác đồ lao nhạy cảm?",
+      "origin": "student_question_bank",
+      "section_ids": [
+        "S-6"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "evidence_ids": [
+        "EV-15"
+      ],
+      "answer_anchor": "S-6",
+      "related_question_ids": [
+        "Q20"
+      ]
+    },
+    {
+      "question_id": "Q20",
+      "question_text": "Trình bày tiêu chuẩn thất bại điều trị ở phác đồ lao nhạy cảm và phác đồ lao kháng thuốc?",
+      "origin": "student_question_bank",
+      "section_ids": [
+        "S-6"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S09"
+      ],
+      "evidence_ids": [
+        "EV-15",
+        "EV-18"
+      ],
+      "answer_anchor": "S-6",
+      "related_question_ids": [
+        "Q19"
+      ]
+    },
+    {
+      "question_id": "Q21",
+      "question_text": "[Câu hỏi vận dụng do AI xây dựng từ nguồn S14, S02, S04] Diễn giải Xpert MTB (+), không kháng Rifampicin trên ca BA-01 bị dị ứng Rifampicin?",
+      "origin": "ai_generated_from_sources",
+      "section_ids": [
+        "S-3"
+      ],
+      "source_ids": [
+        "S14",
+        "S02",
+        "S04"
+      ],
+      "evidence_ids": [
+        "EV-02",
+        "EV-03"
+      ],
+      "answer_anchor": "S-3",
+      "related_question_ids": [
+        "Q12",
+        "Q22"
+      ]
+    },
+    {
+      "question_id": "Q22",
+      "question_text": "[Câu hỏi vận dụng do AI xây dựng từ nguồn S16, S02, S01] Vì sao ca BA-04 đã có Xpert MTB (+) vẫn phải bổ sung soi AFB đờm?",
+      "origin": "ai_generated_from_sources",
+      "section_ids": [
+        "S-6"
+      ],
+      "source_ids": [
+        "S16",
+        "S02",
+        "S01"
+      ],
+      "evidence_ids": [
+        "EV-15"
+      ],
+      "answer_anchor": "S-6",
+      "related_question_ids": [
+        "Q12",
+        "Q21"
+      ]
+    }
+  ],
+  "clinical_cases": [
+    {
+      "case_id": "CL-00",
+      "case_type": "lecturer_case",
+      "learning_priority": 1,
+      "source_id": "S06",
+      "section_ids": [
+        "S-4"
+      ],
+      "markdown_anchor": "4-xet-nghiem-chan-doan-lao-khang-thuoc",
+      "deidentified": true
+    },
+    {
+      "case_id": "CL-01",
+      "case_type": "lecturer_case_note",
+      "learning_priority": 1,
+      "source_id": "S08",
+      "section_ids": [
+        "S-6"
+      ],
+      "markdown_anchor": "6-ung-dung-lam-sang-dien-giai-tinh-huong-kho-theo-doi-dap-ung-dieu-tri",
+      "deidentified": true
+    },
+    {
+      "case_id": "BA-01",
+      "case_type": "student_vignette",
+      "learning_priority": 2,
+      "source_id": "S14",
+      "section_ids": [
+        "S-3"
+      ],
+      "markdown_anchor": "3-cac-xet-nghiem-vi-sinh-chan-doan-benh-lao-ban-dau",
+      "deidentified": true
+    },
+    {
+      "case_id": "BA-03",
+      "case_type": "student_vignette",
+      "learning_priority": 2,
+      "source_id": "S15",
+      "section_ids": [
+        "S-6"
+      ],
+      "markdown_anchor": "6-ung-dung-lam-sang-dien-giai-tinh-huong-kho-theo-doi-dap-ung-dieu-tri",
+      "deidentified": true
+    },
+    {
+      "case_id": "BA-04",
+      "case_type": "student_vignette",
+      "learning_priority": 2,
+      "source_id": "S16",
+      "section_ids": [
+        "S-6"
+      ],
+      "markdown_anchor": "6-ung-dung-lam-sang-dien-giai-tinh-huong-kho-theo-doi-dap-ung-dieu-tri",
+      "deidentified": true
+    },
+    {
+      "case_id": "BA-06",
+      "case_type": "student_vignette",
+      "learning_priority": 2,
+      "source_id": "S17",
+      "section_ids": [
+        "S-3"
+      ],
+      "markdown_anchor": "3-cac-xet-nghiem-vi-sinh-chan-doan-benh-lao-ban-dau",
+      "deidentified": true
+    },
+    {
+      "case_id": "BA-07",
+      "case_type": "student_vignette",
+      "learning_priority": 2,
+      "source_id": "S18",
+      "section_ids": [
+        "S-6"
+      ],
+      "markdown_anchor": "6-ung-dung-lam-sang-dien-giai-tinh-huong-kho-theo-doi-dap-ung-dieu-tri",
+      "deidentified": true
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "IMG-001",
+      "section_id": "S-3",
+      "source_id": "S01",
+      "filename": "BỆNH HỌC LAO PNT 2024.pdf",
+      "pdf_page": 33,
+      "printed_page": 23,
+      "slide_number": null,
+      "description": "Hình 2.1 — Hình ảnh AFB nhuộm Ziehl-Neelsen và nhuộm huỳnh quang",
+      "asset_path": null,
+      "status": "IMAGE_PENDING",
+      "markdown_anchor": "3-1-nhuom-soi-truc-tiep-tim-afb-ziehl-neelsen-huynh-quang-led"
+    },
+    {
+      "figure_id": "IMG-002",
+      "section_id": "S-3",
+      "source_id": "S01",
+      "filename": "BỆNH HỌC LAO PNT 2024.pdf",
+      "pdf_page": 36,
+      "printed_page": 26,
+      "slide_number": 36,
+      "description": "Hình 2.2 — Cấy Mycobacteria trên môi trường đặc (LJ) và môi trường lỏng (MGIT)",
+      "asset_path": null,
+      "status": "IMAGE_PENDING",
+      "markdown_anchor": "3-2-nuoi-cay-tim-vi-khuan-lao-moi-truong-dac-lj-moi-truong-long-bactec-mgit-960"
+    },
+    {
+      "figure_id": "IMG-003",
+      "section_id": "S-3",
+      "source_id": "S01",
+      "filename": "BỆNH HỌC LAO PNT 2024.pdf",
+      "pdf_page": 38,
+      "printed_page": 28,
+      "slide_number": null,
+      "description": "Hình 3.1 — Đọc kết quả xét nghiệm TB-LAMP dưới đèn UV",
+      "asset_path": null,
+      "status": "IMAGE_PENDING",
+      "markdown_anchor": "3-3-cac-xet-nghiem-sinh-hoc-phan-tu-shpt-phat-hien-lao-nhanh-ban-dau"
+    },
+    {
+      "figure_id": "IMG-004",
+      "section_id": "S-3",
+      "source_id": "S01",
+      "filename": "BỆNH HỌC LAO PNT 2024.pdf",
+      "pdf_page": 51,
+      "printed_page": 41,
+      "slide_number": null,
+      "description": "Hình 5.3 — Biểu đồ ngưỡng phát hiện (Log CFU/mL) của các xét nghiệm chẩn đoán lao",
+      "asset_path": null,
+      "status": "IMAGE_PENDING",
+      "markdown_anchor": "3-5-bang-tong-hop-so-sanh-cac-xet-nghiem-chan-doan-lao-ban-dau"
+    },
+    {
+      "figure_id": "IMG-005",
+      "section_id": "S-4",
+      "source_id": "S01",
+      "filename": "BỆNH HỌC LAO PNT 2024.pdf",
+      "pdf_page": 44,
+      "printed_page": 34,
+      "slide_number": null,
+      "description": "Hình 5.1 — Kết quả băng giấy MTBDRplus (LPA hàng 1)",
+      "asset_path": null,
+      "status": "IMAGE_PENDING",
+      "markdown_anchor": "4-3-xet-nghiem-line-probe-assay-lpa-hang-1-va-lpa-hang-2"
+    }
+  ],
+  "tables": [
+    {
+      "id": "TBL-2.1",
+      "title": "Phân loại bệnh lao theo bằng chứng vi khuẩn học (QĐ 162/QĐ-BYT 2024)",
+      "section_id": "S-2",
+      "origin": "synthesized",
+      "evidence_ids": [
+        "EV-02",
+        "EV-03"
+      ],
+      "row_or_branch_mapping": {
+        "row_1_vi_khuan_hoc": [
+          "S02",
+          "S04",
+          "S03"
+        ],
+        "row_2_khong_vi_khuan_hoc": [
+          "S02",
+          "S04",
+          "S06"
+        ]
+      },
+      "verification_status": "SUPPORTED"
+    },
+    {
+      "id": "TBL-3.1",
+      "title": "Cách đọc kết quả xét nghiệm AFB nhuộm huỳnh quang (vật kính 20X)",
+      "section_id": "S-3",
+      "origin": "original",
+      "evidence_ids": [
+        "EV-05"
+      ],
+      "row_or_branch_mapping": {
+        "all_rows": [
+          "S04"
+        ]
+      },
+      "verification_status": "SUPPORTED"
+    },
+    {
+      "id": "TBL-3.2",
+      "title": "Ưu điểm và hạn chế của xét nghiệm soi trực tiếp tìm AFB",
+      "section_id": "S-3",
+      "origin": "original",
+      "evidence_ids": [
+        "EV-04"
+      ],
+      "row_or_branch_mapping": {
+        "all_rows": [
+          "S01",
+          "S03"
+        ]
+      },
+      "verification_status": "SUPPORTED"
+    },
+    {
+      "id": "TBL-3.3",
+      "title": "So sánh tổng hợp các xét nghiệm vi sinh chẩn đoán bệnh lao ban đầu",
+      "section_id": "S-3",
+      "origin": "synthesized",
+      "evidence_ids": [
+        "EV-04",
+        "EV-06",
+        "EV-07",
+        "EV-08"
+      ],
+      "row_or_branch_mapping": {
+        "AFB": [
+          "S01",
+          "S03"
+        ],
+        "LJ_MGIT": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "Xpert_Ultra": [
+          "S01",
+          "S03"
+        ],
+        "Truenat": [
+          "S03",
+          "S06"
+        ],
+        "TB_LAMP": [
+          "S01"
+        ],
+        "LF_LAM": [
+          "S01",
+          "S02",
+          "S03"
+        ]
+      },
+      "verification_status": "SUPPORTED"
+    },
+    {
+      "id": "TBL-4.1",
+      "title": "So sánh các xét nghiệm chẩn đoán lao kháng thuốc",
+      "section_id": "S-4",
+      "origin": "synthesized",
+      "evidence_ids": [
+        "EV-07",
+        "EV-10",
+        "EV-11",
+        "EV-12"
+      ],
+      "row_or_branch_mapping": {
+        "Xpert": [
+          "S01",
+          "S03"
+        ],
+        "LPA1_LPA2": [
+          "S01",
+          "S03",
+          "S06"
+        ],
+        "Xpert_XDR": [
+          "S02",
+          "S03"
+        ],
+        "KSD_kieu_hinh": [
+          "S01",
+          "S03",
+          "S06"
+        ]
+      },
+      "verification_status": "SUPPORTED"
+    },
+    {
+      "id": "TBL-5.1",
+      "title": "Phân biệt Lao tiềm ẩn (Nhiễm lao) và Bệnh lao hoạt động",
+      "section_id": "S-5",
+      "origin": "original",
+      "evidence_ids": [
+        "EV-14"
+      ],
+      "row_or_branch_mapping": {
+        "all_rows": [
+          "S01",
+          "S03"
+        ]
+      },
+      "verification_status": "SUPPORTED"
+    },
+    {
+      "id": "TBL-5.2",
+      "title": "So sánh TST, IGRA và TBSTs trong chẩn đoán lao tiềm ẩn",
+      "section_id": "S-5",
+      "origin": "synthesized",
+      "evidence_ids": [
+        "EV-13"
+      ],
+      "row_or_branch_mapping": {
+        "TST": [
+          "S01",
+          "S03",
+          "S04"
+        ],
+        "IGRA": [
+          "S01",
+          "S03"
+        ],
+        "TBSTs": [
+          "S01",
+          "S02"
+        ]
+      },
+      "verification_status": "SUPPORTED"
+    },
+    {
+      "id": "TBL-6.1",
+      "title": "Lịch xét nghiệm vi sinh theo dõi đáp ứng điều trị theo nhóm phác đồ",
+      "section_id": "S-6",
+      "origin": "synthesized",
+      "evidence_ids": [
+        "EV-15",
+        "EV-18"
+      ],
+      "row_or_branch_mapping": {
+        "6m_regimen": [
+          "S02",
+          "S05",
+          "S06"
+        ],
+        "4m_regimen": [
+          "S02"
+        ],
+        "Hr_TB": [
+          "S01",
+          "S02"
+        ],
+        "DR_TB": [
+          "S01",
+          "S02"
+        ],
+        "post_treatment": [
+          "S05",
+          "S02"
+        ]
+      },
+      "verification_status": "SUPPORTED"
+    }
+  ],
+  "flowcharts": [
+    {
+      "id": "FLW-4.1",
+      "title": "Lưu đồ chẩn đoán lao kháng thuốc theo QĐ 162/QĐ-BYT 2024 (Sơ đồ 4)",
+      "section_id": "S-4",
+      "origin": "reformatted",
+      "evidence_ids": [
+        "EV-11"
+      ],
+      "row_or_branch_mapping": {
+        "lao_moi": [
+          "S02",
+          "S01"
+        ],
+        "nguy_co_cao_MDR": [
+          "S02",
+          "S01"
+        ],
+        "trace_branch": [
+          "S02"
+        ],
+        "mtb_neg_ntm": [
+          "S02",
+          "S01"
+        ]
+      },
+      "verification_status": "SUPPORTED"
+    },
+    {
+      "id": "FLW-6.1",
+      "title": "Tiếp cận lao phổi AFB (-) & Lao chưa có bằng chứng vi khuẩn học (Sơ đồ 1)",
+      "section_id": "S-6",
+      "origin": "reformatted",
+      "evidence_ids": [
+        "EV-02"
+      ],
+      "row_or_branch_mapping": {
+        "step1_shpt_mgit": [
+          "S02",
+          "S04"
+        ],
+        "step2_antibiotic_trial_no_fq": [
+          "S02",
+          "S06"
+        ],
+        "step3_ct_bronchoscopy": [
+          "S02",
+          "S04",
+          "S06"
+        ]
+      },
+      "verification_status": "SUPPORTED"
+    }
+  ],
+  "review_items": [
+    {
+      "review_id": "REV-01",
+      "section_id": "S-2",
+      "source_id": "S06",
+      "severity": "low",
+      "issue": "Lỗi ASR thể tích đàm '3 tới 50 ml' và DNT '20 ml' trong P1-T02",
+      "reason": "Nhận dạng giọng nói nhầm số liệu; câu sau giảng viên nêu rõ mốc DNT ≥ 2 ml",
+      "required_action": "Nghe lại đoạn ghi âm P1-T02 nếu cần trích nguyên văn tuyệt đối",
+      "resolved": false,
+      "markdown_anchor": "2-2-nguyen-tac-lay-benh-pham-duoi-goc-do-lam-sang"
+    },
+    {
+      "review_id": "REV-02",
+      "section_id": "S-3",
+      "source_id": "S01",
+      "severity": "medium",
+      "issue": "Ngưỡng AFB bị OCR thành '5000 — 19.000 vi khuẩn/ml' tại PDF p.032",
+      "reason": "Lỗi OCR chữ số (Hình 5.3 p.051 và Slide S03 xác nhận 5.000–10.000)",
+      "required_action": "Đối chiếu ảnh trang gốc PDF p.032",
+      "resolved": false,
+      "markdown_anchor": "3-1-nhuom-soi-truc-tiep-tim-afb-ziehl-neelsen-huynh-quang-led"
+    },
+    {
+      "review_id": "REV-03",
+      "section_id": "S-3",
+      "source_id": "S01",
+      "severity": "medium",
+      "issue": "Bảng 2.1 (cách đọc AFB nhuộm ZN, PDF p.034) bị mất dòng 1+ và 3+ khi OCR",
+      "reason": "Trang PDF p.034 là ảnh scan, OCR làm vỡ cấu trúc bảng",
+      "required_action": "Xem trực tiếp ảnh trang gốc PDF p.034 để bổ sung đủ 5 mức ZN",
+      "resolved": false,
+      "markdown_anchor": "3-1-nhuom-soi-truc-tiep-tim-afb-ziehl-neelsen-huynh-quang-led"
+    },
+    {
+      "review_id": "REV-04",
+      "section_id": "S-3",
+      "source_id": "S01",
+      "severity": "medium",
+      "issue": "Tên gen 'rpoB' bị in 'ropB' ở vài trang; nhiệt độ slide '300C/280C'; Bảng 5.4 (p.047) vỡ OCR",
+      "reason": "Lỗi in ấn/OCR trong giáo trình và slide",
+      "required_action": "Giữ rpoB và 30°C/28°C theo nguồn chuẩn; đối chiếu ảnh trang PDF p.047 nếu cần full bảng 5.4",
+      "resolved": false,
+      "markdown_anchor": "3-3-cac-xet-nghiem-sinh-hoc-phan-tu-shpt-phat-hien-lao-nhanh-ban-dau"
+    },
+    {
+      "review_id": "REV-05",
+      "section_id": "S-4",
+      "source_id": "S01",
+      "severity": "high",
+      "issue": "Bảng 5.1 (PDF p.042) và Bảng 2.1 (PDF p.264) về gen kháng thuốc bị vỡ cột OCR",
+      "reason": "Trang scan bảng nhiều cột khiến OCR hỏng tên gen và tỷ lệ %",
+      "required_action": "Đối chiếu ảnh trang gốc PDF p.042 và p.264 trước khi bổ sung số liệu chi tiết từng gen",
+      "resolved": false,
+      "markdown_anchor": "4-2-khang-sinh-do-ksd-kieu-hinh-va-ksd-kieu-gen"
+    },
+    {
+      "review_id": "REV-06",
+      "section_id": "S-4",
+      "source_id": "S07",
+      "severity": "high",
+      "issue": "Lời giảng P2-T01 có cụm 'kháng luôn cái inhA liều lượng cao' mâu thuẫn với Giáo trình/Slide",
+      "reason": "Giáo trình (p.043) và Slide S03 xác định inhA = nồng độ thấp, katG = nồng độ cao",
+      "required_action": "Bám chuẩn Giáo trình/Slide khi thi; giữ ghi chú đối chiếu trong bài",
+      "resolved": false,
+      "markdown_anchor": "4-5-luu-do-chan-doan-lao-khang-thuoc-theo-qd-162-qd-byt-2024-so-do-4"
+    },
+    {
+      "review_id": "REV-07",
+      "section_id": "S-6",
+      "source_id": "S06",
+      "severity": "low",
+      "issue": "Tách bạch quan điểm vi sinh vs lâm sàng về AFB (+) sống/chết (P1-T05)",
+      "reason": "Tránh sinh viên nhầm khi làm câu trắc nghiệm lý thuyết Q03",
+      "required_action": "Giữ ghi chú phân biệt 2 góc nhìn trong bài",
+      "resolved": false,
+      "markdown_anchor": "6-1-phan-biet-xet-nghiem-chan-doan-va-xet-nghiem-theo-doi-dap-ung-dieu-tri"
+    }
+  ],
+  "study_modes": {
+    "PRE_CLASS": {
+      "open": [
+        "objectives",
+        "ls",
+        "theory"
+      ],
+      "closed": [
+        "transcript",
+        "vignette",
+        "answer"
+      ]
+    },
+    "LECTURE": {
+      "open": [
+        "theory",
+        "slides",
+        "lecturer_summary"
+      ],
+      "closed": [
+        "transcript"
+      ]
+    },
+    "RECORDING": {
+      "open": [
+        "theory",
+        "transcript",
+        "lecturer_source",
+        "lecturer_case"
+      ],
+      "closed": [
+        "answer"
+      ]
+    },
+    "CLINICAL": {
+      "open": [
+        "clinical_application",
+        "tables",
+        "flowcharts",
+        "vignette_quick"
+      ],
+      "closed": [
+        "transcript"
+      ]
+    },
+    "ORAL_EXAM": {
+      "open": [
+        "ls",
+        "application_questions",
+        "checklist"
+      ],
+      "closed": [
+        "answer"
+      ]
+    }
+  },
+  "audit": {
+    "review_type": "self_review_two_pass_with_limitations",
+    "audit_status": "AUDITED_WITH_WARNINGS",
+    "baseline_file": "A02-B-Xet-nghiem-chan-doan-lao-va-lao-khang-thuoc.md",
+    "transcript_access_status": "FOUND_BUT_PARTIAL",
+    "visual_pdf_page_inspection_performed": false,
+    "visual_pdf_inspection_note": "Môi trường công cụ chỉ đọc văn bản, không hiển thị ảnh PNG để kiểm tra trực quan trang scan; các bảng OCR bị vỡ được giữ thẻ NEEDS_REVIEW.",
+    "hub_a03_requirements": [
+      "Strip YAML frontmatter before rendering in assets/js/app.js parseMarkdown()",
+      "Support H4 headings (####), fenced code blocks (```text), and [!IMAGE_PENDING] / [!NEEDS_REVIEW] callouts",
+      "Avoid wrapping <details>/<summary> tags inside <p> inside callout blocks"
+    ]
+  }
+}
