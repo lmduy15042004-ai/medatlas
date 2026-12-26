@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-26T04:02:19.137Z",
+  "updated_at": "2026-12-26T08:16:11.562Z",
   "updated_by_device": "dev_my3titwc_ksnx",
   "subjects": {},
   "lessons": {
@@ -21,6 +21,60 @@
       "restored_at": null,
       "md_path": "sync-data/lessons/lao/dieu-tri-benh-lao.md",
       "sources_path": "sync-data/lessons/lao/dieu-tri-benh-lao.sources.json"
+    },
+    "lao::benh-lao-benh-phoi-voi-nhiem-hiv-aids": {
+      "key": "lao::benh-lao-benh-phoi-voi-nhiem-hiv-aids",
+      "subject_id": "lao",
+      "lesson_id": "benh-lao-benh-phoi-voi-nhiem-hiv-aids",
+      "title": "Bệnh lao & bệnh phổi với nhiễm HIV/AIDS",
+      "revision": 1,
+      "content_hash": "4e481bcaa32c4da1e892ac12a230e033033044393d204a825f1257f1cedf668d",
+      "sources_hash": "98836a3c84b69d7950d1f91b7b69834e9c1ef95959317f736938bbb839701d89",
+      "bundle_hash": "45b20c84eae22c3309e8bd3e441a61276eeb4ee6b4069a19816802cba6db2d8f",
+      "audit_status": "AUDITED_WITH_WARNINGS",
+      "updated_at": "2026-12-26T08:15:44.844Z",
+      "updated_by_device": "dev_my3titwc_ksnx",
+      "deleted": false,
+      "deleted_at": null,
+      "restored_at": null,
+      "md_path": "sync-data/lessons/lao/benh-lao-benh-phoi-voi-nhiem-hiv-aids.md",
+      "sources_path": "sync-data/lessons/lao/benh-lao-benh-phoi-voi-nhiem-hiv-aids.sources.json"
+    },
+    "lao::lao-mang-phoi": {
+      "key": "lao::lao-mang-phoi",
+      "subject_id": "lao",
+      "lesson_id": "lao-mang-phoi",
+      "title": "Lao màng phổi",
+      "revision": 1,
+      "content_hash": "420f905192efc02d947c2f33ebff964c7c08fd08860c96b2ffc6105d08f33d31",
+      "sources_hash": "bd6d0da9f3d3426bfe0fef91df0a2e49a7a3d3ad906e1d3080d7a97454a4579a",
+      "bundle_hash": "56369e801b01298f1e2d084d71ab079c4e7c830c5801b12ca354170624c8c56e",
+      "audit_status": "AUDITED_WITH_WARNINGS",
+      "updated_at": "2026-12-26T08:15:47.526Z",
+      "updated_by_device": "dev_my3titwc_ksnx",
+      "deleted": false,
+      "deleted_at": null,
+      "restored_at": null,
+      "md_path": "sync-data/lessons/lao/lao-mang-phoi.md",
+      "sources_path": "sync-data/lessons/lao/lao-mang-phoi.sources.json"
+    },
+    "lao::vi-khuan-lao-va-cac-phuong-phap-chan-doan-lao": {
+      "key": "lao::vi-khuan-lao-va-cac-phuong-phap-chan-doan-lao",
+      "subject_id": "lao",
+      "lesson_id": "vi-khuan-lao-va-cac-phuong-phap-chan-doan-lao",
+      "title": "Vi khuẩn lao và các phương pháp chẩn đoán lao",
+      "revision": 1,
+      "content_hash": "de064c3b5c825afaa3d2754fe9770a014898955de81b7a615e33342fe3e8db56",
+      "sources_hash": "0615a4ebb9a2f55d3ccced8da0954026167827a863531ce06d6ed45fc387e1f7",
+      "bundle_hash": "10c8137091390738aa4d73c06fbf1ea02c2f6821bc86156cfae340508a8ee181",
+      "audit_status": "AUDITED_WITH_WARNINGS",
+      "updated_at": "2026-12-26T08:15:48.906Z",
+      "updated_by_device": "dev_my3titwc_ksnx",
+      "deleted": false,
+      "deleted_at": null,
+      "restored_at": null,
+      "md_path": "sync-data/lessons/lao/vi-khuan-lao-va-cac-phuong-phap-chan-doan-lao.md",
+      "sources_path": "sync-data/lessons/lao/vi-khuan-lao-va-cac-phuong-phap-chan-doan-lao.sources.json"
     }
   },
   "tombstones": {}
