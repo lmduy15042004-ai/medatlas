@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "benh-lao-benh-phoi-voi-nhiem-hiv-aids",
+  "subject_id": "lao",
+  "title": "Bệnh lao & bệnh phổi với nhiễm HIV/AIDS",
+  "source_mode": "NOTEBOOKLM_STRICT",
+  "notebook_id": "8f19956b-927a-48e0-83bd-c236d21ee31a",
+  "request_id": "req_20261226_sjgv_8kd3d",
+  "workflow_version": "a02-v2.0",
+  "generation_mode": "NEW_LESSON",
+  "update_scopes": [],
+  "template_id": "lao-benh-phoi",
+  "depth": "D",
+  "parent_revision": null,
+  "content_hash": null,
+  "sources_hash": null,
+  "generated_at": "2026-12-26T11:05:00+07:00",
+  "sources": [
+    {
+      "source_id": "S01",
+      "display_name": "Giáo trình Bệnh Học Lao PNT 2024 (OCR)",
+      "original_filename": "Bệnh Học Lao",
+      "source_type": "textbook_ocr",
+      "access_status": "READABLE_OCR",
+      "notes": "Chương Bệnh lao & bệnh phổi với nhiễm HIV/AIDS (PDF p.201–p.228: dịch tễ, sinh bệnh học hai chiều, 4 triệu chứng sàng lọc, 4 dấu hiệu nguy hiểm, LF-LAM, X-quang theo CD4, Sơ đồ 5.2, IRIS, bộ 5 câu hỏi lượng giá p.228), MAC lan tỏa (p.352), hình ảnh AIDS (p.065, p.385)."
+    },
+    {
+      "source_id": "S02",
+      "display_name": "Hướng dẫn chẩn đoán, điều trị và dự phòng bệnh lao — Bộ Y tế 2024 (QĐ 162/QĐ-BYT)",
+      "original_filename": "Hướng dẫn chẩn đoán, điều trị, dự phòng _ Bộ Y Tế 2024_ Mới nhất.pdf",
+      "source_type": "national_guideline",
+      "access_status": "READABLE",
+      "notes": "Mục 3.1.6 điều trị đồng nhiễm Lao/HIV (thời điểm ARV 2 tuần / 4–8 tuần, Steroid khi CD4 < 100), Mục 4R tương tác Rifampicin – DTG/RAL/PI, Phụ lục 2a lưu đồ LF-LAM nội trú."
+    },
+    {
+      "source_id": "S03",
+      "display_name": "Ghi âm bài giảng Lao — Phần 1 (Transcript)",
+      "original_filename": "GHI ÂM LAO P1",
+      "source_type": "lecturer_transcript",
+      "access_status": "FOUND_BUT_PARTIAL",
+      "notes": "Transcript ASR nguyên văn về độ nhạy XN giảm trên HIV, triple therapy & cửa sổ 3–5 ngày ở ca nặng, trì hoãn ARV phòng IRIS, đa nhiễm khuẩn trên phổi HIV."
+    },
+    {
+      "source_id": "S04",
+      "display_name": "Ghi âm bài giảng Lao — Phần 2 (Transcript)",
+      "original_filename": "GHI ÂM LAO P2",
+      "source_type": "lecturer_transcript",
+      "access_status": "FOUND_BUT_PARTIAL",
+      "notes": "Transcript ASR nguyên văn giải đáp về không ngừng ARV khi BN đang dùng ARV phát hiện mắc lao."
+    },
+    {
+      "source_id": "S05",
+      "display_name": "Bệnh án mẫu — Lao phổi Xpert (+) / HIV-AIDS (CD4 78) / Viêm phổi PCP & IRIS (Đã khử định danh)",
+      "original_filename": "BỆNH ÁN LAO PHỔI _ HIV - NHÓM 7 - ĐỢT 5.pdf",
+      "source_type": "student_case",
+      "access_status": "READABLE",
+      "notes": "BN nam 46 tuổi, CD4 78/µL, A1 ngày 26, sau khởi trị ARV 10–12 ngày bùng phát PCP + IRIS + tăng men gan AST 571,5 U/L; xử trí Cotrim tấn công + Methylprednisolone + SELfx + giữ TLD; đã khử định danh."
+    },
+    {
+      "source_id": "S06",
+      "display_name": "Tài liệu Ôn thi Lâm sàng Lao",
+      "original_filename": "_(trí edited) ÔN THI.docx.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Tiêu chuẩn HIV tiến triển, quy trình xử trí HIV có/không dấu hiệu nguy hiểm, liều dự phòng & tấn công Cotrimoxazole, phác đồ Prednisolone PCP suy hô hấp, xử trí IRIS."
+    },
+    {
+      "source_id": "S07",
+      "display_name": "Ghi chú Lâm sàng & Vấn đáp Lao (Anh Thụ / Anh Phúc)",
+      "original_filename": "LAO-ANH-THỤ Anh Phúc.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Thời điểm trì hoãn ARV ở lao phổi (>= 2 tuần) và lao màng não (>= 4 tuần), điều trị song song khi đang dùng ARV."
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "1",
+      "title": "1. Mục tiêu học tập",
+      "anchor": "1-muc-tieu-hoc-tap"
+    },
+    {
+      "section_id": "2",
+      "title": "2. Đại cương, Dịch tễ & Sinh bệnh học Lao / HIV",
+      "anchor": "2-dai-cuong-dich-te-sinh-benh-hoc-lao-hiv"
+    },
+    {
+      "section_id": "3",
+      "title": "3. Lâm sàng, Hình ảnh học & Quy trình Chẩn đoán Lao / HIV",
+      "anchor": "3-lam-sang-hinh-anh-hoc-quy-trinh-chan-doan-lao-hiv"
+    },
+    {
+      "section_id": "4",
+      "title": "4. Điều trị Lao / HIV, Khởi động ARV & Bệnh phổi cơ hội (PCP, MAC)",
+      "anchor": "4-dieu-tri-lao-hiv-khoi-dong-arv-benh-phoi-co-hoi-pcp-mac"
+    },
+    {
+      "section_id": "5",
+      "title": "5. Hội chứng Viêm Phục hồi Miễn dịch (IRIS)",
+      "anchor": "5-hoi-chung-viem-phuc-hoi-mien-dich-iris"
+    },
+    {
+      "section_id": "6",
+      "title": "6. Bệnh án mẫu sinh viên (Đã khử định danh) — Lao phổi / HIV tiến triển / Viêm phổi PCP & IRIS",
+      "anchor": "6-benh-an-mau-sinh-vien-da-khu-dinh-danh-lao-phoi-hiv-tien-trien-viem-phoi-pcp-iris"
+    },
+    {
+      "section_id": "7",
+      "title": "7. Tổng kết, Checklist lâm sàng & Ngân hàng Câu hỏi Vấn đáp",
+      "anchor": "7-tong-ket-checklist-lam-sang-ngan-hang-cau-hoi-van-dap"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-01",
+      "source_id": "S01",
+      "pdf_page": 201,
+      "verification_status": "SUPPORTED",
+      "excerpt": "5 mục tiêu học tập, nguy cơ mắc lao 10%/năm ở HIV, dịch tễ & sinh bệnh học hai chiều Lao <-> HIV (PDF p.201–p.203)."
+    },
+    {
+      "evidence_id": "EV-02",
+      "source_id": "S01",
+      "pdf_page": 209,
+      "verification_status": "SUPPORTED",
+      "excerpt": "4 triệu chứng sàng lọc lao (78,9%), 4 dấu hiệu nguy hiểm, chỉ định LF-LAM, đặc điểm X-quang theo 3 ngưỡng CD4 (PDF p.209–p.211)."
+    },
+    {
+      "evidence_id": "EV-03",
+      "source_id": "S02",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Mục 3.1.6 & 4R: A1 cho HIV, khởi động ARV sau 2 tuần (lao phổi) hoặc 4–8 tuần (LMN), tăng gấp đôi liều DTG/RAL khi dùng R, Phụ lục 2a LF-LAM."
+    },
+    {
+      "evidence_id": "EV-04",
+      "source_id": "S01",
+      "pdf_page": 226,
+      "verification_status": "SUPPORTED",
+      "excerpt": "IRIS: tần suất ~10%, thời điểm 2–12 tuần, yếu tố nguy cơ CD4 < 50, 2 thể nghịch lý vs bộc lộ, xử trí tiếp tục ARV + NSAID/Corticoid (PDF p.226–p.227)."
+    },
+    {
+      "evidence_id": "EV-05",
+      "source_id": "S01",
+      "pdf_page": 228,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Bộ 5 câu hỏi lượng giá chương Lao/HIV và đáp án chuẩn 1D, 2C, 3A, 4C, 5D."
+    },
+    {
+      "evidence_id": "EV-06",
+      "source_id": "S05",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Bệnh án mẫu BN nam 46 tuổi, CD4 78/µL, Lao phổi A1 + PCP + IRIS + tăng men gan AST 571,5 U/L."
+    }
+  ],
+  "transcripts": [
+    {
+      "transcript_id": "P1-T01",
+      "source_id": "S03",
+      "anchor": "med-tr-P1-T01",
+      "topic": "Độ nhạy xét nghiệm vi sinh giảm ở HIV & ưu tiên SHPT/LF-LAM"
+    },
+    {
+      "transcript_id": "P1-T02",
+      "source_id": "S03",
+      "anchor": "med-tr-P1-T02",
+      "topic": "Triple therapy và rút ngắn cửa sổ theo dõi xuống 3–5 ngày ở ca HIV nặng"
+    },
+    {
+      "transcript_id": "P1-T03",
+      "source_id": "S03",
+      "anchor": "med-tr-P1-T03",
+      "topic": "Tiêu chuẩn điều trị ARV & thời điểm trì hoãn 2 tuần (lao phổi) / 4–8 tuần (LMN)"
+    },
+    {
+      "transcript_id": "P1-T04",
+      "source_id": "S03",
+      "anchor": "med-tr-P1-T04",
+      "topic": "Nhiễm đa khuẩn (Lao + PCP + vi khuẩn + nấm) trên phổi bệnh nhân HIV"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q01",
+      "question_text": "Nguy cơ tiến triển từ lao tiềm ẩn sang lao hoạt động ở HIV khác người thường thế nào và tác động hai chiều Lao <-> HIV ra sao?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "2"
+      ],
+      "source_ids": [
+        "S01"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q02",
+      "question_text": "Định nghĩa HIV giai đoạn tiến triển và vì sao phổi BN HIV hay gặp nhiễm đa khuẩn?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "2"
+      ],
+      "source_ids": [
+        "S03",
+        "S06"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q03",
+      "question_text": "Kể tên 4 triệu chứng sàng lọc lao và 4 dấu hiệu nguy hiểm ở người nhiễm HIV?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "3"
+      ],
+      "source_ids": [
+        "S01",
+        "S03"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q04",
+      "question_text": "Hình ảnh X-quang ngực lao phổi/HIV thay đổi thế nào theo 3 ngưỡng CD4 (>= 200, 50–200, < 50)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "3"
+      ],
+      "source_ids": [
+        "S01"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q05",
+      "question_text": "Vì sao độ nhạy XN vi sinh giảm trên HIV và chỉ định cụ thể của LF-LAM nước tiểu theo BYT 2024?",
+      "origin": "GUIDELINE",
+      "section_ids": [
+        "3"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q06",
+      "question_text": "Phác đồ lao nhạy cảm cho HIV và thời điểm khởi động ARV ở lao phổi vs lao màng não?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "4"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q07",
+      "question_text": "Phân biệt liều dự phòng vs tấn công Cotrimoxazole (PCP) và chỉ định phối hợp Prednisolone?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "4"
+      ],
+      "source_ids": [
+        "S05",
+        "S06"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q08",
+      "question_text": "Phân biệt IRIS nghịch lý vs bộc lộ, thời điểm xuất hiện, yếu tố nguy cơ và nguyên tắc xử trí?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "5"
+      ],
+      "source_ids": [
+        "S01",
+        "S03",
+        "S06"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q09",
+      "question_text": "BN HIV đang trị A1 + Cotrimoxazole + TLD có AST/ALT 340/260 U/L: các thuốc có khả năng gây viêm gan?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "4",
+        "7"
+      ],
+      "source_ids": [
+        "S01"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q10",
+      "question_text": "BN HIV trị A1 + Cotrimoxazole ngày 9 nổi ban phỏng nước kèm loét niêm mạc không ngứa: thuốc nghi ngờ nhất?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "4",
+        "7"
+      ],
+      "source_ids": [
+        "S01"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q11",
+      "question_text": "Nói về người bệnh lao phổi/HIV, ý nào KHÔNG ĐÚNG (độ nhạy XN cao / triệu chứng nghèo nàn / nặng lên khi dùng ARV / phác đồ lao giống người thường)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "3",
+        "7"
+      ],
+      "source_ids": [
+        "S01"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q12",
+      "question_text": "Triệu chứng cần tầm soát ngay bệnh lao ở người HIV, NGOẠI TRỪ (Ho / Sốt nhẹ chiều / Đau ngực / Sụt cân)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "3",
+        "7"
+      ],
+      "source_ids": [
+        "S01"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q13",
+      "question_text": "BN nam 25 tuổi lao phổi + HIV, dùng A1 và ARV sau 2 tuần, tuần 3 sốt cao khó thở X-quang tăng thâm nhiễm: nguyên nhân nào có thể nghĩ đến?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "5",
+        "7"
+      ],
+      "source_ids": [
+        "S01"
+      ],
+      "has_answer": true
+    }
+  ],
+  "clinical_cases": [
+    {
+      "case_id": "CASE-01",
+      "case_type": "student_case",
+      "learning_priority": 1,
+      "title": "Bệnh án mẫu — Nam 46 tuổi · HIV/AIDS (CD4 78/µL) · Lao phổi A1 + PCP + IRIS sau 12 ngày ARV + Tăng men gan (chuyển SELfx, Cotrim tấn công, Methylprednisolone, giữ TLD)",
+      "source_ids": [
+        "S05"
+      ],
+      "deidentified": true
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "IMG-001",
+      "status": "IMAGE_PENDING",
+      "source_id": "S02",
+      "location": "Phụ lục 2a & S01 PDF p.385",
+      "caption": "Lưu đồ sử dụng LF-LAM ở BN HIV nội trú và CT hạch trung thất hoại tử ở AIDS"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "TBL-01",
+      "title": "Đặc điểm hình ảnh X-quang ngực của Lao phổi / HIV theo 3 mức CD4",
+      "section_id": "3"
+    }
+  ],
+  "flowcharts": [
+    {
+      "flowchart_id": "FC-01",
+      "title": "Lưu đồ chẩn đoán Lao phổi không bằng chứng trên người nhiễm HIV (Không vs Có dấu hiệu nguy hiểm)",
+      "section_id": "3"
+    }
+  ],
+  "review_items": [
+    {
+      "review_id": "REV-01",
+      "severity": "low",
+      "source_id": "S01",
+      "reason": "Giáo trình ghi 2 mức liều Corticoid cho IRIS (0,5 mg/kg/ngày × 5–10 ngày tại PDF p.227 cho mức độ trung bình–nặng vs 1 mg/kg × 1–2 tuần tại PDF p.214 cho thể nặng)."
+    }
+  ],
+  "study_modes": {
+    "single_markdown_source": true,
+    "supported_modes": [
+      "focused",
+      "standard",
+      "verify"
+    ]
+  },
+  "audit": {
+    "audit_status": "AUDITED_WITH_WARNINGS",
+    "pass_1_structure_and_citations": "PASS",
+    "pass_2_integrity_and_deidentification": "PASS_WITH_WARNINGS",
+    "notes": "Đã đối chiếu 0 trích dẫn UNRESOLVED trên 7 nguồn (S01–S07), 4 anchor transcript khớp 100%, 13 câu hỏi đủ đáp án, 1 bệnh án mẫu đã khử định danh hoàn toàn. Giữ AUDITED_WITH_WARNINGS do còn 1 mục REV-01, 1 IMAGE_PENDING và transcript ASR bán phần."
+  }
+}
