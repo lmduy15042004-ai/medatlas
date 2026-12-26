@@ -1,0 +1,801 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "dieu-tri-benh-lao",
+  "subject_id": "lao",
+  "title": "Điều trị bệnh lao",
+  "source_mode": "NOTEBOOKLM_STRICT",
+  "notebook_id": "8f19956b-927a-48e0-83bd-c236d21ee31a",
+  "request_id": "req_20261226_v7bt_coal7",
+  "workflow_version": "a02-v2.0",
+  "generation_mode": "NEW_LESSON",
+  "update_scopes": [],
+  "template_id": "lao-benh-phoi",
+  "depth": "D",
+  "parent_revision": null,
+  "content_hash": null,
+  "sources_hash": null,
+  "generated_at": "2026-12-26T10:35:00+07:00",
+  "sources": [
+    {
+      "source_id": "S01",
+      "display_name": "Slide Cập nhật Phác đồ Điều trị Lao nhạy cảm theo BYT 2024 và WHO 2025 (ThS.BS.CKII Nguyễn Đình Thắng)",
+      "original_filename": "Điều trị Lao PĐ nhạy cảm theo BYT - 2024.pptx",
+      "source_type": "lecture_slide",
+      "access_status": "READABLE",
+      "notes": "Slide 1–28: Mục tiêu, 8 nguyên tắc, thuốc hàng 1, A1/A2/A1a/A2a/B1/B2/B2a, đối chiếu BYT 2024 vs WHO 2025, cá thể hóa, thai kỳ, tránh thai, bệnh gan, suy thận, ĐTĐ, theo dõi trong & sau điều trị, xử trí gián đoạn."
+    },
+    {
+      "source_id": "S02",
+      "display_name": "Hướng dẫn chẩn đoán, điều trị và dự phòng bệnh lao — Bộ Y tế 2024 (QĐ 162/QĐ-BYT)",
+      "original_filename": "Hướng dẫn chẩn đoán, điều trị, dự phòng _ Bộ Y Tế 2024_ Mới nhất.pdf",
+      "source_type": "national_guideline",
+      "access_status": "READABLE",
+      "notes": "Nguyên tắc điều trị (mục 1.2–1.3), phác đồ lao nhạy cảm (mục 2.1.2), phân loại tiền sử (mục 2.2), trường hợp đặc biệt (mục 3.1), phác đồ lao kháng thuốc (6R(H)ZELfx, BPaLM/BPaL, C1a/C2a/C1b/C2b/D), theo dõi (mục 5), đánh giá kết quả (mục 6), Phụ lục 6 liều lượng."
+    },
+    {
+      "source_id": "S03",
+      "display_name": "Giáo trình Bệnh Học Lao PNT 2024 (OCR)",
+      "original_filename": "Bệnh Học Lao",
+      "source_type": "textbook_ocr",
+      "access_status": "READABLE_OCR",
+      "notes": "Chương Cập nhật điều trị lao nhạy cảm (PDF p.231–p.256), Lao phổi kháng thuốc (PDF p.257–p.309), Phản ứng có hại thuốc lao hàng 1 (PDF p.313–p.336), cùng các câu hỏi lượng giá (p.088, p.254, p.335–p.336)."
+    },
+    {
+      "source_id": "S04",
+      "display_name": "Slide Phản ứng có hại của thuốc kháng lao và hướng xử trí 2025 (ThS.BS.CKII Nguyễn Đình Thắng)",
+      "original_filename": "PHẢN ỨNG THUỐC LAO VÀ HƯỚNG XỬ TRÍ - 2025pptx_1.pdf",
+      "source_type": "lecture_slide",
+      "access_status": "READABLE",
+      "notes": "Cơ chế & ADR từng thuốc hàng 1 (R, H, Z, E, S), phân độ WHO 1–4, bảng xử trí nhẹ–nặng, phác đồ thay thế, chỉ định & chống chỉ định giải mẫn cảm."
+    },
+    {
+      "source_id": "S05",
+      "display_name": "Slide Chẩn đoán Lao phổi - 2026 (PNT)",
+      "original_filename": "Chẩn đoán Lao phổi - 2026.pptx",
+      "source_type": "lecture_slide",
+      "access_status": "READABLE",
+      "notes": "Slide 54–59: Mục tiêu điều trị lao, 4 nguyên tắc căn bản, bảng thuốc hàng 1 và tóm tắt phác đồ A1/A2/A1a."
+    },
+    {
+      "source_id": "S06",
+      "display_name": "Ghi âm bài giảng Lao — Phần 1 (Transcript)",
+      "original_filename": "GHI ÂM LAO P1",
+      "source_type": "lecturer_transcript",
+      "access_status": "FOUND_BUT_PARTIAL",
+      "notes": "Transcript ASR nguyên văn bài giảng ThS.BS.CKII Nguyễn Đình Thắng: nguyên tắc phối hợp thuốc, bảo vệ thuốc nhóm A, bẫy A1/A2/A1a/B2a, thai kỳ & tránh thai, bệnh gan, suy thận (sau lọc máu), ĐTĐ (Insulin), HIV/ARV (IRIS), AFB tháng 2 (so với trước 2018), gián đoạn 80%, bẫy giảm liều Turbe khi viêm gan."
+    },
+    {
+      "source_id": "S07",
+      "display_name": "Ghi âm bài giảng Lao — Phần 2 (Transcript)",
+      "original_filename": "GHI ÂM LAO P2",
+      "source_type": "lecturer_transcript",
+      "access_status": "FOUND_BUT_PARTIAL",
+      "notes": "Transcript ASR nguyên văn: quy tắc 5-10-15-20-25, phân nhóm chuyển hóa gan (R, H, Z) vs thận (E, S), đính chính lao hạch dùng A1/A2, thử thuốc viêm gan vs dị ứng da, test sốt do thuốc lao, định nghĩa bỏ trị >= 2 tháng."
+    },
+    {
+      "source_id": "S08",
+      "display_name": "Bệnh án mẫu #1 — Viêm gan do thuốc lao & Viêm khớp do Z trên nền Lao phổi A1 (Đã khử định danh)",
+      "original_filename": "1. 𝙻𝚂 𝙻𝚊𝚘_BÀI 1. BỆNH ÁN VIÊM GAN DO THUỐC LAO (NHÓM 3) (10_11_2026).pdf",
+      "source_type": "student_case",
+      "access_status": "READABLE",
+      "notes": "BN nam 64 tuổi, 56 kg, lao phổi Xpert (+) A1 tháng 2, nhập viện vì vàng da tắc mật + Gout/viêm khớp; chuyển cầu nối SELfx và kế hoạch thử thuốc R–H–Z; đã khử toàn bộ thông tin định danh."
+    },
+    {
+      "source_id": "S09",
+      "display_name": "Bệnh án mẫu #2 — Lao phổi A1 kèm ĐTĐ type 2, Gout, Tổn thương thận cấp & Hạ Na+ máu (Đã khử định danh)",
+      "original_filename": "BỆNH ÁN LAO - ĐTĐ - Đợt 5.pdf",
+      "source_type": "student_case",
+      "access_status": "READABLE",
+      "notes": "BN 55 kg, lao phổi Xpert (+) A1 tháng 1 trên nền ĐTĐ type 2, THA, Gout; biến chứng nôn ói, sưng đau 4 khớp, Creatinine 360,89 µmol/L, Na+ 121,61 mmol/L; ngưng thuốc lao hồi phục thận rồi thử H–E–R–Z; đã khử định danh."
+    },
+    {
+      "source_id": "S10",
+      "display_name": "Bộ câu hỏi vấn đáp lâm sàng Lao (Anh Thắng / Anh Đạt / Anh Vũ)",
+      "original_filename": "Bộ-câu-hỏi-LS-lao.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Tổng hợp câu hỏi vấn đáp thường gặp của ThS.BS.CKII Nguyễn Đình Thắng về liều thuốc hàng 1, đường dùng, thứ tự thử thuốc, tư vấn nữ độ tuổi sinh sản, giải mẫn cảm."
+    },
+    {
+      "source_id": "S11",
+      "display_name": "Tài liệu Ôn thi Lâm sàng Lao",
+      "original_filename": "_(trí edited) ÔN THI.docx.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Phác đồ thay thế khi loại bỏ H/R/Z/R+H, ngưỡng ngưng thuốc viêm gan, thử thuốc khi tăng Bilirubin ưu thế, dự phòng Cotrimoxazole và xử trí IRIS."
+    },
+    {
+      "source_id": "S12",
+      "display_name": "Câu hỏi vấn đáp Lâm sàng Lao (Anh Thụ)",
+      "original_filename": "4.-CÂU-HỎI-VẤN-ĐÁP-anh-THỤ.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Hàm lượng viên đơn tại BV PNT (H 300, R 150, Z 500, E 400), tính liều thử Z 50 kg, lý do không thử H trước R; có 1 lỗi đánh máy nhỏ (ghi nhầm H nhuộm đỏ dịch tiết — đã gắn REV-02)."
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "1",
+      "title": "1. Mục tiêu học tập",
+      "anchor": "1-muc-tieu-hoc-tap"
+    },
+    {
+      "section_id": "2",
+      "title": "2. Mục tiêu, Nguyên tắc Điều trị & Thuốc kháng lao thiết yếu",
+      "anchor": "2-muc-tieu-nguyen-tac-dieu-tri-thuoc-khang-lao-thiet-yeu"
+    },
+    {
+      "section_id": "3",
+      "title": "3. Các Phác đồ Điều trị Lao nhạy cảm (QĐ 162/QĐ-BYT 2024 & WHO 2025)",
+      "anchor": "3-cac-phac-do-dieu-tri-lao-nhay-cam-qd-162-qd-byt-2024-who-2025"
+    },
+    {
+      "section_id": "4",
+      "title": "4. Điều trị Lao trong các Tình huống Đặc biệt",
+      "anchor": "4-dieu-tri-lao-trong-cac-tinh-huong-dac-biet"
+    },
+    {
+      "section_id": "5",
+      "title": "5. Tổng quan Điều trị Lao kháng thuốc theo QĐ 162/QĐ-BYT 2024",
+      "anchor": "5-tong-quan-dieu-tri-lao-khang-thuoc-theo-qd-162-qd-byt-2024"
+    },
+    {
+      "section_id": "6",
+      "title": "6. Theo dõi Điều trị, Xử trí Gián đoạn, Phản ứng có hại & Đánh giá Kết quả",
+      "anchor": "6-theo-doi-dieu-tri-xu-tri-gian-doan-phan-ung-co-hai-danh-gia-ket-qua"
+    },
+    {
+      "section_id": "7",
+      "title": "7. Ca lâm sàng giảng viên & Bệnh án mẫu sinh viên (Đã khử định danh)",
+      "anchor": "7-ca-lam-sang-giang-vien-benh-an-mau-sinh-vien-da-khu-dinh-danh"
+    },
+    {
+      "section_id": "8",
+      "title": "8. Tổng kết, Checklist lâm sàng & Ngân hàng Câu hỏi Vấn đáp",
+      "anchor": "8-tong-ket-checklist-lam-sang-ngan-hang-cau-hoi-van-dap"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-01",
+      "source_id": "S01",
+      "slide_number": 2,
+      "verification_status": "SUPPORTED",
+      "excerpt": "5 mục tiêu bài giảng Cập nhật phác đồ điều trị lao nhạy cảm theo BYT 2024 và WHO 2025."
+    },
+    {
+      "evidence_id": "EV-02",
+      "source_id": "S01",
+      "slide_number": 3,
+      "verification_status": "SUPPORTED",
+      "excerpt": "8 nguyên tắc điều trị lao và vai trò phối hợp ít nhất 3–4 thuốc tấn công, >= 2 thuốc duy trì."
+    },
+    {
+      "evidence_id": "EV-03",
+      "source_id": "S01",
+      "slide_number": 5,
+      "verification_status": "SUPPORTED",
+      "excerpt": "7 thuốc kháng lao thiết yếu hàng 1 (H, R, Z, E, Rfb, Rpt/P, S) và 2 thuốc WHO khuyến cáo (Mfx, Eto)."
+    },
+    {
+      "evidence_id": "EV-04",
+      "source_id": "S02",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Phụ lục 6 Bảng 1: Liều dùng thuốc chống lao theo cân nặng cho người lớn và trẻ em."
+    },
+    {
+      "evidence_id": "EV-05",
+      "source_id": "S01",
+      "slide_number": 6,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Phác đồ A1 (2HRZE/4RHE), A2 (2HRZE/4RH), A1a (2HPMZ/2HPM), A2a (2HRZE/2RH), B1 (2HRZE/10RHE), B2 (2HRZE/10RH), B2a (6HRZEto) và bảng đối chiếu BYT 2024 vs WHO 2025 (Slide 6–14)."
+    },
+    {
+      "evidence_id": "EV-06",
+      "source_id": "S01",
+      "slide_number": 16,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Điều trị lao ở thai kỳ/cho con bú (B6 25 mg, tránh S, không dùng A1a/FQ) và tương tác Rifampicin giảm hiệu quả thuốc tránh thai nội tiết (Slide 16–17)."
+    },
+    {
+      "evidence_id": "EV-07",
+      "source_id": "S01",
+      "slide_number": 18,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Nguyên tắc & lựa chọn phác đồ khi có bệnh lý gan (2HRE/7HR, 9HRE, 2SHRE/6RH, 6–9RZE, 2HES/10HE, 18–24SE–FQ) (Slide 18–19)."
+    },
+    {
+      "evidence_id": "EV-08",
+      "source_id": "S01",
+      "slide_number": 20,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Điều trị lao cho người suy thận (2RHZ/4RH, H & R không chỉnh liều, bảng chỉnh tần suất Z/E/S/Am khi CrCl < 30 mL/phút, uống sau lọc máu) và ĐTĐ (B6 10–25 mg, ưu tiên Insulin) (Slide 20–22)."
+    },
+    {
+      "evidence_id": "EV-09",
+      "source_id": "S02",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Mục 3.1.6 & 4R: Đồng nhiễm HIV/AIDS, khởi động ARV sau 2 tuần (lao phổi) hoặc trì hoãn 4–8 tuần (lao màng não), tăng gấp đôi liều DTG/RAL khi dùng cùng Rifampicin."
+    },
+    {
+      "evidence_id": "EV-10",
+      "source_id": "S02",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Phác đồ lao kháng thuốc QĐ 162/2024: kháng H nhạy R (6R(H)ZELfx), 6BPaLM, 6–9BPaL (nguyên tắc gián đoạn/Lzd 9 tuần), C1a/C2a/C1b/C2b/C3, D1/D2 (18–20 tháng)."
+    },
+    {
+      "evidence_id": "EV-11",
+      "source_id": "S01",
+      "slide_number": 23,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Theo dõi điều trị lao nhạy cảm (AFB T0–T2–T5–T6, X-quang T0–T2–T6, 6 dấu hiệu cảnh báo), theo dõi sau điều trị 6 tháng/lần trong 2 năm, xử trí gián đoạn ngưỡng 80% liều (Slide 23–26)."
+    },
+    {
+      "evidence_id": "EV-12",
+      "source_id": "S02",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Mục 2.2 & Mục 6: Phân loại theo tiền sử điều trị và bảng 7 định nghĩa kết quả điều trị bệnh lao."
+    },
+    {
+      "evidence_id": "EV-13",
+      "source_id": "S03",
+      "pdf_page": 254,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Cảnh báo bỏ trị 2 ngày giai đoạn tấn công / 7 ngày giai đoạn duy trì và câu hỏi lượng giá suy thận (Rifampicin)."
+    },
+    {
+      "evidence_id": "EV-14",
+      "source_id": "S03",
+      "pdf_page": 335,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Câu hỏi lượng giá PDF p.335–p.336: lao kê + viêm gan + QTc 550 ms (chọn S, E), tăng men gan do Z (9RHE), đau khớp do Z (tiếp tục thuốc + giảm đau)."
+    },
+    {
+      "evidence_id": "EV-15",
+      "source_id": "S08",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Bệnh án mẫu #1: BN nam 64 tuổi, A1 tháng 2, viêm gan tắc mật nghi do thuốc lao + viêm khớp nghi do Z, chuyển cầu nối SELfx và thử thuốc R–H–Z."
+    },
+    {
+      "evidence_id": "EV-16",
+      "source_id": "S09",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Bệnh án mẫu #2: BN 55 kg, A1 tháng 1 trên nền ĐTĐ type 2, Gout, THA, biến chứng tổn thương thận cấp (Creatinine 360,89 µmol/L) và hạ Na+ máu 121,61 mmol/L."
+    }
+  ],
+  "transcripts": [
+    {
+      "transcript_id": "P1-T01",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T01",
+      "topic": "Nguyên tắc điều trị quan trọng hơn thuộc phác đồ & định hướng thi tình huống lâm sàng"
+    },
+    {
+      "transcript_id": "P1-T02",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T02",
+      "topic": "Vai trò phối hợp thuốc & lý do thời gian duy trì phụ thuộc vào Rifampicin"
+    },
+    {
+      "transcript_id": "P1-T03",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T03",
+      "topic": "Cảnh báo bảo vệ thuốc lao hàng 2 nhóm A (Linezolid, Fluoroquinolone)"
+    },
+    {
+      "transcript_id": "P1-T04",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T04",
+      "topic": "Ý nghĩa 'không có bằng chứng kháng thuốc' ở A1 & lý do A2 bỏ Ethambutol duy trì"
+    },
+    {
+      "transcript_id": "P1-T05",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T05",
+      "topic": "Nguyên tắc đầu tiên khi xây dựng phác đồ cá thể: kiểm tra lại chẩn đoán lao"
+    },
+    {
+      "transcript_id": "P1-T06",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T06",
+      "topic": "Tư vấn giữ thai cho thai phụ mắc lao & tránh thai không nội tiết khi dùng Rifampicin"
+    },
+    {
+      "transcript_id": "P1-T07",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T07",
+      "topic": "Chọn thuốc ở bệnh gan mạn (ưu tiên R) & không thử thuốc lao khi chưa từng uống thuốc lao"
+    },
+    {
+      "transcript_id": "P1-T08",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T08",
+      "topic": "Uống thuốc lao sau buổi lọc máu ở suy thận & chỉ định ưu tiên Insulin ở ĐTĐ"
+    },
+    {
+      "transcript_id": "P1-T09",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T09",
+      "topic": "Trì hoãn ARV 2 tuần (lao phổi) và 4–8 tuần (lao màng não) để phòng tránh IRIS"
+    },
+    {
+      "transcript_id": "P1-T10",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T10",
+      "topic": "Thay đổi xử trí AFB tháng 2 dương tính (QĐ 162 vs trước 2018 nhờ GeneXpert)"
+    },
+    {
+      "transcript_id": "P1-T11",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T11",
+      "topic": "Xử trí gián đoạn điều trị theo ngưỡng 80% liều, không tự động uống lại từ đầu"
+    },
+    {
+      "transcript_id": "P1-T12",
+      "source_id": "S06",
+      "anchor": "med-tr-P1-T12",
+      "topic": "Sai lầm lâm sàng giảm liều Turbe (4 viên xuống 3 viên) sau viêm gan do thuốc"
+    },
+    {
+      "transcript_id": "P2-T01",
+      "source_id": "S07",
+      "anchor": "med-tr-P2-T01",
+      "topic": "Quy tắc nhớ liều 5-10-15-20-25 & phân nhóm chuyển hóa gan (R, H, Z) vs thận (E, S)"
+    },
+    {
+      "transcript_id": "P2-T02",
+      "source_id": "S07",
+      "anchor": "med-tr-P2-T02",
+      "topic": "Đính chính lao hạch chuyển sang A1/A2, B1/B2 chỉ còn lao TKTW và xương khớp"
+    },
+    {
+      "transcript_id": "P2-T03",
+      "source_id": "S07",
+      "anchor": "med-tr-P2-T03",
+      "topic": "Khác biệt cơ chế & thử thuốc giữa viêm gan (liều đủ) và dị ứng da (tăng liều H-R-Z-E)"
+    },
+    {
+      "transcript_id": "P2-T04",
+      "source_id": "S07",
+      "anchor": "med-tr-P2-T04",
+      "topic": "Test tạm ngưng 1 ngày tìm sốt do thuốc lao & mốc bỏ trị >= 2 tháng"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q01",
+      "question_text": "Vì sao điều trị lao tuyệt đối không bao giờ dùng đơn độc một thuốc? Số lượng thuốc tối thiểu có hiệu lực trong giai đoạn tấn công và giai đoạn duy trì là bao nhiêu?",
+      "origin": "LECTURER",
+      "section_ids": [
+        "2"
+      ],
+      "source_ids": [
+        "S01",
+        "S06"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q02",
+      "question_text": "Trong 5 thuốc kháng lao hàng 1 kinh điển (H, R, Z, E, S), thuốc nào chuyển hóa chủ yếu qua gan, thuốc nào thải trừ qua thận, và quy tắc nhớ nhanh liều lượng theo cân nặng ở người lớn là gì?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "2"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S12"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q03",
+      "question_text": "Tại sao chỉ định của phác đồ A1 lại dùng cụm từ 'không có bằng chứng kháng thuốc' thay vì 'chỉ dùng cho lao nhạy cảm'? Phác đồ A2 của trẻ em khác A1 của người lớn ở điểm nào và vì sao?",
+      "origin": "LECTURER",
+      "section_ids": [
+        "3"
+      ],
+      "source_ids": [
+        "S01",
+        "S06"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q04",
+      "question_text": "Nêu 3 tiêu chí bắt buộc phải thỏa đồng thời của phác đồ rút ngắn 4 tháng cho trẻ em A2a và 3 chống chỉ định chính của phác đồ rút ngắn 4 tháng A1a?",
+      "origin": "GUIDELINE",
+      "section_ids": [
+        "3"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q05",
+      "question_text": "Điểm khác biệt lớn nhất giữa hướng dẫn BYT 2024 và WHO 2025 về phác đồ 6 tháng ở người lớn là gì?",
+      "origin": "LECTURER",
+      "section_ids": [
+        "3"
+      ],
+      "source_ids": [
+        "S01"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q06",
+      "question_text": "Phụ nữ mang thai mắc lao phổi có được giữ thai không? Dùng phác đồ nào, cần bổ sung thuốc gì và tuyệt đối tránh thuốc nào? Nếu bệnh nhân nữ trong độ tuổi sinh sản đang điều trị lao, cần tư vấn tránh thai như thế nào?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "4"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S06",
+        "S10"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q07",
+      "question_text": "Nguyên tắc chọn phác đồ lao cho người bệnh có bệnh gan mạn tính (ổn định, nặng, Child-Pugh >= 11) là gì? Nêu các phác đồ thay thế không/ít độc gan?",
+      "origin": "LECTURER",
+      "section_ids": [
+        "4"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S06"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q08",
+      "question_text": "Bệnh nhân suy thận nặng (CrCl < 30 mL/phút) hoặc đang chạy thận nhân tạo được chọn phác đồ nào, những thuốc nào KHÔNG cần chỉnh liều, những thuốc nào phải chỉnh tần suất và thời điểm uống thuốc so với buổi lọc máu là khi nào?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "4"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S06"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q09",
+      "question_text": "Người bệnh lao đồng nhiễm HIV chưa từng dùng ARV thì khởi động ARV vào thời điểm nào (so sánh lao phổi và lao màng não)? Tại sao phải điều chỉnh liều Dolutegravir (DTG) khi dùng cùng Rifampicin?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "4"
+      ],
+      "source_ids": [
+        "S02",
+        "S06"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q10",
+      "question_text": "Trình bày công thức phác đồ kháng H nhạy R và các nguyên tắc an toàn sống còn khi sử dụng phác đồ ngắn hạn 6 BPaLM / 6–9 BPaL?",
+      "origin": "GUIDELINE",
+      "section_ids": [
+        "5"
+      ],
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q11",
+      "question_text": "Lịch soi đờm AFB và chụp X-quang ngực theo dõi phác đồ lao phổi nhạy cảm 6 tháng là vào những mốc nào? Nếu cuối tháng thứ 2 AFB đờm vẫn dương tính, xử trí theo QĐ 162/2024 khác gì so với trước năm 2018?",
+      "origin": "LECTURER",
+      "section_ids": [
+        "6"
+      ],
+      "source_ids": [
+        "S01",
+        "S06"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q12",
+      "question_text": "Bệnh nhân quên/gián đoạn uống thuốc lao có phải lúc nào cũng 'điều trị lại từ đầu' không? Ngưỡng 80% tổng số liều và mốc bỏ trị (2 ngày / 7 ngày / 2 tháng) áp dụng như thế nào?",
+      "origin": "LECTURER",
+      "section_ids": [
+        "6"
+      ],
+      "source_ids": [
+        "S01",
+        "S03",
+        "S06",
+        "S07"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q13",
+      "question_text": "Phân biệt nguyên tắc thử lại thuốc lao trong viêm gan do thuốc (R -> H -> Z, liều đủ) và dị ứng da do thuốc (H -> R -> Z -> E, liều tăng dần). Tại sao trong viêm gan do thuốc không thử H trước R?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "6"
+      ],
+      "source_ids": [
+        "S02",
+        "S04",
+        "S07",
+        "S11",
+        "S12"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q14",
+      "question_text": "Thuốc điều trị lao nào sau đây không cần điều chỉnh liều trên người bệnh có suy thận nặng (Z / E / Lfx / R)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "4",
+        "8"
+      ],
+      "source_ids": [
+        "S03"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q15",
+      "question_text": "Các thuốc chống lao thiết yếu hàng 1, TRỪ MỘT (Isoniazid / Ethambutol / Streptomycin / Levofloxacin)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "2",
+        "8"
+      ],
+      "source_ids": [
+        "S03"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q16",
+      "question_text": "Người bệnh lao phổi bị tăng men gan do Pyrazinamide, phác đồ điều trị lao nào đúng nhất (2HSE/10HE / 2HRSE/4RH / 9RHE / 18-24 SEFQs)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "6",
+        "8"
+      ],
+      "source_ids": [
+        "S03"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q17",
+      "question_text": "Phác đồ điều trị lao phổi nào trong các trường hợp đặc biệt sau đây là KHÔNG ĐÚNG (2RHZE/4RHE cho PNCT / 6HRE tăng men gan do PZA / 2RHZ/4RH suy thận / 2RHZE/4RH trẻ em)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "4",
+        "6",
+        "8"
+      ],
+      "source_ids": [
+        "S03"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q18",
+      "question_text": "BN nam 35 tuổi lao phổi AFB (+) tháng 1 phác đồ A1, đau khớp gối và cổ bàn chân (P), acid uric 390 µmol/L. Hướng xử trí hiện tại?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "6",
+        "8"
+      ],
+      "source_ids": [
+        "S03",
+        "S04"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q19",
+      "question_text": "Tính liều thử thuốc Pyrazinamide (Z) cho bệnh nhân nặng 50 kg (viên đơn 500 mg) và giải thích cách quy đổi số viên so với liều tối đa?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "2",
+        "8"
+      ],
+      "source_ids": [
+        "S10",
+        "S12"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q20",
+      "question_text": "BN nam 26 tuổi lao phổi kê đang trị A1 ngày 5 thì buồn nôn, AST/ALT 360/250 U/L, Bilirubin 40/26 µmol/L, ECG QTc = 550 ms. Xử trí hiện tại nào đúng nhất?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "6",
+        "8"
+      ],
+      "source_ids": [
+        "S03"
+      ],
+      "has_answer": true
+    }
+  ],
+  "clinical_cases": [
+    {
+      "case_id": "CASE-01",
+      "case_type": "lecturer_case",
+      "learning_priority": 1,
+      "title": "Tình huống trên lớp — Sai lầm giảm liều Turbe (4 viên xuống 3 viên) sau viêm gan do thuốc & Cách test sốt do thuốc lao",
+      "source_ids": [
+        "S06",
+        "S07"
+      ]
+    },
+    {
+      "case_id": "CASE-02",
+      "case_type": "student_case",
+      "learning_priority": 1,
+      "title": "Bệnh án mẫu #1 — Nam 64 tuổi · Lao phổi Xpert (+) A1 tháng 2 · Viêm gan tắc mật nghi do thuốc lao & Viêm khớp nghi do Z (chuyển SELfx & thử R–H–Z)",
+      "source_ids": [
+        "S08"
+      ],
+      "deidentified": true
+    },
+    {
+      "case_id": "CASE-03",
+      "case_type": "student_case",
+      "learning_priority": 2,
+      "title": "Bệnh án mẫu #2 — BN 55 kg · Lao phổi Xpert (+) A1 tháng 1 trên nền ĐTĐ type 2, THA, Gout · Tổn thương thận cấp (Cr 360,89 µmol/L) & Hạ Na+ máu",
+      "source_ids": [
+        "S09"
+      ],
+      "deidentified": true
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "IMG-001",
+      "status": "IMAGE_PENDING",
+      "source_id": "S01",
+      "location": "Slide 11–12",
+      "caption": "Bảng đối chiếu phác đồ lao nhạy cảm BYT 2024 vs WHO 2025"
+    },
+    {
+      "figure_id": "IMG-002",
+      "status": "IMAGE_PENDING",
+      "source_id": "S01",
+      "location": "Slide 18–20",
+      "caption": "Bảng chọn phác đồ bệnh gan và chỉnh liều suy thận (CrCl < 30 mL/phút)"
+    },
+    {
+      "figure_id": "IMG-003",
+      "status": "IMAGE_PENDING",
+      "source_id": "S02",
+      "location": "Mục 5.1.3 / Bảng 4–6",
+      "caption": "Lịch theo dõi cận lâm sàng chi tiết phác đồ 6 tháng và 4 tháng"
+    },
+    {
+      "figure_id": "IMG-004",
+      "status": "IMAGE_PENDING",
+      "source_id": "S04",
+      "location": "Bảng ADR độ 1–4",
+      "caption": "Bảng phân độ và xử trí tác dụng không mong muốn thuốc lao hàng 1"
+    },
+    {
+      "figure_id": "IMG-005",
+      "status": "IMAGE_PENDING",
+      "source_id": "S02",
+      "location": "Phụ lục 6",
+      "caption": "Bảng liều thuốc lao hàng 1 dạng viên đơn và viên phối hợp FDC theo cân nặng"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "TBL-01",
+      "title": "Thuốc kháng lao thiết yếu hàng 1, chuyển hóa và liều lượng chuẩn BYT 2024",
+      "section_id": "2"
+    },
+    {
+      "table_id": "TBL-02",
+      "title": "Tổng hợp 7 phác đồ điều trị lao nhạy cảm theo QĐ 162/QĐ-BYT 2024",
+      "section_id": "3"
+    },
+    {
+      "table_id": "TBL-03",
+      "title": "Đối chiếu phác đồ lao nhạy cảm BYT 2024 vs WHO 2025",
+      "section_id": "3"
+    },
+    {
+      "table_id": "TBL-04",
+      "title": "Lựa chọn phác đồ điều trị lao ở người bệnh có bệnh lý gan",
+      "section_id": "4"
+    },
+    {
+      "table_id": "TBL-05",
+      "title": "Điều chỉnh liều và tần suất thuốc lao khi CrCl < 30 mL/phút hoặc chạy thận nhân tạo",
+      "section_id": "4"
+    },
+    {
+      "table_id": "TBL-06",
+      "title": "Tổng quan các phác đồ điều trị lao kháng thuốc theo QĐ 162/QĐ-BYT 2024",
+      "section_id": "5"
+    },
+    {
+      "table_id": "TBL-07",
+      "title": "Tóm tắt ADR thuốc lao hàng 1, nguyên tắc thử thuốc và xử trí",
+      "section_id": "6"
+    },
+    {
+      "table_id": "TBL-08",
+      "title": "Định nghĩa 7 kết quả điều trị bệnh lao theo QĐ 162/QĐ-BYT 2024",
+      "section_id": "6"
+    }
+  ],
+  "flowcharts": [
+    {
+      "flowchart_id": "FC-01",
+      "title": "Phân nhóm chuyển hóa Gan – Thận 5 thuốc kháng lao hàng 1",
+      "section_id": "2"
+    },
+    {
+      "flowchart_id": "FC-02",
+      "title": "Lưu đồ chọn nhánh điều trị lao kháng thuốc theo QĐ 162/QĐ-BYT 2024",
+      "section_id": "5"
+    }
+  ],
+  "review_items": [
+    {
+      "review_id": "REV-01",
+      "severity": "high",
+      "source_id": "S02",
+      "reason": "Khác biệt giữa tài liệu cũ/OCR và QĐ 162/2024: (1) Lao hạch chuyển từ B1/B2 sang A1/A2; (2) Streptomycin bổ sung thêm vào B1 (5 thuốc) chứ không thay E; (3) Giáo trình OCR PDF p.079 in nhầm duy trì A2a là '2 loại thuốc R, H, E' (đúng là 2RH)."
+    },
+    {
+      "review_id": "REV-02",
+      "severity": "low",
+      "source_id": "S12",
+      "reason": "Tài liệu ôn thi sinh viên S12 (câu 8) gõ nhầm 'nhuộm đỏ dịch tiết của H' — thực tế là Rifampicin (R) theo S04 và S10."
+    },
+    {
+      "review_id": "REV-03",
+      "severity": "medium",
+      "source_id": "S03",
+      "reason": "Bảng 5.2 liều thuốc lao hàng 2 theo cân nặng tại PDF p.276–p.278 có độ tin cậy OCR thấp (55%) — cần đối chiếu PDF gốc Phụ lục 6 QĐ 162."
+    },
+    {
+      "review_id": "REV-04",
+      "severity": "low",
+      "source_id": "S03",
+      "reason": "Bảng 2.3 & 2.4 lịch theo dõi điều trị phác đồ 6 tháng và 4 tháng tại PDF p.247–p.248 bị xô lệch cột OCR — đã xác minh mốc chính với S01/S02 nhưng cần đối chiếu chi tiết từng ô trên PDF gốc."
+    }
+  ],
+  "study_modes": {
+    "single_markdown_source": true,
+    "supported_modes": [
+      "focused",
+      "standard",
+      "verify"
+    ]
+  },
+  "audit": {
+    "audit_status": "AUDITED_WITH_WARNINGS",
+    "pass_1_structure_and_citations": "PASS",
+    "pass_2_integrity_and_deidentification": "PASS_WITH_WARNINGS",
+    "notes": "Đã đối chiếu 0 trích dẫn UNRESOLVED trên 12 nguồn (S01–S12), khớp 100% 16 anchor transcript (P1-T01..P1-T12, P2-T01..P2-T04), 20 câu hỏi có đủ đáp án (Q01–Q20), 2 bệnh án mẫu đã khử định danh hoàn toàn. Giữ trung thực AUDITED_WITH_WARNINGS do còn 4 mục NEEDS_REVIEW (khác biệt tài liệu cũ–mới, lỗi OCR bảng), 5 vị trí IMAGE_PENDING và 2 transcript ASR bán phần."
+  }
+}
