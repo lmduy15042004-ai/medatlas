@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "lesson_id": "vi-khuan-lao-va-cac-phuong-phap-chan-doan-lao",
   "subject_id": "lao",
-  "title": "Vi khuẩn lao và các phương pháp chẩn đoán lao",
+  "title": "VI KHUẨN LAO VÀ CÁC PHƯƠNG PHÁP CHẨN ĐOÁN LAO",
   "source_mode": "NOTEBOOKLM_STRICT",
   "notebook_id": "8f19956b-927a-48e0-83bd-c236d21ee31a",
-  "request_id": "req_20261226_pnux_omhfc",
+  "request_id": "req_20261228_dk7m_mprzq",
   "workflow_version": "a02-v2.0",
   "generation_mode": "NEW_LESSON",
   "update_scopes": [],
@@ -14,7 +14,7 @@
   "parent_revision": null,
   "content_hash": null,
   "sources_hash": null,
-  "generated_at": "2026-12-26T10:55:00+07:00",
+  "generated_at": "2026-12-28T15:00:00+07:00",
   "sources": [
     {
       "source_id": "S01",
@@ -22,7 +22,7 @@
       "original_filename": "Bệnh Học Lao",
       "source_type": "textbook_ocr",
       "access_status": "READABLE_OCR",
-      "notes": "Đặc điểm vi khuẩn lao (PDF p.011–p.012), Chương Xét nghiệm vi sinh chẩn đoán lao (PDF p.031–p.055), lao tiềm ẩn (p.197), LF-LAM HIV (p.210)."
+      "notes": "PDF p.011–p.013, p.028–p.029 (Trang in 18–19), Chương Xét nghiệm vi sinh PDF p.031–p.056 (Trang in 21–46), PDF p.069/p.072–p.073, p.190, p.197, p.210 (Trang in 200)."
     },
     {
       "source_id": "S02",
@@ -30,7 +30,7 @@
       "original_filename": "XÉT NGHIỆM VI CHẨN ĐOÁN LAO.pptx",
       "source_type": "lecture_slide",
       "access_status": "READABLE",
-      "notes": "Lịch sử xét nghiệm lao, bảng tổng hợp AFB/Xpert/Ultra/Truenat/LPA/TB-LAMP/LF-LAM/cấy, thang bán định lượng Xpert Ultra."
+      "notes": "Mốc lịch sử 1880s–2010s, ma trận phát hiện, AFB, cấy MGIT/LJ & MPT64, MGIT DST (GU 400/100), LPA 1 Se/Sp, LPA 2, Xpert/Ultra, Truenat (nrdB/nrdZ+IS6110), LTBI."
     },
     {
       "source_id": "S03",
@@ -38,7 +38,7 @@
       "original_filename": "Chẩn đoán Lao phổi - 2026.pptx",
       "source_type": "lecture_slide",
       "access_status": "READABLE",
-      "notes": "Slide 6–8 (phân loại Mycobacteria, đặc điểm vi trùng lao), Slide 39–40 (phân loại có/không có bằng chứng vi khuẩn học, vai trò AFB)."
+      "notes": "Slide 2–12 (dịch tễ WHO 2025, MTB complex, Runyon, đặc điểm vi khuẩn lao), Slide 23/26/29, Slide 35 (bảng phân độ AFB huỳnh quang), Slide 39–41 (phân loại BYT 2024), Slide 48–53 (định nghĩa kháng thuốc & nhóm ưu tiên)."
     },
     {
       "source_id": "S04",
@@ -46,7 +46,7 @@
       "original_filename": "Hướng dẫn chẩn đoán, điều trị, dự phòng _ Bộ Y Tế 2024_ Mới nhất.pdf",
       "source_type": "national_guideline",
       "access_status": "READABLE",
-      "notes": "Mục 1.2, Mục 2.1 kỹ thuật vi sinh, Mục 3.2.2 tiêu chuẩn chẩn đoán lao phổi & Sơ đồ 1, Phụ lục 2a LF-LAM."
+      "notes": "Mục 1.2, Mục 2.1, Mục 3.2.2 & Sơ đồ 1, Phụ lục 2a (LF-LAM nội trú), Sơ đồ 9 (NTM)."
     },
     {
       "source_id": "S05",
@@ -54,7 +54,7 @@
       "original_filename": "GHI ÂM LAO P1",
       "source_type": "lecturer_transcript",
       "access_status": "FOUND_BUT_PARTIAL",
-      "notes": "Transcript ASR nguyên văn về soi AFB, cấy MGIT + MPT64, LF-LAM, Xpert/LPA (kháng kiểu gen vs kiểu hình), cập nhật phân loại lao có/không có bằng chứng vi khuẩn học."
+      "notes": "Transcript ASR nguyên văn: lịch sử & tảng băng trôi, soi AFB, cấy MGIT + MPT64, LPA vs Xpert (chi phí ~1/3), Truenat 30 vs 100 CFU/mL, LF-LAM, DNA sống/chết & KSĐ, phân loại mới BYT 2024."
     },
     {
       "source_id": "S06",
@@ -70,7 +70,7 @@
       "original_filename": "LAO-ANH-THỤ Anh Phúc.pdf",
       "source_type": "question_bank",
       "access_status": "READABLE",
-      "notes": "Phân biệt đặc điểm AFB vs Xpert/LPA vs MGIT, tiếp cận lao AFB (−) và nghi NTM."
+      "notes": "Phân biệt AFB vs Xpert/LPA vs MGIT, tiếp cận AFB (−) và nghi NTM."
     },
     {
       "source_id": "S08",
@@ -78,7 +78,15 @@
       "original_filename": "BA học lao cấp cứu huhu.pdf",
       "source_type": "question_bank",
       "access_status": "READABLE",
-      "notes": "Bảng so sánh TST vs IGRA, ngưỡng đọc TST >= 10 mm / >= 5 mm ở suy giảm miễn dịch, điều kiện điều trị lao tiềm ẩn."
+      "notes": "Ngưỡng đọc TST (≥ 10 mm; ≥ 5 mm suy giảm miễn dịch) và điều kiện loại trừ lao hoạt động."
+    },
+    {
+      "source_id": "S09",
+      "display_name": "Câu hỏi vấn đáp Lâm sàng Lao (Anh Thụ)",
+      "original_filename": "4.-CÂU-HỎI-VẤN-ĐÁP-anh-THỤ.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Tiêu chuẩn vàng chẩn đoán lao (cấy) và phân biệt MAI/MAC."
     }
   ],
   "sections": [
@@ -89,8 +97,8 @@
     },
     {
       "section_id": "2",
-      "title": "2. Phân loại Mycobacteria & Đặc điểm Sinh học Vi khuẩn lao",
-      "anchor": "2-phan-loai-mycobacteria-dac-diem-sinh-hoc-vi-khuan-lao"
+      "title": "2. Đại cương, Phân loại Mycobacteria & Đặc điểm Sinh học Vi khuẩn lao",
+      "anchor": "2-dai-cuong-phan-loai-mycobacteria-dac-diem-sinh-hoc-vi-khuan-lao"
     },
     {
       "section_id": "3",
@@ -99,18 +107,18 @@
     },
     {
       "section_id": "4",
-      "title": "4. Các Kỹ thuật Sinh học Phân tử (Xpert, LPA, TB-LAMP, Truenat)",
-      "anchor": "4-cac-ky-thuat-sinh-hoc-phan-tu-xpert-lpa-tb-lamp-truenat"
+      "title": "4. Các Kỹ thuật Sinh học Phân tử Chẩn đoán nhanh & Kháng sinh đồ",
+      "anchor": "4-cac-ky-thuat-sinh-hoc-phan-tu-chan-doan-nhanh-khang-sinh-do"
     },
     {
       "section_id": "5",
-      "title": "5. Chẩn đoán Lao tiềm ẩn (TST vs IGRA)",
-      "anchor": "5-chan-doan-lao-tiem-an-tst-vs-igra"
+      "title": "5. Chẩn đoán Lao tiềm ẩn (TST vs IGRA vs TBST)",
+      "anchor": "5-chan-doan-lao-tiem-an-tst-vs-igra-vs-tbst"
     },
     {
       "section_id": "6",
-      "title": "6. Tiêu chuẩn Chẩn đoán Lao phổi (QĐ 162/QĐ-BYT 2024) & Lưu đồ Tiếp cận",
-      "anchor": "6-tieu-chuan-chan-doan-lao-phoi-qd-162-qd-byt-2024-luu-do-tiep-can"
+      "title": "6. Tiêu chuẩn Chẩn đoán Lao phổi (QĐ 162/QĐ-BYT 2024), Lao kháng thuốc & Lưu đồ",
+      "anchor": "6-tieu-chuan-chan-doan-lao-phoi-qd-162-qd-byt-2024-lao-khang-thuoc-luu-do"
     },
     {
       "section_id": "7",
@@ -126,48 +134,79 @@
   "evidence": [
     {
       "evidence_id": "EV-01",
-      "source_id": "S01",
-      "pdf_page": 11,
+      "source_id": "S03",
+      "slide_number": 2,
       "verification_status": "SUPPORTED",
-      "excerpt": "Robert Koch phát hiện MTB 24/3/1882, thời gian nhân đôi 16–20 giờ, vách giàu acid mycolic, tồn tại dai dẳng."
+      "excerpt": "WHO Global TB Report 2025: 10,7 triệu ca mắc, ~1,23 triệu tử vong năm 2024, HIV tăng nguy cơ 16 lần, VN > 180/100.000 dân (Slide 2–8)."
     },
     {
       "evidence_id": "EV-02",
-      "source_id": "S03",
-      "slide_number": 6,
+      "source_id": "S01",
+      "pdf_page": 11,
       "verification_status": "SUPPORTED",
-      "excerpt": "Phân loại MTB complex, 4 nhóm NTM theo Runyon và 5 đặc điểm vi trùng lao (Slide 6–8)."
+      "excerpt": "Robert Koch phát hiện MTB 24/3/1882, nhân đôi 16–20 giờ, Streptomycin 1947 kháng 35/41 ca, TST/IGRA (PDF p.011–p.013)."
     },
     {
       "evidence_id": "EV-03",
       "source_id": "S01",
-      "pdf_page": 35,
-      "printed_page": 25,
-      "verification_status": "SUPPORTED",
-      "excerpt": "Bảng 2.3 ưu/khuyết điểm soi trực tiếp AFB, nuôi cấy chuẩn vàng (LJ 3–4 tuần, MGIT 10–14 ngày), định danh MPT64."
+      "pdf_page": 34,
+      "printed_page": 24,
+      "verification_status": "PARTIALLY_SUPPORTED",
+      "excerpt": "Bảng 2.1 ZN & Bảng 2.2 Auramine (có ô OCR mờ/lệch dòng — xem REV-02); đối chiếu Slide 35 S03."
     },
     {
       "evidence_id": "EV-04",
       "source_id": "S01",
-      "pdf_page": 39,
+      "pdf_page": 35,
+      "printed_page": 25,
       "verification_status": "SUPPORTED",
-      "excerpt": "LF-LAM phát hiện kháng nguyên LAM nước tiểu, FujiLAM độ nhạy 70%/đặc hiệu 93% ở người lớn, giá trị cao khi CD4 < 200."
+      "excerpt": "Bảng 2.3 ưu/khuyết AFB, cấy LJ (3–4 tuần) vs MGIT (10–14 ngày), MPT64, Bảng 2.4 (PDF p.035–p.037)."
     },
     {
       "evidence_id": "EV-05",
       "source_id": "S01",
-      "pdf_page": 43,
+      "pdf_page": 39,
       "verification_status": "SUPPORTED",
-      "excerpt": "LPA hàng 1 (rpoB, inhA, katG), LPA hàng 2 (gyrA/B, rrs, eis) và Xpert MTB/RIF (cartridge khép kín)."
+      "excerpt": "LF-LAM (Alere, FujiLAM Se 70%/Sp 93% người lớn, 51%/87% trẻ em) và chỉ định/không khuyến cáo (PDF p.039, p.041, p.210)."
     },
     {
       "evidence_id": "EV-06",
-      "source_id": "S04",
+      "source_id": "S01",
+      "pdf_page": 49,
+      "printed_page": 39,
       "verification_status": "SUPPORTED",
-      "excerpt": "Mục 3.2.2 & Sơ đồ 1: Tiêu chuẩn chẩn đoán lao phổi có/không có bằng chứng vi khuẩn học, Xpert Ultra Trace, tránh FQ khi thử kháng sinh."
+      "excerpt": "Bảng 5.5 bán định lượng Xpert/Ultra, Bảng 5.6 Se/Sp (88%/99%, soi âm 68%/99%, kháng R 95%/98%), Ultra Se +5%/Sp −3,2%, LOD PDF p.051."
     },
     {
       "evidence_id": "EV-07",
+      "source_id": "S02",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Truenat (nrdB 100 CFU/mL vs nrdZ+IS6110 30 CFU/mL, 70+60 phút), LPA 1 Se/Sp (RIF 95,3/99,5; INH 85,0/99,5; MDR 86,6/99,6), MGIT DST (GU 400/100)."
+    },
+    {
+      "evidence_id": "EV-08",
+      "source_id": "S01",
+      "pdf_page": 52,
+      "printed_page": 42,
+      "verification_status": "SUPPORTED",
+      "excerpt": "IGRA (QFT-Plus/T-SPOT.TB), TBST (Cy-Tb, Diaskintest, C-TST — WHO 2022) và 3 giới hạn chung (PDF p.052–p.054)."
+    },
+    {
+      "evidence_id": "EV-09",
+      "source_id": "S01",
+      "pdf_page": 54,
+      "printed_page": 44,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Bộ câu hỏi lượng giá PDF p.028–p.029 & PDF p.054–p.055."
+    },
+    {
+      "evidence_id": "EV-10",
+      "source_id": "S04",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Mục 3.2.2 & Sơ đồ 1: Tiêu chuẩn lao phổi có/không có bằng chứng vi khuẩn học, Ultra Trace, tránh FQ."
+    },
+    {
+      "evidence_id": "EV-11",
       "source_id": "S06",
       "verification_status": "SUPPORTED",
       "excerpt": "Bệnh án mẫu BN nam 49 tuổi, AFB huỳnh quang 2 mẫu 1+, Xpert MTB (+) nồng độ cao không kháng R."
@@ -178,37 +217,55 @@
       "transcript_id": "P1-T01",
       "source_id": "S05",
       "anchor": "med-tr-P1-T01",
-      "topic": "Hạn chế của nhuộm soi trực tiếp tìm AFB (độ nhạy 50–60%, không phân biệt NTM/sống chết)"
+      "topic": "Lịch sử xét nghiệm lao (1880s–2010s) & mô hình tảng băng trôi"
     },
     {
       "transcript_id": "P1-T02",
       "source_id": "S05",
       "anchor": "med-tr-P1-T02",
-      "topic": "Vai trò cấy lỏng MGIT, định danh MPT64 và tiêu chuẩn vàng"
+      "topic": "Thực tế soi AFB 2 mẫu tại BV PNT và 5 hạn chế"
     },
     {
       "transcript_id": "P1-T03",
       "source_id": "S05",
       "anchor": "med-tr-P1-T03",
-      "topic": "Nguyên lý và chỉ định test nhanh LF-LAM nước tiểu trên BN HIV"
+      "topic": "Cấy lỏng MGIT 2–3 tuần, định danh MPT64 và vai trò backup"
     },
     {
       "transcript_id": "P1-T04",
       "source_id": "S05",
       "anchor": "med-tr-P1-T04",
-      "topic": "Xpert/LPA không biết vi khuẩn sống chết & kháng kiểu gen vs kháng kiểu hình"
+      "topic": "So sánh LPA vs Xpert MTB/RIF 90 phút và yếu tố chi phí tài trợ ~1/3"
     },
     {
       "transcript_id": "P1-T05",
       "source_id": "S05",
       "anchor": "med-tr-P1-T05",
-      "topic": "Phân loại lao có/không có bằng chứng vi khuẩn học & vai trò nội soi phế quản"
+      "topic": "Truenat Plus 30 CFU/mL (+7% Se) cho người nhiễm HIV tại BV PNT"
+    },
+    {
+      "transcript_id": "P1-T06",
+      "source_id": "S05",
+      "anchor": "med-tr-P1-T06",
+      "topic": "Nguyên lý và chỉ định LF-LAM que thử nước tiểu trên BN HIV"
+    },
+    {
+      "transcript_id": "P1-T07",
+      "source_id": "S05",
+      "anchor": "med-tr-P1-T07",
+      "topic": "Xpert/LPA bắt DNA sống/chết & quy tắc ≥ 2 SHPT chẩn đoán lao kháng thuốc mới"
+    },
+    {
+      "transcript_id": "P1-T08",
+      "source_id": "S05",
+      "anchor": "med-tr-P1-T08",
+      "topic": "Biện luận AFB+/Xpert− (nghi NTM), phân loại mới BYT 2024 & nội soi phế quản"
     }
   ],
   "questions": [
     {
       "question_id": "Q01",
-      "question_text": "Phức hợp vi khuẩn lao điển hình gồm những loài nào và khác gì với NTM theo phân loại Runyon?",
+      "question_text": "Phức hợp vi khuẩn lao điển hình gồm những loài nào và khác gì NTM theo phân loại Runyon?",
       "origin": "LECTURER",
       "section_ids": [
         "2"
@@ -220,7 +277,7 @@
     },
     {
       "question_id": "Q02",
-      "question_text": "Những đặc điểm sinh học nào của M. tuberculosis giải thích nhuộm Ziehl-Neelsen, nuôi cấy chậm và phối hợp đa thuốc?",
+      "question_text": "Những đặc điểm sinh học nào của M. tuberculosis giải thích nhuộm ZN/Auramin, nuôi cấy chậm, đỉnh phổi và phối hợp đa thuốc?",
       "origin": "TEXTBOOK",
       "section_ids": [
         "2"
@@ -233,13 +290,14 @@
     },
     {
       "question_id": "Q03",
-      "question_text": "Soi trực tiếp tìm AFB có những hạn chế cốt lõi nào? Nếu AFB (+) nhưng Xpert (−) thì nghĩ tới nguyên nhân gì?",
+      "question_text": "Ngưỡng phát hiện, độ nhạy/đặc hiệu và 5 hạn chế của soi AFB? AFB (+) nhưng Xpert (−) nghĩ gì?",
       "origin": "ORAL_EXAM",
       "section_ids": [
         "3"
       ],
       "source_ids": [
         "S01",
+        "S02",
         "S05",
         "S07"
       ],
@@ -247,20 +305,21 @@
     },
     {
       "question_id": "Q04",
-      "question_text": "Vì sao nuôi cấy vẫn là tiêu chuẩn vàng? So sánh cấy đặc (LJ) và cấy lỏng (MGIT)?",
+      "question_text": "Vì sao nuôi cấy là tiêu chuẩn vàng? So sánh cấy đặc LJ và cấy lỏng MGIT?",
       "origin": "ORAL_EXAM",
       "section_ids": [
         "3"
       ],
       "source_ids": [
         "S01",
+        "S02",
         "S05"
       ],
       "has_answer": true
     },
     {
       "question_id": "Q05",
-      "question_text": "Xét nghiệm LF-LAM nước tiểu phát hiện thành phần nào và chỉ định cho những nhóm đối tượng nào?",
+      "question_text": "LF-LAM nước tiểu phát hiện thành phần nào và chỉ định cho đối tượng HIV nào theo BYT 2024?",
       "origin": "GUIDELINE",
       "section_ids": [
         "3"
@@ -274,7 +333,7 @@
     },
     {
       "question_id": "Q06",
-      "question_text": "So sánh Xpert MTB/RIF (Ultra) và LPA hàng 1/hàng 2 về gen đích, thuốc kháng và giới hạn theo dõi điều trị?",
+      "question_text": "So sánh Xpert MTB/RIF, Ultra, Truenat, TB-LAMP, LPA hàng 1 và LPA hàng 2?",
       "origin": "TEXTBOOK",
       "section_ids": [
         "4"
@@ -288,25 +347,27 @@
     },
     {
       "question_id": "Q07",
-      "question_text": "Kết quả Xpert Ultra MTB (+) mức 'Vết' (Trace) có giá trị chẩn đoán lao ở những đối tượng nào?",
+      "question_text": "Ý nghĩa lâm sàng của kết quả Xpert Ultra 'Trace' (Vết) và 'RIF không xác định'?",
       "origin": "GUIDELINE",
       "section_ids": [
         "4"
       ],
       "source_ids": [
+        "S01",
         "S04"
       ],
       "has_answer": true
     },
     {
       "question_id": "Q08",
-      "question_text": "So sánh TST và IGRA về kỹ thuật, ảnh hưởng của BCG và điều kiện bắt buộc trước khi điều trị lao tiềm ẩn?",
-      "origin": "ORAL_EXAM",
+      "question_text": "So sánh TST, IGRA và TBST (WHO 2022) và 3 giới hạn chung của cả 3 xét nghiệm?",
+      "origin": "TEXTBOOK",
       "section_ids": [
         "5"
       ],
       "source_ids": [
         "S01",
+        "S02",
         "S08"
       ],
       "has_answer": true
@@ -326,7 +387,7 @@
     },
     {
       "question_id": "Q10",
-      "question_text": "Gen đích quy định kháng Rifampicin được phát hiện bởi Xpert MTB/RIF là gì?",
+      "question_text": "Các loại bệnh phẩm có thể thực hiện xét nghiệm vi sinh chẩn đoán lao?",
       "origin": "TEXTBOOK",
       "section_ids": [
         "4",
@@ -339,7 +400,20 @@
     },
     {
       "question_id": "Q11",
-      "question_text": "Nêu tên 01 xét nghiệm có khả năng phát hiện vi khuẩn lao đa kháng thuốc?",
+      "question_text": "Ưu điểm của soi trực tiếp tìm AFB, TRỪ MỘT?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "3",
+        "8"
+      ],
+      "source_ids": [
+        "S01"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q12",
+      "question_text": "Gen quy định kháng Rifampicin của vi khuẩn lao là gì?",
       "origin": "TEXTBOOK",
       "section_ids": [
         "4",
@@ -351,8 +425,21 @@
       "has_answer": true
     },
     {
-      "question_id": "Q12",
-      "question_text": "Các xét nghiệm được chỉ định để theo dõi đáp ứng điều trị lao gồm những gì?",
+      "question_id": "Q13",
+      "question_text": "Nêu tên 01 xét nghiệm phát hiện được vi khuẩn lao đa kháng thuốc?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "4",
+        "8"
+      ],
+      "source_ids": [
+        "S01"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q14",
+      "question_text": "Các xét nghiệm được chỉ định để theo dõi đáp ứng điều trị lao gồm?",
       "origin": "TEXTBOOK",
       "section_ids": [
         "3",
@@ -361,6 +448,34 @@
       "source_ids": [
         "S01",
         "S05"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q15",
+      "question_text": "Câu nào KHÔNG ĐÚNG về xét nghiệm lao tiềm ẩn (TST/IGRA bắt buộc ở HIV/trẻ < 5 tuổi)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "5",
+        "8"
+      ],
+      "source_ids": [
+        "S01"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q16",
+      "question_text": "Ngưỡng đọc GU trong MGIT 960 DST và phân biệt định nghĩa mới Pre-XDR-TB vs XDR-TB?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "4",
+        "6",
+        "8"
+      ],
+      "source_ids": [
+        "S02",
+        "S03"
       ],
       "has_answer": true
     }
@@ -382,22 +497,22 @@
       "figure_id": "IMG-001",
       "status": "IMAGE_PENDING",
       "source_id": "S01",
-      "location": "PDF p.036 / Trang in 26",
-      "caption": "Hình 2.2 Khuẩn lạc trên môi trường LJ, ống cấy MGIT và hình ảnh AFB nhuộm Ziehl-Neelsen"
+      "location": "PDF p.033, p.036, p.051",
+      "caption": "Hình 2.1 (AFB ZN/huỳnh quang), Hình 2.2 (LJ/MGIT) và sơ đồ ngưỡng phát hiện Log CFU/mL"
     },
     {
       "figure_id": "IMG-002",
       "status": "IMAGE_PENDING",
       "source_id": "S02",
-      "location": "Bảng Xpert Ultra & PDF p.038",
-      "caption": "Thang kết quả bán định lượng Xpert Ultra và kết quả TB-LAMP dưới đèn UV"
+      "location": "Bảng Xpert Ultra/Truenat & S01 PDF p.038",
+      "caption": "Bảng bán định lượng Xpert Ultra, chip Truenat và kết quả TB-LAMP dưới đèn UV"
     },
     {
       "figure_id": "IMG-003",
       "status": "IMAGE_PENDING",
       "source_id": "S04",
-      "location": "Mục 3.2.2 / Sơ đồ 1",
-      "caption": "Sơ đồ 1: Lưu đồ chẩn đoán lao phổi không có bằng chứng vi khuẩn học (BYT 2024)"
+      "location": "Mục 3.2.2 Sơ đồ 1 & Sơ đồ 9",
+      "caption": "Lưu đồ chẩn đoán lao phổi không bằng chứng vi khuẩn học & chẩn đoán NTM (BYT 2024)"
     }
   ],
   "tables": [
@@ -408,17 +523,22 @@
     },
     {
       "table_id": "TBL-02",
-      "title": "So sánh cấy môi trường đặc (LJ) và cấy môi trường lỏng (MGIT)",
+      "title": "Bảng đọc kết quả AFB (Ziehl-Neelsen vs huỳnh quang Auramin)",
       "section_id": "3"
     },
     {
       "table_id": "TBL-03",
-      "title": "So sánh tổng hợp các xét nghiệm Sinh học phân tử chẩn đoán lao",
-      "section_id": "4"
+      "title": "So sánh cấy môi trường đặc (LJ) và cấy môi trường lỏng (BACTEC MGIT 960)",
+      "section_id": "3"
     },
     {
       "table_id": "TBL-04",
-      "title": "So sánh TST (Mantoux) và IGRA trong chẩn đoán lao tiềm ẩn",
+      "title": "So sánh toàn diện các xét nghiệm SHPT (Xpert, Ultra, XDR, Truenat, TB-LAMP, LPA 1/2)",
+      "section_id": "4"
+    },
+    {
+      "table_id": "TBL-05",
+      "title": "So sánh 3 nhóm xét nghiệm lao tiềm ẩn: TST vs IGRA vs TBST (WHO 2022)",
       "section_id": "5"
     }
   ],
@@ -434,7 +554,19 @@
       "review_id": "REV-01",
       "severity": "low",
       "source_id": "S03",
-      "reason": "Slide 6 liệt kê M. ulcerans (Buruli ulcer) dưới mục M. tuberculosis complex; cần lưu ý về phân loại vi sinh chuẩn M. ulcerans là NTM."
+      "reason": "Slide 6 liệt kê M. ulcerans dưới M. tuberculosis complex; theo phân loại vi sinh chuẩn là NTM."
+    },
+    {
+      "review_id": "REV-02",
+      "severity": "medium",
+      "source_id": "S01",
+      "reason": "Lỗi OCR ngưỡng AFB PDF p.032 ('5000–19.000' vs sơ đồ LOD p.051 '5000–10000') và mất/lệch ô Bảng 2.1 ZN dòng 1+, Bảng 2.2 Auramin tại PDF p.034 (đã đối chiếu với S03 Slide 35)."
+    },
+    {
+      "review_id": "REV-03",
+      "severity": "low",
+      "source_id": "S02",
+      "reason": "Slide S02 & S01 p.043 có chỗ gõ nhầm 'ropB' thay vì 'rpoB', và S02 mất ký hiệu độ ('300C'/'280C' thực tế là 30°C/28°C theo S01 p.050)."
     }
   ],
   "study_modes": {
@@ -449,6 +581,6 @@
     "audit_status": "AUDITED_WITH_WARNINGS",
     "pass_1_structure_and_citations": "PASS",
     "pass_2_integrity_and_deidentification": "PASS_WITH_WARNINGS",
-    "notes": "Đã đối chiếu 0 trích dẫn UNRESOLVED trên 8 nguồn (S01–S08), 5 anchor transcript khớp 100%, 12 câu hỏi đủ đáp án, 1 bệnh án mẫu đã khử định danh hoàn toàn (loại bỏ họ tên, năm sinh). Giữ AUDITED_WITH_WARNINGS do còn 1 mục REV-01, 3 IMAGE_PENDING và transcript ASR bán phần."
+    "notes": "Cập nhật đầy đủ Chuyên sâu D cho req_20261228_dk7m_mprzq: 0 trích dẫn UNRESOLVED trên 9 nguồn (S01–S09), khớp 100% 8 anchor transcript (P1-T01..P1-T08), 16 câu hỏi đủ đáp án (Q01–Q16), 1 bệnh án mẫu đã khử định danh hoàn toàn. Giữ AUDITED_WITH_WARNINGS do 3 mục REV-01..REV-03, 3 IMAGE_PENDING và transcript ASR bán phần."
   }
 }
