@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-26T08:16:11.562Z",
+  "updated_at": "2026-12-29T07:25:57.488Z",
   "updated_by_device": "dev_my3titwc_ksnx",
   "subjects": {},
   "lessons": {
@@ -75,6 +75,24 @@
       "restored_at": null,
       "md_path": "sync-data/lessons/lao/vi-khuan-lao-va-cac-phuong-phap-chan-doan-lao.md",
       "sources_path": "sync-data/lessons/lao/vi-khuan-lao-va-cac-phuong-phap-chan-doan-lao.sources.json"
+    },
+    "lao::phat-hien-va-xu-tri-tac-dung-khong-mong-muon-cua-thuoc-lao-hang-1": {
+      "key": "lao::phat-hien-va-xu-tri-tac-dung-khong-mong-muon-cua-thuoc-lao-hang-1",
+      "subject_id": "lao",
+      "lesson_id": "phat-hien-va-xu-tri-tac-dung-khong-mong-muon-cua-thuoc-lao-hang-1",
+      "title": "PHÁT HIỆN VÀ XỬ TRÍ TÁC DỤNG KHÔNG MONG MUỐN CỦA THUỐC  LAO HÀNG 1",
+      "revision": 1,
+      "content_hash": "e59c37627f5624161dc53f1810fb313d0113749039575e0b6a839729255cade6",
+      "sources_hash": "efc1de705224266b7f71c46bd873ba10b7572d273763f66b64c5fc1b0f77514b",
+      "bundle_hash": "eb971ac43a805ee5bef12b2c3e7b4a81ac8dddf67312cabe9747ce8c66e7b582",
+      "audit_status": "AUDITED_WITH_WARNINGS",
+      "updated_at": "2026-12-29T07:25:48.734Z",
+      "updated_by_device": "dev_my3titwc_ksnx",
+      "deleted": false,
+      "deleted_at": null,
+      "restored_at": null,
+      "md_path": "sync-data/lessons/lao/phat-hien-va-xu-tri-tac-dung-khong-mong-muon-cua-thuoc-lao-hang-1.md",
+      "sources_path": "sync-data/lessons/lao/phat-hien-va-xu-tri-tac-dung-khong-mong-muon-cua-thuoc-lao-hang-1.sources.json"
     }
   },
   "tombstones": {}
