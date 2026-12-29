@@ -1,0 +1,566 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "phat-hien-va-xu-tri-tac-dung-khong-mong-muon-cua-thuoc-lao-hang-1",
+  "subject_id": "lao",
+  "title": "PHÁT HIỆN VÀ XỬ TRÍ TÁC DỤNG KHÔNG MONG MUỐN CỦA THUỐC  LAO HÀNG 1",
+  "source_mode": "NOTEBOOKLM_STRICT",
+  "notebook_id": "8f19956b-927a-48e0-83bd-c236d21ee31a",
+  "request_id": "req_20261228_gpht_gfi5r",
+  "workflow_version": "a02-v2.0",
+  "generation_mode": "NEW_LESSON",
+  "update_scopes": [],
+  "template_id": "lao-benh-phoi",
+  "depth": "D",
+  "parent_revision": null,
+  "content_hash": null,
+  "sources_hash": null,
+  "generated_at": "2026-12-28T17:35:00+07:00",
+  "sources": [
+    {
+      "source_id": "S01",
+      "display_name": "Slide Phản ứng có hại của thuốc kháng lao và hướng xử trí 2025/2026 (ThS.BS.CKII Nguyễn Đình Thắng)",
+      "original_filename": "PHẢN ỨNG THUỐC LAO VÀ HƯỚNG XỬ TRÍ - 2025pptx_1.pdf",
+      "source_type": "lecture_slide",
+      "access_status": "READABLE",
+      "notes": "Mục tiêu (Slide 2), nghiên cứu Nguyễn Thị Bích Yến 2010 (315 BN: da 47,3%, viêm gan 28,3%, tiêu hóa 16,2%), yếu tố nguy cơ, cơ chế & ADR từng thuốc (H, R, Z, E, S), phân độ WHO 1–4, bảng xử trí nhẹ–nặng, bảng phân độ viêm gan (AST/ALT >5–10/>10 ULN), tổn thương da, giải mẫn cảm, tổn thương thận, đau khớp týp 1–2."
+    },
+    {
+      "source_id": "S02",
+      "display_name": "Giáo trình Bệnh Học Lao PNT 2024 (OCR)",
+      "original_filename": "Bệnh Học Lao",
+      "source_type": "textbook_ocr",
+      "access_status": "READABLE_OCR",
+      "notes": "Chương Phản ứng có hại thuốc kháng lao hàng 1 (PDF p.313–p.337 / Trang in 303–327): ADR vs AE, Hartwig 1–7, WHO 1–4, Bảng 2.1, AT-DILI (PDF p.322–p.329, Nguyễn Đình Thắng 2020 Z 57,1%/R 34,4%/H 3,9%, CIOMS Bảng 3.1, NCI Bảng 3.2, tỷ lệ R), da vừa–nặng & TT 51/2017 (PDF p.329–p.332), thận/đau khớp/Gout/sốt (p.333–p.334), Nguyễn Thị Bích Yến 2012 (p.335), bộ 5 câu lượng giá (p.335–p.336)."
+    },
+    {
+      "source_id": "S03",
+      "display_name": "Hướng dẫn chẩn đoán, điều trị và dự phòng bệnh lao — Bộ Y tế 2024 (QĐ 162/QĐ-BYT)",
+      "original_filename": "Hướng dẫn chẩn đoán, điều trị, dự phòng _ Bộ Y Tế 2024_ Mới nhất.pdf",
+      "source_type": "national_guideline",
+      "access_status": "READABLE",
+      "notes": "Ngưỡng xử trí tổn thương gan, phản ứng da vừa–nặng (trẻ em vs người lớn), chỉ định/CCĐ test kích thích & giảm mẫn cảm, xử trí đau khớp/Gout (Colchicine, NSAID), sốt do thuốc lao, và Phụ lục 10 (Bảng 1–4 test kích thích 4 ngày & giảm mẫn cảm nhanh 15 phút)."
+    },
+    {
+      "source_id": "S04",
+      "display_name": "Ghi âm bài giảng Lao — Phần 1 (Transcript)",
+      "original_filename": "GHI ÂM LAO P1",
+      "source_type": "lecturer_transcript",
+      "access_status": "FOUND_BUT_PARTIAL",
+      "notes": "Transcript ASR nguyên văn: mục tiêu giữ tối đa thuốc lao, bẫy giảm liều Turbe (4v → 3v), giảm tiểu cầu gợi ý R (~60–70%), đau khớp giai đoạn tấn công (Z) vs duy trì (E), giai đoạn duy trì chỉ thử R–H, rối loạn tâm thần do H."
+    },
+    {
+      "source_id": "S05",
+      "display_name": "Ghi âm bài giảng Lao — Phần 2 (Transcript)",
+      "original_filename": "GHI ÂM LAO P2",
+      "source_type": "lecturer_transcript",
+      "access_status": "FOUND_BUT_PARTIAL",
+      "notes": "Transcript ASR nguyên văn: lưu ý ADR từng thuốc (H giảm thị lực, E không trực tiếp độc thận), lý do thử R→H→Z liều đủ 3–5 ngày, vai trò Z 2 tháng đầu, dị ứng da týp IV thử tăng dần H→R→Z→E, sửa mốc 20 thành 10, test sốt ngưng 1 ngày, phác đồ thay thế."
+    },
+    {
+      "source_id": "S06",
+      "display_name": "Bệnh án mẫu #1 — Viêm gan tắc mật do thuốc kháng lao & Viêm khớp do Z trên nền A1 (Đã khử định danh)",
+      "original_filename": "1. 𝙻𝚂 𝙻𝚊𝚘_BÀI 1. BỆNH ÁN VIÊM GAN DO THUỐC LAO (NHÓM 3) (10_11_2026).pdf",
+      "source_type": "student_case",
+      "access_status": "READABLE",
+      "notes": "BN nam 64 tuổi (56 kg), A1 tháng 2, tiền căn Gout > 2 năm, AST 1.175,5 → 77,8 U/L, ALT 628,8 → 169,4 U/L, Bili TP 101,1 → 42,2 µmol/L, Acid uric 339 µmol/L; ngưng RHZ, cầu nối SELfx, kế hoạch thử R→H→Z; đã khử hoàn toàn họ tên, năm sinh, nhóm sinh viên."
+    },
+    {
+      "source_id": "S07",
+      "display_name": "Bệnh án mẫu #2 — Dị ứng da nặng do thuốc kháng lao trên nền B1 (Đã khử định danh)",
+      "original_filename": "BỆNH ÁN DỊ ỨNG DA DO THUỐC KHÁNG LAO.pdf",
+      "source_type": "student_case",
+      "access_status": "READABLE",
+      "notes": "BN nữ 70 tuổi (48 kg), lao khớp vai (P) B1 tháng 1, dị ứng toàn thân sau 20 phút, Eos 8,4%, PLT 406 K/µL; thử H (ổn) → R (450 mg bùng sẩn → ngưng R) → E (ổn) → Z (độ 1 thoáng qua → giữ Z); đã khử hoàn toàn họ tên, địa chỉ, tên sinh viên, MSSV, giường bệnh."
+    },
+    {
+      "source_id": "S08",
+      "display_name": "Tài liệu Ôn thi Lâm sàng Lao",
+      "original_filename": "_(trí edited) ÔN THI.docx.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Mẹo nhớ dị ứng da 'Sờ Em Zai Rát Hông', giảm tiểu cầu/Bilirubin tăng ưu thế (H→Z→R), ca vừa viêm gan vừa dị ứng da, cầu nối LMN dị ứng da, ví dụ giai đoạn duy trì tháng 3."
+    },
+    {
+      "source_id": "S09",
+      "display_name": "Bộ câu hỏi vấn đáp lâm sàng Lao (Anh Thắng / Anh Đạt / Anh Vũ)",
+      "original_filename": "Bộ-câu-hỏi-LS-lao.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Câu hỏi vấn đáp thường gặp về viêm gan do thuốc, test thuốc, sốc phản vệ, lý do men gan tăng chưa ngưng ngay."
+    },
+    {
+      "source_id": "S10",
+      "display_name": "Câu hỏi vấn đáp Lâm sàng Lao (Anh Thụ)",
+      "original_filename": "4.-CÂU-HỎI-VẤN-ĐÁP-anh-THỤ.pdf",
+      "source_type": "question_bank",
+      "access_status": "READABLE",
+      "notes": "Thời gian thử thuốc 3–7 ngày, tính liều thử Z 50 kg (2,5 viên 500 mg < max 2.000 mg), hàm lượng viên đơn BV PNT, định nghĩa giải mẫn cảm."
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "1",
+      "title": "1. Mục tiêu học tập",
+      "anchor": "1-muc-tieu-hoc-tap"
+    },
+    {
+      "section_id": "2",
+      "title": "2. Đại cương, Dịch tễ, Yếu tố nguy cơ & Phân độ ADR",
+      "anchor": "2-dai-cuong-dich-te-yeu-to-nguy-co-phan-do-adr"
+    },
+    {
+      "section_id": "3",
+      "title": "3. Tổn thương gan do thuốc kháng lao (AT-DILI)",
+      "anchor": "3-ton-thuong-gan-do-thuoc-khang-lao-at-dili"
+    },
+    {
+      "section_id": "4",
+      "title": "4. Phản ứng da do thuốc lao, Test kích thích & Giảm mẫn cảm",
+      "anchor": "4-phan-ung-da-do-thuoc-lao-test-kich-thich-giam-man-cam"
+    },
+    {
+      "section_id": "5",
+      "title": "5. Các ADR Cơ quan khác (Thận, Đau khớp/Gout, Sốt do thuốc, Mắt/Tai/Huyết học)",
+      "anchor": "5-cac-adr-co-quan-khac-than-dau-khop-gout-sot-do-thuoc-mat-tai-huyet-hoc"
+    },
+    {
+      "section_id": "6",
+      "title": "6. Bảng tổng hợp Phác đồ Thay thế khi phải Loại bỏ Thuốc hàng 1",
+      "anchor": "6-bang-tong-hop-phac-do-thay-the-khi-phai-loai-bo-thuoc-hang-1"
+    },
+    {
+      "section_id": "7",
+      "title": "7. Ca lâm sàng giảng viên & Bệnh án mẫu sinh viên (Đã khử định danh hoàn toàn)",
+      "anchor": "7-ca-lam-sang-giang-vien-benh-an-mau-sinh-vien-da-khu-dinh-danh-hoan-toan"
+    },
+    {
+      "section_id": "8",
+      "title": "8. Tổng kết, Checklist lâm sàng & Ngân hàng Câu hỏi Vấn đáp",
+      "anchor": "8-tong-ket-checklist-lam-sang-ngan-hang-cau-hoi-van-dap"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-01",
+      "source_id": "S01",
+      "slide_number": 2,
+      "verification_status": "SUPPORTED",
+      "excerpt": "3 mục tiêu bài giảng Phản ứng có hại thuốc lao hàng 1 & tỷ lệ ADR (Nguyễn Thị Bích Yến 2010: da 47,3%, viêm gan 28,3%, tiêu hóa 16,2%)."
+    },
+    {
+      "evidence_id": "EV-02",
+      "source_id": "S02",
+      "pdf_page": 314,
+      "printed_page": 304,
+      "verification_status": "PARTIALLY_SUPPORTED",
+      "excerpt": "Định nghĩa ADR (WHO) vs AE, thang Hartwig độ 1–7 (lưu ý OCR độ 3 — REV-01) và thang WHO mức 1–4 (PDF p.315)."
+    },
+    {
+      "evidence_id": "EV-03",
+      "source_id": "S02",
+      "pdf_page": 315,
+      "printed_page": 305,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Bảng 2.1 biến cố bất lợi thường gặp thuốc kháng lao hàng 1 và hướng xử trí nhẹ (1–2) vs nặng (3–4) (PDF p.315–p.316)."
+    },
+    {
+      "evidence_id": "EV-04",
+      "source_id": "S02",
+      "pdf_page": 322,
+      "printed_page": 312,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Cơ chế đặc ứng AT-DILI, tỷ lệ 5%–28%, nghiên cứu Nguyễn Đình Thắng 2020 (Z 57,1%, R 34,4%, H 3,9%) vs BYT 2023 (INH+R > INH > Z > R > Eto) (PDF p.322–p.323)."
+    },
+    {
+      "evidence_id": "EV-05",
+      "source_id": "S02",
+      "pdf_page": 325,
+      "printed_page": 315,
+      "verification_status": "PARTIALLY_SUPPORTED",
+      "excerpt": "Theo dõi CTCLQG (<35t vs ≥35t/rượu/bệnh gan), CIOMS Bảng 3.1, NCI Bảng 3.2 (p.326), 3 thể DILI theo tỷ lệ R (p.327 — REV-02)."
+    },
+    {
+      "evidence_id": "EV-06",
+      "source_id": "S02",
+      "pdf_page": 331,
+      "printed_page": 321,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Chỉ định & chống chỉ định test kích thích (Thông tư 51/2017/TT-BYT, PNCT, AGEP, SJS/TEN/DRESS) (PDF p.331–p.332)."
+    },
+    {
+      "evidence_id": "EV-07",
+      "source_id": "S03",
+      "verification_status": "PARTIALLY_SUPPORTED",
+      "excerpt": "Phụ lục 10: Bảng 1–4 test kích thích 4 ngày (H, E, Z, R khởi đầu 1/100) và bảng giảm mẫn cảm nhanh mỗi 15 phút (lưu ý vị trí nhãn Bảng 3 — REV-03)."
+    },
+    {
+      "evidence_id": "EV-08",
+      "source_id": "S02",
+      "pdf_page": 333,
+      "printed_page": 323,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Tổn thương thận (2RHZ/4RH), đau khớp không gout, đau khớp nền gout (Colchicine, NSAID, corticoid), sốt do thuốc lao (PDF p.333–p.334)."
+    },
+    {
+      "evidence_id": "EV-09",
+      "source_id": "S02",
+      "pdf_page": 335,
+      "printed_page": 325,
+      "verification_status": "SUPPORTED",
+      "excerpt": "Bộ 5 câu hỏi lượng giá (câu 1 QTc 550 ms, câu 2 HIV/Cotrimoxazole, câu 3 9RHE, câu 4 6HRE sai, câu 5 acid uric 390) và đáp án 1C, 2D, 3C, 4B, 5A (PDF p.335–p.336)."
+    },
+    {
+      "evidence_id": "EV-10",
+      "source_id": "S06",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Bệnh án mẫu #1 (đã khử định danh): BN nam 64t, A1 tháng 2, AST 1.175,5 U/L, Bili TP 101,1 µmol/L, Acid uric 339 µmol/L, cầu nối SELfx."
+    },
+    {
+      "evidence_id": "EV-11",
+      "source_id": "S07",
+      "verification_status": "SUPPORTED",
+      "excerpt": "Bệnh án mẫu #2 (đã khử định danh): BN nữ 70t, B1 tháng 1, dị ứng toàn thân sau 20 phút, test H→R→E→Z xác định R gây dị ứng ở liều 450 mg."
+    }
+  ],
+  "transcripts": [
+    {
+      "transcript_id": "P1-T01",
+      "source_id": "S04",
+      "anchor": "med-tr-P1-T01",
+      "topic": "Mục tiêu giữ tối đa thuốc lao & không đổ lỗi mọi triệu chứng cho thuốc lao"
+    },
+    {
+      "transcript_id": "P1-T02",
+      "source_id": "S04",
+      "anchor": "med-tr-P1-T02",
+      "topic": "Không giảm liều Turbe khi viêm gan, giảm tiểu cầu gợi ý R (~60–70%), bẫy thử Z ở giai đoạn duy trì"
+    },
+    {
+      "transcript_id": "P2-T01",
+      "source_id": "S05",
+      "anchor": "med-tr-P2-T01",
+      "topic": "Ý nghĩa lâm sàng đa khoa của viêm gan & phản ứng da trong 128 tình huống"
+    },
+    {
+      "transcript_id": "P2-T02",
+      "source_id": "S05",
+      "anchor": "med-tr-P2-T02",
+      "topic": "ADR đặc trưng từng thuốc hàng 1 (nước tiểu đỏ R, thị lực H/E, E không trực tiếp độc thận, S cấm thai kỳ)"
+    },
+    {
+      "transcript_id": "P2-T03",
+      "source_id": "S05",
+      "anchor": "med-tr-P2-T03",
+      "topic": "Cơ chế đặc ứng, lý do Z hàng đầu 2 tháng tấn công & vì sao thử R→H→Z liều đủ 3–5 ngày"
+    },
+    {
+      "transcript_id": "P2-T04",
+      "source_id": "S05",
+      "anchor": "med-tr-P2-T04",
+      "topic": "Dị ứng da độ 1 giữ thuốc vs sẩn lan tỏa phải ngưng sớm & thử tăng dần H→R→Z→E (týp IV)"
+    },
+    {
+      "transcript_id": "P2-T05",
+      "source_id": "S05",
+      "anchor": "med-tr-P2-T05",
+      "topic": "Cách test tạm ngưng 1 ngày phát hiện sốt do thuốc lao"
+    },
+    {
+      "transcript_id": "P2-T06",
+      "source_id": "S05",
+      "anchor": "med-tr-P2-T06",
+      "topic": "Chọn phác đồ thay thế (SHEZ/10HE, 9RZE, 9RHE, 18–24 SE–FQ cuối cùng, 2RHZ/4RH)"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q01",
+      "question_text": "Phân biệt ADR và AE theo WHO? Tỷ lệ 3 nhóm ADR nhập viện hàng đầu tại BV Phạm Ngọc Thạch (2010)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "2"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q02",
+      "question_text": "ADR tiêu biểu của R, H, Z, E, S và thuốc nào KHÔNG trực tiếp gây suy thận nhưng cần bỏ khi eGFR < 30?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "2"
+      ],
+      "source_ids": [
+        "S01",
+        "S05",
+        "S08"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q03",
+      "question_text": "Vì sao không giảm liều thuốc lao khi bị viêm gan? Phân biệt 3 thể DILI theo tỷ lệ R?",
+      "origin": "LECTURER",
+      "section_ids": [
+        "3"
+      ],
+      "source_ids": [
+        "S02",
+        "S04",
+        "S05"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q04",
+      "question_text": "Vì sao BYT ghi tần suất INH+R > INH > Z > R nhưng lại thử R→H→Z? Khi nào đổi sang H→Z→R?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "3"
+      ],
+      "source_ids": [
+        "S02",
+        "S04",
+        "S05",
+        "S08"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q05",
+      "question_text": "Xử trí phản ứng da độ 1–2 vs 3–4 (trẻ em vs người lớn)? Vì sao thử H→R→Z→E tăng dần liều?",
+      "origin": "LECTURER",
+      "section_ids": [
+        "4"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S05",
+        "S08"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q06",
+      "question_text": "Chỉ định/CCĐ test kích thích (TT 51/2017/TT-BYT) và giảm mẫn cảm? Xử trí khi vừa viêm gan vừa dị ứng da?",
+      "origin": "GUIDELINE",
+      "section_ids": [
+        "4"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S08"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q07",
+      "question_text": "Nam 26 tuổi lao phổi kê A1 ngày 5, AST/ALT 360/250 U/L, ECG QTc 550 ms: xử trí nào đúng?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "3",
+        "8"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q08",
+      "question_text": "BN HIV trị A1 tháng 2 + Cotrimoxazole + TDF/3TC/DTG, AST/ALT 340/260 U/L: thuốc nghi ngờ gây viêm gan?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "3",
+        "8"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q09",
+      "question_text": "Lao phổi tăng men gan do Pyrazinamide, phác đồ thay thế đúng nhất?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "6",
+        "8"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q10",
+      "question_text": "Phác đồ thay đổi ở trường hợp đặc biệt nào KHÔNG ĐÚNG (6HRE do PZA)?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "6",
+        "8"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q11",
+      "question_text": "Nam 35 tuổi lao phổi A1 tháng 1, đau khớp gối/cổ bàn chân (P), acid uric 390 µmol/L: xử trí?",
+      "origin": "TEXTBOOK",
+      "section_ids": [
+        "5",
+        "8"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q12",
+      "question_text": "Tính liều thử thuốc Pyrazinamide (Z) cho BN 50 kg (viên đơn 500 mg) và đối chiếu liều tối đa?",
+      "origin": "ORAL_EXAM",
+      "section_ids": [
+        "3",
+        "8"
+      ],
+      "source_ids": [
+        "S09",
+        "S10"
+      ],
+      "has_answer": true
+    },
+    {
+      "question_id": "Q13",
+      "question_text": "Vì sao không thử thuốc lao khi men gan tăng sẵn trước điều trị? Vì sao giảm tiểu cầu đưa R xuống thử cuối?",
+      "origin": "LECTURER",
+      "section_ids": [
+        "3",
+        "8"
+      ],
+      "source_ids": [
+        "S04",
+        "S09"
+      ],
+      "has_answer": true
+    }
+  ],
+  "clinical_cases": [
+    {
+      "case_id": "CASE-01",
+      "case_type": "student_case",
+      "learning_priority": 1,
+      "title": "Bệnh án mẫu #1 — Nam 64 tuổi (56 kg) · Lao phổi A1 tháng 2 · Viêm gan tắc mật (AST 1.175,5 U/L, Bili TP 101,1 µmol/L) & Viêm khớp do Z",
+      "source_ids": [
+        "S06"
+      ],
+      "deidentified": true
+    },
+    {
+      "case_id": "CASE-02",
+      "case_type": "student_case",
+      "learning_priority": 1,
+      "title": "Bệnh án mẫu #2 — Nữ 70 tuổi (48 kg) · Lao khớp vai B1 tháng 1 · Dị ứng da toàn thân sau 20 phút → Test H→R→E→Z xác định Rifampicin (450 mg)",
+      "source_ids": [
+        "S07"
+      ],
+      "deidentified": true
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "IMG-001",
+      "status": "IMAGE_PENDING",
+      "source_id": "S01",
+      "location": "Slide ADR BV PNT 2010 & bảng xử trí độ 1–4",
+      "caption": "Biểu đồ tỷ lệ ADR nhập viện BV PNT và bảng tổng hợp xử trí ADR độ 1–4"
+    },
+    {
+      "figure_id": "IMG-002",
+      "status": "IMAGE_PENDING",
+      "source_id": "S03",
+      "location": "Phụ lục 10 QĐ 162 & S02 PDF p.326",
+      "caption": "Bảng phân độ DILI NCI và bảng pha dung dịch test kích thích / giảm mẫn cảm nhanh"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "TBL-01",
+      "title": "Đặc điểm & ADR đặc trưng 5 thuốc kháng lao hàng 1 (R, H, Z, E, S)",
+      "section_id": "2"
+    },
+    {
+      "table_id": "TBL-02",
+      "title": "Phân độ nặng ADR theo WHO (1–4) và Hartwig (1–7)",
+      "section_id": "2"
+    },
+    {
+      "table_id": "TBL-03",
+      "title": "Tổng hợp xử trí ADR thuốc lao hàng 1 (Nhẹ độ 1–2 vs Nặng độ 3–4)",
+      "section_id": "2"
+    },
+    {
+      "table_id": "TBL-04",
+      "title": "Đối chiếu bảng phân độ viêm gan do thuốc (Slide S01 vs Bảng 3.2 NCI S02)",
+      "section_id": "3"
+    },
+    {
+      "table_id": "TBL-05",
+      "title": "Bảng liều test kích thích tăng dần 4 ngày theo Phụ lục 10 (QĐ 162/2024)",
+      "section_id": "4"
+    },
+    {
+      "table_id": "TBL-06",
+      "title": "Phác đồ thay thế chuẩn khi phải loại bỏ thuốc lao hàng 1",
+      "section_id": "6"
+    }
+  ],
+  "flowcharts": [
+    {
+      "flowchart_id": "FC-01",
+      "title": "Lưu đồ xử trí tổn thương gan do thuốc kháng lao & thứ tự thử lại thuốc",
+      "section_id": "3"
+    }
+  ],
+  "review_items": [
+    {
+      "review_id": "REV-01",
+      "severity": "low",
+      "source_id": "S02",
+      "reason": "Định nghĩa Hartwig Độ 3 trong bản OCR PDF p.314 ghi lặp phủ định 'không cần thuốc giải độc hay điều trị đặc hiệu' — cần đối chiếu bản gốc Hartwig (1992)."
+    },
+    {
+      "review_id": "REV-02",
+      "severity": "medium",
+      "source_id": "S02",
+      "reason": "Khác biệt ngưỡng phân độ AST/ALT mức 3–4 giữa Slide S01 (>5–10 / >10 ULN) và Bảng 3.2 NCI Giáo trình S02 (>5–20 / >20 ULN; giảng viên S05 lưu ý sửa 20 thành 10), cùng lỗi OCR 'ALP>2N1' thay vì 'ALT>2N1' ở PDF p.327."
+    },
+    {
+      "review_id": "REV-03",
+      "severity": "low",
+      "source_id": "S03",
+      "reason": "Nhãn 'Bảng 3: Test kích thích Pyrazynamid' trong Phụ lục 10 trích xuất nằm lệch ngay dưới bảng dữ liệu 2.000 mg và có lỗi gõ '011 viên' ở Ngày 2 Isoniazid — cần đối chiếu PDF gốc khi pha liều."
+    }
+  ],
+  "study_modes": {
+    "single_markdown_source": true,
+    "supported_modes": [
+      "focused",
+      "standard",
+      "verify"
+    ]
+  },
+  "audit": {
+    "audit_status": "AUDITED_WITH_WARNINGS",
+    "pass_1_structure_and_citations": "PASS",
+    "pass_2_integrity_and_deidentification": "PASS_WITH_WARNINGS",
+    "notes": "Hoàn tất Chuyên sâu D cho req_20261228_gpht_gfi5r: 0 trích dẫn UNRESOLVED trên 10 nguồn (S01–S10), khớp 100% 8 anchor transcript (P1-T01..P1-T02, P2-T01..P2-T06), 13 câu hỏi đủ đáp án (Q01–Q13), 2 bệnh án mẫu đã khử định danh hoàn toàn (loại bỏ họ tên, địa chỉ, năm sinh, tên SV, MSSV, giường bệnh, ngày tháng hành chính). Giữ trung thực AUDITED_WITH_WARNINGS do 3 mục REV-01..REV-03, 2 IMAGE_PENDING và transcript ASR bán phần."
+  }
+}
